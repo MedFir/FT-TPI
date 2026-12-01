@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'wouter'
+import { registrarUsuario } from '../../services/authService'
 import './Registro.css'
 
 export default function Registro () {
   const [photoUrl, setPhotoUrl] = useState('')
+  const [error, setError] = useState('')
+  const [, setLocation] = useLocation()
 
   useEffect(() => {
     return () => {
@@ -15,6 +19,31 @@ export default function Registro () {
     if (file) setPhotoUrl(URL.createObjectURL(file))
   }
 
+  function handleSubmit (event) {
+    event.preventDefault()
+    setError('')
+
+    const formData = new FormData(event.currentTarget)
+
+    const datosUsuario = {
+      nombre: formData.get('firstName').trim(),
+      apellido: formData.get('lastName').trim(),
+      dni: formData.get('dni').trim(),
+      email: formData.get('email').trim(),
+      fecha_nacimiento: formData.get('birthdate'),
+      password: formData.get('password').trim(),
+      rol_id: 4
+    }
+
+    registrarUsuario(datosUsuario)
+      .then(() => {
+        setLocation('/iniciar-sesion')
+      })
+      .catch((err) => {
+        setError(err.message)
+      })
+  }
+
   return (
     <main className="register-page">
       <img className="register-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
@@ -23,7 +52,8 @@ export default function Registro () {
         <div className="register-card">
           <h1 id="register-title">Registrarse</h1>
 
-          <form className="register-form" onSubmit={(event) => event.preventDefault()}>
+          {/* MODIFICADO: se reemplazó (event) => event.preventDefault() por handleSubmit */}
+          <form className="register-form" onSubmit={handleSubmit}>
             <label className="register-photo" htmlFor="register-photo">
               <span className="register-avatar">
                 {photoUrl
@@ -55,6 +85,7 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Ezequiel Andres"
                   autoComplete="given-name"
+                  required // AGREGADO: validación obligatoria
                 />
               </div>
 
@@ -63,10 +94,9 @@ export default function Registro () {
                 <input
                   id="register-birthdate"
                   name="birthdate"
-                  type="text"
-                  placeholder="Ej: 25/12/2007"
+                  type="date" // MODIFICADO: cambiado de "text" a "date" para enviar formato YYYY-MM-DD a MySQL
                   autoComplete="bday"
-                  inputMode="numeric"
+                  required // AGREGADO: validación obligatoria
                 />
               </div>
 
@@ -78,6 +108,7 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Suarez"
                   autoComplete="family-name"
+                  required // AGREGADO: validación obligatoria
                 />
               </div>
 
@@ -89,6 +120,20 @@ export default function Registro () {
                   type="password"
                   placeholder="************"
                   autoComplete="new-password"
+                  required // AGREGADO: validación obligatoria
+                />
+              </div>
+
+              {/* AGREGADO: campo dni requerido por el POST /api/usuarios del backend */}
+              <div className="register-field">
+                <label htmlFor="register-dni">DNI</label>
+                <input
+                  id="register-dni"
+                  name="dni"
+                  type="text"
+                  placeholder="Ej: 45123456"
+                  inputMode="numeric"
+                  required
                 />
               </div>
 
@@ -100,9 +145,12 @@ export default function Registro () {
                   type="email"
                   placeholder="Ej: ezequielbysuarez@gmail.com"
                   autoComplete="email"
+                  required
                 />
               </div>
             </div>
+
+            {error && <p className="register-error">{error}</p>}
 
             <button className="register-submit" type="submit">Confirmar</button>
           </form>

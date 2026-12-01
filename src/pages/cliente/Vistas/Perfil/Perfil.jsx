@@ -1,32 +1,96 @@
 import './Perfil.css'
-import usuario from '../../../../services/usuarioService.js'
+import obtenerUsuario from '../../../../services/usuarioService.js'
+import { cerrarSesion } from '../../../../services/authService.js'
 import tarjetas from '../../../../services/tarjetasService.js'
 import direcciones from '../../../../services/direccionesService.js'
 import MetodoPago from '../../../../components/cliente/Perfil/MetodoPago/MetodoPago.jsx'
 import Direccion from '../../../../components/cliente/Perfil/Direccion/Direccion.jsx'
 import FormDireccion from '../../../../components/cliente/Perfil/FormDireccion/FormDireccion.jsx'
+import FormUsuario from '../../../../components/cliente/Perfil/FormUsuario/FormUsuario.jsx'
 import { useState } from 'react'
 
 export default function Perfil() {
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
     const otrasDirecciones = direcciones.filter((direccion) => direccion !== direccionSeleccionada)
     const [formDireccion, setFormDireccion] = useState(false)
+    const [editandoUsuario, setEditandoUsuario] = useState(false)
+    const [usuario, setUsuario] = useState(() => obtenerUsuario()) // MODIFICADO: guardado en estado para refrescar la vista al editar
+    const [mensajeExito, setMensajeExito] = useState('') // AGREGADO: mensaje de confirmación al guardar cambios
+
+    function handleCerrarSesion(event) {
+        event.stopPropagation()
+        cerrarSesion()
+        window.location.href = '/iniciar-sesion'
+    }
+
+    // recarga los datos del usuario desde localStorage, cierra el formulario y muestra confirmación
+    function handleUsuarioGuardado() {
+        setUsuario(obtenerUsuario())
+        setEditandoUsuario(false)
+        setMensajeExito('Datos actualizados correctamente')
+        setTimeout(() => setMensajeExito(''), 3000)
+    }
+
+    if (!usuario) {
+        return (
+            <section className="Perfil" aria-label="Perfil del usuario">
+                <article className="PerfilNoLogueado">
+                    <div className="PerfilNoLogueadoIcono" aria-hidden="true">
+                        <img src="/clientes/general/usuarioAvatar.png" alt="" />
+                    </div>
+                    <h2>No has iniciado sesión</h2>
+                    <p>Inicia sesión o crea una nueva cuenta para ver tu perfil, direcciones y métodos de pago.</p>
+                    <div className="PerfilNoLogueadoAcciones">
+                        <a className="PerfilBtnPrimario" href="/iniciar-sesion">Iniciar sesión</a>
+                        <a className="PerfilBtnSecundario" href="/registro">Crear una nueva cuenta</a>
+                    </div>
+                </article>
+            </section>
+        )
+    }
 
     return (
         <section className="Perfil" aria-label="Perfil del usuario">
 
-            {/* Datos de usuario */}
-            <article className="PerfilUsuario">
-                <div className="PerfilUsuarioAvatar" aria-hidden="true">
-                    {usuario.imagen_url ? (
-                        <img src={usuario.imagen_url} alt="" />
-                    ) : (
-                        <img src="/clientes/general/usuarioAvatar.png" alt="" />
-                    )}
-                </div>
-                <h1>{usuario.nombre} {usuario.apellido}</h1>
-            </article>
+            {/* muestra el aviso de éxito al editar datos del usuario */}
+            {mensajeExito && (
+                <p className="PerfilMensajeExito">{mensajeExito}</p>
+            )}
 
+            {/* Datos de usuario */}
+            {editandoUsuario ? (
+                <FormUsuario
+                    usuarioInicial={usuario}
+                    onCancelar={() => setEditandoUsuario(false)}
+                    onGuardado={handleUsuarioGuardado} //actualiza el estado de usuario y regresa a la vista de perfil
+                />
+            ) : (
+                <article
+                    className="PerfilUsuario"
+                    onClick={() => {
+                        setMensajeExito('') //limpia el aviso si vuelve a abrir la edición
+                        setEditandoUsuario(true)
+                    }}
+                >
+                    <div className="PerfilUsuarioAvatar" aria-hidden="true">
+                        {usuario.imagen_url ? (
+                            <img src={usuario.imagen_url} alt="" />
+                        ) : (
+                            <img src="/clientes/general/usuarioAvatar.png" alt="" />
+                        )}
+                    </div>
+                    <h1>{usuario.nombre} {usuario.apellido}</h1>
+
+                    <button
+                        className="PerfilCerrarSesion"
+                        type="button"
+                        onClick={handleCerrarSesion}
+                        aria-label="Cerrar sesión"
+                    >
+                        <img src="/Login/logout.png" alt="" />
+                    </button>
+                </article>
+            )}
 
             {/* Metodos de pago */}
             <article className="PerfilMetodosPago">
@@ -46,17 +110,6 @@ export default function Perfil() {
                     <p className="PerfilMetodosPagoVacios">No tenes metodos de pago cargados</p>
                 )}
             </article>
-
-
-
-
-
-
-
-
-
-
-
 
             {/* Direcciones */}
             <article className="PerfilDirecciones">

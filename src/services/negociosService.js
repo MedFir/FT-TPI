@@ -16,6 +16,7 @@ const negocios = [
         imagen_url: '/negocios/negociosEjemplo.webp',
         numero_contacto: '0800-555-5556',
         biografia: 'Hamburguesas caseras preparadas con ingredientes frescos.',
+        
         horario_apertura: '11:00',
         horario_clausura: '00:00',
         puntuacion_media: 4.7,
