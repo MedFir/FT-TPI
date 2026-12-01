@@ -45,9 +45,9 @@ const negocios = [
     },
 ]
 
+
 export function getNegocioById(id) {
-  const resultado = negocios.filter((negocio) => negocio.id === Number(id));
-  return resultado[0] || null;
+  return negocios.find((negocio) => negocio.id === Number(id)) || null;
 }
 
 export function negocioEstaAbierto(negocio, minutosActuales) {

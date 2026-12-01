@@ -1,14 +1,27 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './Exploracion.css'
 import ProductoHorizontal from '../../../../components/cliente/Producto/ProductoHorizontal/ProductoHorizontal.jsx'
 import NegocioHorizontal from '../../../../components/Negocio/NegocioHorizontal/NegocioHorizontal.jsx'
 import FiltrosProductos from '../../../../components/cliente/Exploracion/FiltrosProductos/FiltrosProductos.jsx'
 import FiltrosNegocios from '../../../../components/cliente/Exploracion/FiltrosNegocios/FiltrosNegocios.jsx'
 import SelectorBusqueda from '../../../../components/cliente/Exploracion/SelectorBusqueda/SelectorBusqueda.jsx'
-import productos from '../../../../services/productosService.js'
+import { obtenerProductos } from "../../../../services/productosService.js";
+
 import negocios, { negocioEstaAbierto } from '../../../../services/negociosService.js'
 
 export default function Exploracion({ filtrosAbiertos }) {
+
+    const [productos, setProductos] = useState([])
+    useEffect(() => {
+        obtenerProductos()
+            .then((data) => {
+                setProductos(data)
+            })
+            .catch((error) => {
+                console.error("Error al cargar productos en Home:", error)
+            })
+    }, [])
+
 
     //Valor default para la seleccion de que ver en navegacion
     const [tipoBusqueda, setTipoBusqueda] = useState('productos')

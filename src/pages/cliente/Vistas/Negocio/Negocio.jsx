@@ -1,11 +1,24 @@
 import './Negocio.css'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
-import productos from '../../../../services/productosService.js'
-import { getNegocioById, negocioEstaAbierto} from '../../../../services/negociosService.js'
+import { obtenerProductos } from "../../../../services/productosService.js";
+import { getNegocioById, negocioEstaAbierto } from '/src/services/negociosService.js';
 import { useParams, useLocation } from 'wouter';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Negocio() {
+
+    const [productos, setProductos] = useState([])
+    useEffect(() => {
+        obtenerProductos()
+            .then((data) => {
+                setProductos(data)
+            })
+            .catch((error) => {
+                console.error("Error al cargar productos en Home:", error)
+            })
+    }, [])
+
+
     //para "Productos Destacados"
     const primerosProductos = productos.filter((p) => p.id <= 3)
 

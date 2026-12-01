@@ -1,5 +1,5 @@
 import './Home.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import TargetaCategorias from '../../../../components/cliente/CategoriaChiquita/CategoriaChiquita.jsx'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
@@ -11,13 +11,24 @@ import ModalImagen from '../../../../components/resena/ModalImagen.jsx'
 
 
 import categorias from '../../../../services/categoriasService.js'
-import productos from '../../../../services/productosService.js'
+import { obtenerProductos } from "../../../../services/productosService.js";
 import resenas from '../../../../services/resenasService.js'
 import negocios from '../../../../services/negociosService.js'
 
 
 export default function Home() {
     const [modalImagen, setModalImagen] = useState(false)
+    
+    const [productos, setProductos] = useState([])
+    useEffect(() => {
+        obtenerProductos()
+            .then((data) => {
+                setProductos(data)
+            })
+            .catch((error) => {
+                console.error("Error al cargar productos en Home:", error)
+            })
+    }, [])
 
     const alternarModal = () => {
         setModalImagen(!modalImagen)
@@ -27,7 +38,7 @@ export default function Home() {
     en un futuro debido a que su utilidad solo servira para las etapas muy tempranas de
     desarrollo*/
     const primerosProductos = productos.filter((p) => p.id <= 3)
-    const cuatroProductos = productos.filter((n)=> n.id <= 4)
+    const cuatroProductos = productos.filter((n) => n.id <= 4)
     const primerasResenas = resenas.filter((r) => r.id <= 2)
     const primerosNegocios = negocios.filter((r) => r.id <= 3)
 
@@ -57,7 +68,7 @@ export default function Home() {
         <h2>Negocios destacados</h2>
         <div className="NegociosLista">
             {primerosNegocios.map((negocio) => (
-                <NegocioRectangular key={negocio.id} negocio={negocio}/>
+                <NegocioRectangular key={negocio.id} negocio={negocio} />
             ))}
         </div>
 
@@ -65,7 +76,7 @@ export default function Home() {
         <h3 style={{color: "#77706C"}}>Recomendados segun tus gustos</h3>
 
         <div className="ListaParaVos">
-            {cuatroProductos.map((producto)=>(
+            {cuatroProductos.map((producto) => (
                 <TargetaProductosRectangular key={producto.id} producto={producto} />
             ))}
         </div>
