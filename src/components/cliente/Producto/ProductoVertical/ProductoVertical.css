@@ -11,6 +11,7 @@
     
     padding: 3px;
     border-radius: 20px;
+    cursor: pointer;
 }
 
 .ProductoVertical > div{
@@ -29,6 +30,10 @@
 
 .ProductoVertical p{
     font-size: 12px;
+}
+
+.ProductoVerticalNombre{
+    overflow-wrap: anywhere;
 }
 
 .ProductoVertical span{

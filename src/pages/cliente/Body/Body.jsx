@@ -36,7 +36,7 @@ export default function Body() {
                 <Route path="/carrito" component={Carrito} />
                 <Route path="/pedidos" component={HistorialPedidos} />
                 <Route path="/perfil" component={Perfil} />
-                <Route path="/producto" component={Producto} />
+                <Route path="/producto/:id" component={Producto} />
                 <Route path="/negocio/:id" component={Negocio} />
                 <Route>{() => <NotFound />}</Route>
             </Switch>

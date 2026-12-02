@@ -34,13 +34,10 @@ export default function Home() {
         setModalImagen(!modalImagen)
     }
 
-    /*Aca abajo van las lineas que pueden ser descartadas/desechables
-    en un futuro debido a que su utilidad solo servira para las etapas muy tempranas de
-    desarrollo*/
-    const primerosProductos = productos.filter((p) => p.id <= 3)
-    const cuatroProductos = productos.filter((n) => n.id <= 4)
-    const primerasResenas = resenas.filter((r) => r.id <= 2)
-    const primerosNegocios = negocios.filter((r) => r.id <= 3)
+    const primerosProductos = productos.slice(0, 3)
+    const cuatroProductos = productos.slice(0, 4)
+    const primerasResenas = resenas.slice(0, 2)
+    const primerosNegocios = negocios.slice(0, 3)
 
     return <div className='HomeCliente'>
 

@@ -1,8 +1,16 @@
 import './ProductoHorizontal.css'
+import { useLocation } from 'wouter'
 
 export default function ProductoHorizontal({ producto }) {
+    const [, setLocation] = useLocation()
+
+    const abrirDetalle = () => setLocation(`/producto/${producto.id}`)
+
     return (
-        <article className="cliente-producto-horizontal">
+        <article
+            className="cliente-producto-horizontal"
+            onClick={abrirDetalle}
+        >
             <div className="cliente-producto-horizontal-imagen" aria-hidden="true">
                 {producto.imagen_url && <img src={producto.imagen_url} alt="" />}
             </div>
@@ -23,7 +31,11 @@ export default function ProductoHorizontal({ producto }) {
                     ${producto.precio.toLocaleString('es-AR')}
                 </p>
             </div>
-            <button className="cliente-producto-horizontal-agregar" type="button">
+            <button
+                className="cliente-producto-horizontal-agregar"
+                type="button"
+                onClick={(event) => event.stopPropagation()}
+            >
                 + Agregar
             </button>
         </article>

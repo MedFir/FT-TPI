@@ -1,8 +1,14 @@
 import './ProductoRectangular.css'
+import { useLocation } from 'wouter'
 
 export default function TargetaProductosRectangular({ producto }){
+    const [, setLocation] = useLocation()
+
     return(
-        <div className="ProductoRectangular">
+        <div
+            className="ProductoRectangular"
+            onClick={() => setLocation(`/producto/${producto.id}`)}
+        >
             <div className="BodyProductoRectangular">
                 <img src={producto.imagen_url} alt={producto.nombre}/>
             </div>

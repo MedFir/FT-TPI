@@ -8,6 +8,7 @@
     padding: 10px;
     width: 300px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .CabeceraProductoRectangular{
@@ -41,4 +42,10 @@
 
     gap:5px;
     padding: 3px;
+}
+
+.NombreProductoRectangular{
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
