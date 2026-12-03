@@ -1,8 +1,22 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'wouter'
+import { registrarUsuario } from '../../services/authService'
 import './Registro.css'
 
 export default function Registro () {
+  const [nombre, setNombre] = useState('')
+  const [apellido, setApellido] = useState('')
+  const [dni, setDni] = useState('')
+  const [email, setEmail] = useState('')
+  const [fechaNacimiento, setFechaNacimiento] = useState('')
+  const [password, setPassword] = useState('')
+  const [imagen, setImagen] = useState(null)
   const [photoUrl, setPhotoUrl] = useState('')
+  const [rolId, setRolId] = useState('2')
+  const [esMiembroComercial, setEsMiembroComercial] = useState(false)
+  const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [, setLocation] = useLocation()
 
   useEffect(() => {
     return () => {
@@ -12,7 +26,35 @@ export default function Registro () {
 
   function handlePhotoChange (event) {
     const file = event.target.files?.[0]
-    if (file) setPhotoUrl(URL.createObjectURL(file))
+    if (file) {
+      setImagen(file)
+      setPhotoUrl(URL.createObjectURL(file))
+    }
+  }
+
+  async function handleSubmit (event) {
+    event.preventDefault()
+    if (isSubmitting) return
+    setError('')
+    setIsSubmitting(true)
+
+    try {
+      await registrarUsuario({
+        nombre: nombre.trim(),
+        apellido: apellido.trim(),
+        dni: dni.trim(),
+        email: email.trim(),
+        fecha_nacimiento: fechaNacimiento.trim(),
+        password: password.trim(),
+        rol_id: esMiembroComercial ? Number(rolId) : 4,
+        imagen
+      })
+      setLocation('/iniciar-sesion')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -21,9 +63,42 @@ export default function Registro () {
 
       <section className="register-content" aria-labelledby="register-title">
         <div className="register-card">
-          <h1 id="register-title">Registrarse</h1>
+          <h1 id="register-title">
+            {esMiembroComercial ? 'Miembros comerciales' : 'Registrarse'}
+          </h1>
 
-          <form className="register-form" onSubmit={(event) => event.preventDefault()}>
+          <form className="register-form" onSubmit={handleSubmit}>
+            {esMiembroComercial && (
+              <div className="register-role-select">
+                <span className="register-role-prompt" id="register-role-prompt">
+                  Seleccionar tipo de miembro:
+                </span>
+                <fieldset className="register-role-options" aria-labelledby="register-role-prompt">
+                  <legend className="register-role-legend">Tipo de miembro</legend>
+                  <label className={rolId === '2' ? 'register-role-option register-role-option-vendor is-selected' : 'register-role-option register-role-option-vendor'}>
+                    <input
+                      type="radio"
+                      name="rol_id"
+                      value="2"
+                      checked={rolId === '2'}
+                      onChange={(event) => setRolId(event.target.value)}
+                    />
+                    <span>Vendedor</span>
+                  </label>
+                  <label className={rolId === '3' ? 'register-role-option register-role-option-employee is-selected' : 'register-role-option register-role-option-employee'}>
+                    <input
+                      type="radio"
+                      name="rol_id"
+                      value="3"
+                      checked={rolId === '3'}
+                      onChange={(event) => setRolId(event.target.value)}
+                    />
+                    <span>Empleado</span>
+                  </label>
+                </fieldset>
+              </div>
+            )}
+
             <label className="register-photo" htmlFor="register-photo">
               <span className="register-avatar">
                 {photoUrl
@@ -39,7 +114,7 @@ export default function Registro () {
               <input
                 className="register-photo-input"
                 id="register-photo"
-                name="photo"
+                name="imagen"
                 type="file"
                 accept="image/*"
                 onChange={handlePhotoChange}
@@ -55,6 +130,9 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Ezequiel Andres"
                   autoComplete="given-name"
+                  value={nombre}
+                  onChange={(event) => setNombre(event.target.value)}
+                  required
                 />
               </div>
 
@@ -63,10 +141,11 @@ export default function Registro () {
                 <input
                   id="register-birthdate"
                   name="birthdate"
-                  type="text"
-                  placeholder="Ej: 25/12/2007"
+                  type="date"
                   autoComplete="bday"
-                  inputMode="numeric"
+                  value={fechaNacimiento}
+                  onChange={(event) => setFechaNacimiento(event.target.value)}
+                  required
                 />
               </div>
 
@@ -78,6 +157,9 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Suarez"
                   autoComplete="family-name"
+                  value={apellido}
+                  onChange={(event) => setApellido(event.target.value)}
+                  required
                 />
               </div>
 
@@ -89,6 +171,24 @@ export default function Registro () {
                   type="password"
                   placeholder="************"
                   autoComplete="new-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  minLength={5}
+                  required
+                />
+              </div>
+
+              <div className="register-field">
+                <label htmlFor="register-dni">DNI</label>
+                <input
+                  id="register-dni"
+                  name="dni"
+                  type="text"
+                  placeholder="Ej: 45123456"
+                  inputMode="numeric"
+                  value={dni}
+                  onChange={(event) => setDni(event.target.value)}
+                  required
                 />
               </div>
 
@@ -100,13 +200,33 @@ export default function Registro () {
                   type="email"
                   placeholder="Ej: ezequielbysuarez@gmail.com"
                   autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
                 />
               </div>
             </div>
 
-            <button className="register-submit" type="submit">Confirmar</button>
+            {error && <p className="register-error" role="alert">{error}</p>}
+
+            <button className="register-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting
+                ? 'Enviando...'
+                : esMiembroComercial
+                  ? 'Enviar solicitud'
+                  : 'Confirmar'}
+            </button>
           </form>
         </div>
+
+        <button
+          className="register-commercial-link"
+          type="button"
+          aria-expanded={esMiembroComercial}
+          onClick={() => setEsMiembroComercial((value) => !value)}
+        >
+          {esMiembroComercial ? 'Volver al registro' : '¿Quieres trabajar para nosotros?'}
+        </button>
 
         <p className="register-login">
           ¿Tienes cuenta? <a href="/iniciar-sesion">Inicia sesión</a>
