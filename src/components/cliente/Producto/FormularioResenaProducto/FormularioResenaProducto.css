@@ -1,0 +1,125 @@
+.formulario-resena-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formulario-resena-producto h2 {
+    color: #252525;
+    font-size: 19px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.formulario-resena-producto-verificado {
+    color: #f52b3a;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.formulario-resena-producto textarea {
+    width: 100%;
+    min-height: 144px;
+    padding: 14px;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    color: #252525;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.formulario-resena-producto-error {
+    color: #f52b3a;
+    font-size: 13px;
+}
+
+.formulario-resena-producto-acciones,
+.formulario-resena-producto-opciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.formulario-resena-producto-acciones button {
+    flex: 1;
+    min-height: 42px;
+    border: 1.5px solid;
+    border-radius: 24px;
+    background: #fff;
+    font: inherit;
+}
+
+.formulario-resena-producto-enviar {
+    border-color: #48c748;
+    color: #36ba36;
+}
+
+.formulario-resena-producto-cerrar {
+    border-color: #f52b3a;
+    color: #f52b3a;
+}
+
+.formulario-resena-producto-opciones {
+    justify-content: space-between;
+}
+
+.formulario-resena-producto-puntuacion {
+    display: flex;
+    gap: 3px;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+}
+
+.formulario-resena-producto-puntuacion label {
+    position: relative;
+    color: transparent;
+    cursor: pointer;
+    font-size: 34px;
+    line-height: 1;
+    -webkit-text-stroke: 1.5px #f5b400;
+}
+
+.formulario-resena-producto-puntuacion label.seleccionada {
+    color: #f5b400;
+}
+
+.formulario-resena-producto-puntuacion input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.formulario-resena-producto-input-imagen {
+    display: none;
+}
+
+.formulario-resena-producto-adjuntar,
+.formulario-resena-producto-reabrir {
+    min-height: 40px;
+    padding: 7px 14px;
+    border: 1.5px solid #a9a9a9;
+    border-radius: 24px;
+    background: #fff;
+    color: #929292;
+    font: inherit;
+    white-space: nowrap;
+}
+
+.formulario-resena-producto-adjuntar {
+    max-width: 48%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.formulario-resena-producto-reabrir {
+    align-self: flex-start;
+    border-color: #f52b3a;
+    color: #f52b3a;
+}

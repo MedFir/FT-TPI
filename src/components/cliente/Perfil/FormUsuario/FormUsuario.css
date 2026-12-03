@@ -1,0 +1,136 @@
+.form-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid #eae2dc;
+    border-radius: 24px;
+    background: #fff;
+}
+
+.form-usuario-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.form-usuario-avatar-label {
+    position: relative;
+    display: flex;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    cursor: pointer;
+}
+
+.form-usuario-avatar-label input {
+    display: none;
+}
+
+.form-usuario-avatar {
+    display: flex;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #dcdada;
+}
+
+.form-usuario-avatar img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+}
+
+.form-usuario-lapiz {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    font-size: 18px;
+    line-height: 1;
+    color: #000;
+}
+
+.form-usuario-cabecera h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.15;
+}
+
+.form-usuario-campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-usuario-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 0 calc(50% - 6px);
+    min-width: 0;
+}
+
+.form-usuario-campo label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1a1a;
+    padding-left: 4px;
+}
+
+.form-usuario-campo input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 20px;
+    background: #eceaea;
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+}
+
+.form-usuario-campo input:focus {
+    box-shadow: 0 0 0 1.5px #f42b38;
+}
+
+.form-usuario-acciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.form-usuario-btn-cancelar,
+.form-usuario-btn-confirmar {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-usuario-btn-cancelar {
+    border: 1.5px solid #f42b38;
+    color: #f42b38;
+}
+
+.form-usuario-btn-confirmar {
+    border: 1.5px solid #48c748;
+    color: #48c748;
+}
+.form-usuario-campo input {
+    color: #000;
+}
+.form-usuario-campo input::placeholder {
+    color: #555;
+}
+.form-usuario-campo input[readonly] {
+    color: #777;
+    cursor: not-allowed;
+}

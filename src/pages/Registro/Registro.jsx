@@ -57,6 +57,31 @@ export default function Registro () {
     }
   }
 
+  function handleSubmit (event) {
+    event.preventDefault()
+    setError('')
+
+    const formData = new FormData(event.currentTarget)
+
+    const datosUsuario = {
+      nombre: formData.get('firstName').trim(),
+      apellido: formData.get('lastName').trim(),
+      dni: formData.get('dni').trim(),
+      email: formData.get('email').trim(),
+      fecha_nacimiento: formData.get('birthdate'),
+      password: formData.get('password').trim(),
+      rol_id: 4
+    }
+
+    registrarUsuario(datosUsuario)
+      .then(() => {
+        setLocation('/iniciar-sesion')
+      })
+      .catch((err) => {
+        setError(err.message)
+      })
+  }
+
   return (
     <main className="register-page">
       <img className="register-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
