@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import obtenerUsuario from '../../../../services/usuarioService.js'
 import './FormularioResenaProducto.css'
 
@@ -11,7 +11,7 @@ export default function FormularioResenaProducto({ productoId }) {
     const [puntuacion, setPuntuacion] = useState(0)
     const [imagen, setImagen] = useState(null)
     const [errorContenido, setErrorContenido] = useState('')
-    const inputImagen = useRef(null)
+    const [inputImagenKey, setInputImagenKey] = useState(0)
 
     if (!usuario) return null
 
@@ -20,7 +20,7 @@ export default function FormularioResenaProducto({ productoId }) {
         setPuntuacion(0)
         setImagen(null)
         setErrorContenido('')
-        if (inputImagen.current) inputImagen.current.value = ''
+        setInputImagenKey((key) => key + 1)
     }
 
     const enviarResena = (event) => {
@@ -63,6 +63,7 @@ export default function FormularioResenaProducto({ productoId }) {
             </p>
 
             <textarea
+                aria-label="Texto de la reseña"
                 value={texto}
                 onChange={(event) => {
                     setTexto(event.target.value)
@@ -114,7 +115,8 @@ export default function FormularioResenaProducto({ productoId }) {
                 </fieldset>
 
                 <input
-                    ref={inputImagen}
+                    key={inputImagenKey}
+                    id={`resena-imagen-${productoId}`}
                     className="formulario-resena-producto-input-imagen"
                     type="file"
                     accept="image/*"
@@ -123,13 +125,12 @@ export default function FormularioResenaProducto({ productoId }) {
                         setErrorContenido('')
                     }}
                 />
-                <button
+                <label
+                    htmlFor={`resena-imagen-${productoId}`}
                     className="formulario-resena-producto-adjuntar"
-                    type="button"
-                    onClick={() => inputImagen.current?.click()}
                 >
                     {imagen ? imagen.name : 'Adjuntar imagen'}
-                </button>
+                </label>
             </div>
         </form>
     )

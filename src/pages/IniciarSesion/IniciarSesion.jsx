@@ -4,6 +4,8 @@ import { loginUsuario } from '../../services/authService'
 import './IniciarSesion.css'
 
 export default function IniciarSesion () {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [, setLocation] = useLocation()
 
@@ -11,11 +13,7 @@ export default function IniciarSesion () {
     event.preventDefault()
     setError('')
 
-    const formData = new FormData(event.currentTarget)
-    const email = formData.get('email').trim()
-    const password = formData.get('password').trim()
-
-    loginUsuario(email, password)
+    loginUsuario(email.trim(), password.trim())
       .then(() => {
         setLocation('/')
       })
@@ -40,6 +38,8 @@ export default function IniciarSesion () {
               type="email"
               placeholder="Ej: correo@example.com"
               autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
             />
 
@@ -50,6 +50,8 @@ export default function IniciarSesion () {
               type="password"
               placeholder="************"
               autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               required
             />
 

@@ -1,7 +1,9 @@
-import api from "./api";
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
+
 export function obtenerProductos() {
-  return api
-    .get("/productos")
+  return axios
+    .get(`${API_URL}/productos`, { headers: getAuthHeaders() })
     .then((resp) => {
       return resp.data;
     })

@@ -51,6 +51,7 @@ export default function FiltrosProductos({ filtros, setFiltros }) {
                     />
                     <span aria-hidden="true">-</span>
                     <input
+                        id="cliente-filtro-producto-precio-maximo"
                         type="number"
                         min="0"
                         placeholder="Máximo"

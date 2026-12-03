@@ -1,15 +1,7 @@
-import axios from "axios";
+export const URL = "http://localhost:3000";
+export const API_URL = `${URL}/api`;
 
-const api = axios.create({
-  baseURL: "http://localhost:3000/api",
-});
-
-api.interceptors.request.use((config) => {
+export function getAuthHeaders() {
   const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
-export default api;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}

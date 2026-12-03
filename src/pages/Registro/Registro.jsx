@@ -4,34 +4,42 @@ import { registrarUsuario } from '../../services/authService'
 import './Registro.css'
 
 export default function Registro () {
-  const [photoUrl, setPhotoUrl] = useState('')
+  const [nombre, setNombre] = useState('')
+  const [apellido, setApellido] = useState('')
+  const [dni, setDni] = useState('')
+  const [email, setEmail] = useState('')
+  const [fechaNacimiento, setFechaNacimiento] = useState('')
+  const [password, setPassword] = useState('')
+  const [photo, setPhoto] = useState({ file: null, previewUrl: '' })
   const [error, setError] = useState('')
   const [, setLocation] = useLocation()
+  const photoPreviewUrl = photo.previewUrl
 
   useEffect(() => {
     return () => {
-      if (photoUrl) URL.revokeObjectURL(photoUrl)
+      if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl)
     }
-  }, [photoUrl])
+  }, [photoPreviewUrl])
 
   function handlePhotoChange (event) {
-    const file = event.target.files?.[0]
-    if (file) setPhotoUrl(URL.createObjectURL(file))
+    const file = event.target.files?.[0] ?? null
+    setPhoto({
+      file,
+      previewUrl: file ? URL.createObjectURL(file) : ''
+    })
   }
 
   function handleSubmit (event) {
     event.preventDefault()
     setError('')
 
-    const formData = new FormData(event.currentTarget)
-
     const datosUsuario = {
-      nombre: formData.get('firstName').trim(),
-      apellido: formData.get('lastName').trim(),
-      dni: formData.get('dni').trim(),
-      email: formData.get('email').trim(),
-      fecha_nacimiento: formData.get('birthdate'),
-      password: formData.get('password').trim(),
+      nombre: nombre.trim(),
+      apellido: apellido.trim(),
+      dni: dni.trim(),
+      email: email.trim(),
+      fecha_nacimiento: fechaNacimiento,
+      password: password.trim(),
       rol_id: 4
     }
 
@@ -52,12 +60,11 @@ export default function Registro () {
         <div className="register-card">
           <h1 id="register-title">Registrarse</h1>
 
-          {/* MODIFICADO: se reemplazó (event) => event.preventDefault() por handleSubmit */}
           <form className="register-form" onSubmit={handleSubmit}>
             <label className="register-photo" htmlFor="register-photo">
               <span className="register-avatar">
-                {photoUrl
-                  ? <img src={photoUrl} alt="" />
+                {photo.previewUrl
+                  ? <img src={photo.previewUrl} alt="" />
                   : (
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                       <circle cx="12" cy="7" r="4" />
@@ -85,7 +92,9 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Ezequiel Andres"
                   autoComplete="given-name"
-                  required // AGREGADO: validación obligatoria
+                  value={nombre}
+                  onChange={(event) => setNombre(event.target.value)}
+                  required
                 />
               </div>
 
@@ -94,9 +103,11 @@ export default function Registro () {
                 <input
                   id="register-birthdate"
                   name="birthdate"
-                  type="date" // MODIFICADO: cambiado de "text" a "date" para enviar formato YYYY-MM-DD a MySQL
+                  type="date"
                   autoComplete="bday"
-                  required // AGREGADO: validación obligatoria
+                  value={fechaNacimiento}
+                  onChange={(event) => setFechaNacimiento(event.target.value)}
+                  required
                 />
               </div>
 
@@ -108,7 +119,9 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: Suarez"
                   autoComplete="family-name"
-                  required // AGREGADO: validación obligatoria
+                  value={apellido}
+                  onChange={(event) => setApellido(event.target.value)}
+                  required
                 />
               </div>
 
@@ -120,11 +133,12 @@ export default function Registro () {
                   type="password"
                   placeholder="************"
                   autoComplete="new-password"
-                  required // AGREGADO: validación obligatoria
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
                 />
               </div>
 
-              {/* AGREGADO: campo dni requerido por el POST /api/usuarios del backend */}
               <div className="register-field">
                 <label htmlFor="register-dni">DNI</label>
                 <input
@@ -133,6 +147,8 @@ export default function Registro () {
                   type="text"
                   placeholder="Ej: 45123456"
                   inputMode="numeric"
+                  value={dni}
+                  onChange={(event) => setDni(event.target.value)}
                   required
                 />
               </div>
@@ -145,6 +161,8 @@ export default function Registro () {
                   type="email"
                   placeholder="Ej: ezequielbysuarez@gmail.com"
                   autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   required
                 />
               </div>

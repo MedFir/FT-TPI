@@ -1,8 +1,9 @@
-import api from "./api";
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
 
 export function loginUsuario(email, password) {
-  return api
-    .post("/usuarios/login", { email, password })
+  return axios
+    .post(`${API_URL}/usuarios/login`, { email, password }, { headers: getAuthHeaders() })
     .then((resp) => {
       const { token, user } = resp.data;
       localStorage.setItem("token", token);
@@ -17,8 +18,8 @@ export function loginUsuario(email, password) {
 
 export function registrarUsuario(datosUsuario) {
   // datosUsuario debe tener: { nombre, apellido, dni, email, fecha_nacimiento, password, rol_id }
-  return api
-    .post("/usuarios", datosUsuario)
+  return axios
+    .post(`${API_URL}/usuarios`, datosUsuario, { headers: getAuthHeaders() })
     .then((resp) => resp.data)
     .catch((error) => {
       const mensaje = error.response?.data?.error || "Error al registrar usuario";

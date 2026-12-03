@@ -1,33 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { actualizarUsuario } from '../../../../services/usuarioService.js';
 import './FormUsuario.css';
 
 export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuardado }) {
-  const [previewImagen, setPreviewImagen] = useState(
-    usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png'
+  const [nombre, setNombre] = useState(usuarioInicial?.nombre ?? '');
+  const [apellido, setApellido] = useState(usuarioInicial?.apellido ?? '');
+  const [fechaNacimiento, setFechaNacimiento] = useState(
+    usuarioInicial?.fecha_nacimiento ? usuarioInicial.fecha_nacimiento.slice(0, 10) : ''
   );
+  const [imagen, setImagen] = useState({
+    file: null,
+    previewUrl: usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png',
+  });
   const [error, setError] = useState('');
+  const previewUrl = imagen.previewUrl;
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const handleImagenChange = (event) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setPreviewImagen(URL.createObjectURL(file));
-    }
+    const file = event.target.files?.[0] ?? null;
+    setImagen({
+      file,
+      previewUrl: file
+        ? URL.createObjectURL(file)
+        : usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png',
+    });
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
     setError('');
-    const formData = new FormData(event.target);
-
-    const nombre = formData.get('nombre').trim();
-    const apellido = formData.get('apellido').trim();
-    const fecha_nacimiento = formData.get('fecha_nacimiento').trim();
-
     const datos = {
-      nombre,
-      apellido,
-      fecha_nacimiento,
+      nombre: nombre.trim(),
+      apellido: apellido.trim(),
+      fecha_nacimiento: fechaNacimiento.trim(),
     };
 
     actualizarUsuario(datos)
@@ -49,7 +59,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
       <div className="form-usuario-cabecera">
         <label className="form-usuario-avatar-label" htmlFor="form-usuario-imagen">
           <div className="form-usuario-avatar">
-            <img src={previewImagen} alt="" />
+            <img src={imagen.previewUrl} alt="" />
           </div>
           <span className="form-usuario-lapiz" aria-hidden="true">✎</span>
           <input
@@ -71,7 +81,8 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
             name="nombre"
             type="text"
             placeholder="Ej: Ezequiel Andres"
-            defaultValue={usuarioInicial?.nombre ?? ''}
+            value={nombre}
+            onChange={(event) => setNombre(event.target.value)}
             required
             minLength={2}
             maxLength={40}
@@ -86,11 +97,8 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
             id="form-usuario-fecha"
             name="fecha_nacimiento"
             type="date"
-            defaultValue={
-              usuarioInicial?.fecha_nacimiento
-                ? usuarioInicial.fecha_nacimiento.slice(0, 10)
-                : ''
-            }
+            value={fechaNacimiento}
+            onChange={(event) => setFechaNacimiento(event.target.value)}
             required
           />
         </div>
@@ -102,7 +110,8 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
             name="apellido"
             type="text"
             placeholder="Ej: Suarez"
-            defaultValue={usuarioInicial?.apellido ?? ''}
+            value={apellido}
+            onChange={(event) => setApellido(event.target.value)}
             required
             minLength={2}
             maxLength={40}
@@ -116,7 +125,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
           <input
             id="form-usuario-dni"
             type="text"
-            defaultValue={usuarioInicial?.dni ?? ''}
+            value={usuarioInicial?.dni ?? ''}
             readOnly
           />
         </div>
@@ -127,7 +136,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
             id="form-usuario-email"
             type="email"
             placeholder="Ej: correo@example.com"
-            defaultValue={usuarioInicial?.email ?? ''}
+            value={usuarioInicial?.email ?? ''}
             readOnly
           />
         </div>

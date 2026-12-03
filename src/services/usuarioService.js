@@ -1,4 +1,5 @@
-import api from "./api";
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
 
 export default function obtenerUsuario() {
   const usuarioGuardado = localStorage.getItem("usuario");
@@ -19,8 +20,8 @@ export default function obtenerUsuario() {
 }
 
 export function actualizarUsuario(datosActualizados) {
-  return api
-    .put("/usuarios", datosActualizados)
+  return axios
+    .put(`${API_URL}/usuarios`, datosActualizados, { headers: getAuthHeaders() })
     .then((resp) => {
       const usuarioGuardado = JSON.parse(localStorage.getItem("usuario") || "{}");
       const usuarioNuevo = { ...usuarioGuardado, ...datosActualizados };

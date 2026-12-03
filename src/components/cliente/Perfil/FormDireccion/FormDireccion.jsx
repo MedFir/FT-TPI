@@ -1,30 +1,30 @@
+import { useState } from 'react';
 import './FormDireccion.css';
 
 export default function FormDireccion({ direccionInicial = null }) {
+  const [nombreDireccion, setNombreDireccion] = useState(direccionInicial?.nombre_direccion ?? '');
+  const [calle, setCalle] = useState(direccionInicial?.calle ?? '');
+  const [numero, setNumero] = useState(direccionInicial?.numero ?? '');
+  const [piso, setPiso] = useState(direccionInicial?.piso ?? '');
+  const [depto, setDepto] = useState(direccionInicial?.depto ?? '');
+  const [barrio, setBarrio] = useState(direccionInicial?.barrio ?? '');
+  const [ciudad, setCiudad] = useState(direccionInicial?.ciudad ?? '');
+  const [provincia, setProvincia] = useState(direccionInicial?.provincia ?? '');
+  const [referencia, setReferencia] = useState(direccionInicial?.referencia ?? '');
+
   const handleSubmit = (event) => {
     event.preventDefault();
-    const formData = new FormData(event.target);
-
-    const nombre_direccion = formData.get('nombre_direccion').trim();
-    const calle = formData.get('calle').trim();
-    const numero = formData.get('numero').trim();
-    const piso = formData.get('piso').trim();
-    const depto = formData.get('depto').trim();
-    const barrio = formData.get('barrio').trim();
-    const ciudad = formData.get('ciudad').trim();
-    const provincia = formData.get('provincia').trim();
-    const referencia = formData.get('referencia').trim();
 
     const datos = {
-      nombre_direccion,
-      calle,
-      numero,
-      piso,
-      depto,
-      barrio,
-      ciudad,
-      provincia,
-      referencia,
+      nombre_direccion: nombreDireccion.trim(),
+      calle: calle.trim(),
+      numero: numero.trim(),
+      piso: piso.trim(),
+      depto: depto.trim(),
+      barrio: barrio.trim(),
+      ciudad: ciudad.trim(),
+      provincia: provincia.trim(),
+      referencia: referencia.trim(),
     };
 
     console.log(datos);
@@ -44,7 +44,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="nombre_direccion"
           type="text"
           placeholder="Ej: Trabajo"
-          defaultValue={direccionInicial?.nombre_direccion ?? ''}
+          value={nombreDireccion}
+          onChange={(event) => setNombreDireccion(event.target.value)}
           required
           minLength={2}
           maxLength={25}
@@ -60,7 +61,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="calle"
           type="text"
           placeholder="Ej: San Martin"
-          defaultValue={direccionInicial?.calle ?? ''}
+          value={calle}
+          onChange={(event) => setCalle(event.target.value)}
           required
           minLength={3}
           maxLength={40}
@@ -76,7 +78,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="numero"
           type="text"
           placeholder="Ej: 450"
-          defaultValue={direccionInicial?.numero ?? ''}
+          value={numero}
+          onChange={(event) => setNumero(event.target.value)}
           required
           maxLength={10}
           pattern="[0-9A-Za-z\-\/]+"
@@ -91,7 +94,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="piso"
           type="text"
           placeholder="Ej: 2"
-          defaultValue={direccionInicial?.piso ?? ''}
+          value={piso}
+          onChange={(event) => setPiso(event.target.value)}
           maxLength={10}
         />
       </div>
@@ -103,7 +107,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="depto"
           type="text"
           placeholder="Ej: A"
-          defaultValue={direccionInicial?.depto ?? ''}
+          value={depto}
+          onChange={(event) => setDepto(event.target.value)}
           maxLength={10}
         />
       </div>
@@ -115,7 +120,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="barrio"
           type="text"
           placeholder="Ej: Microcentro"
-          defaultValue={direccionInicial?.barrio ?? ''}
+          value={barrio}
+          onChange={(event) => setBarrio(event.target.value)}
           maxLength={35}
         />
       </div>
@@ -127,7 +133,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="ciudad"
           type="text"
           placeholder="Ej: Ushuaia"
-          defaultValue={direccionInicial?.ciudad ?? ''}
+          value={ciudad}
+          onChange={(event) => setCiudad(event.target.value)}
           required
           minLength={3}
           maxLength={30}
@@ -143,7 +150,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="provincia"
           type="text"
           placeholder="Ej: Tierra del Fuego"
-          defaultValue={direccionInicial?.provincia ?? ''}
+          value={provincia}
+          onChange={(event) => setProvincia(event.target.value)}
           required
           minLength={3}
           maxLength={30}
@@ -159,7 +167,8 @@ export default function FormDireccion({ direccionInicial = null }) {
           name="referencia"
           type="text"
           placeholder="Ej: Frente a la plaza"
-          defaultValue={direccionInicial?.referencia ?? ''}
+          value={referencia}
+          onChange={(event) => setReferencia(event.target.value)}
           maxLength={100}
         />
       </div>

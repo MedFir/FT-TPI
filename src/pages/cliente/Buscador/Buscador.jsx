@@ -1,7 +1,9 @@
 import { useLocation } from 'wouter'
+import { useState } from 'react'
 import './Buscador.css'
 
 export default function Buscador({ filtrosAbiertos, onToggleFiltros }) {
+    const [busqueda, setBusqueda] = useState('')
     const [location] = useLocation()
     if (location === '/pedidos' || location === '/perfil') return null
 
@@ -16,6 +18,8 @@ export default function Buscador({ filtrosAbiertos, onToggleFiltros }) {
                     type="search"
                     placeholder="¿Qué tenés ganas de comer hoy?"
                     aria-label="Buscar comida"
+                    value={busqueda}
+                    onChange={(event) => setBusqueda(event.target.value)}
                 />
                 {mostrarFiltros && (
                     <button
