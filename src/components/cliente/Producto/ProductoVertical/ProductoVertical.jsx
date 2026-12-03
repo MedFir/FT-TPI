@@ -1,10 +1,18 @@
 import './ProductoVertical.css'
 import { useLocation } from 'wouter'
+import { useState } from 'react'
+import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
 export default function ProductoVertical({producto}){
     const [, setLocation] = useLocation()
+    const [agregado, setAgregado] = useState(false)
 
     const abrirDetalle = () => setLocation(`/producto/${producto.id}`)
+    const agregar = (event) => {
+        event.stopPropagation()
+        agregarProductoAlCarrito(producto)
+        setAgregado(true)
+    }
 
     return(
         <div
@@ -21,7 +29,7 @@ export default function ProductoVertical({producto}){
                     <div style={{backgroundColor: producto.esta_disponible ? "#25A55B" : "#F52B3A"}}></div>
                     <p style={{color: producto.esta_disponible ? "#25A55B" : "#F52B3A"}}>Disponible</p>
                 </div>
-                <button type="button" onClick={(event) => event.stopPropagation()}>+ Agregar</button>
+                <button type="button" onClick={agregar}>{agregado ? 'Agregado' : '+ Agregar'}</button>
             </div>
         </div>
     )

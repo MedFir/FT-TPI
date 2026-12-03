@@ -1,0 +1,140 @@
+.carrito-proceso {
+    width: calc(100% - 36px);
+    max-width: 590px;
+    margin: 0 auto;
+    padding: 14px;
+    border-radius: 22px;
+    background: #fff;
+}
+
+.carrito-seguimiento {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 20px 0 26px;
+}
+
+.carrito-paso {
+    position: relative;
+    display: flex;
+    width: 33%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #111;
+    font-size: 11px;
+    text-align: center;
+}
+
+.carrito-paso-circulo {
+    z-index: 1;
+    display: flex;
+    width: 54px;
+    height: 54px;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #d9d9d9;
+    border-radius: 50%;
+    background: #fff;
+    color: #d9d9d9;
+    font-size: 22px;
+}
+
+.carrito-paso-activo .carrito-paso-circulo {
+    border-color: #4ac447;
+    color: #4ac447;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.carrito-paso-en-curso .carrito-paso-circulo {
+    outline: 2px solid #168bff;
+    outline-offset: 0;
+}
+
+.carrito-seguimiento-linea {
+    position: absolute;
+    top: 45px;
+    width: 34%;
+    height: 4px;
+    background: #d9d9d9;
+}
+
+.carrito-seguimiento-linea-primera {
+    left: 16%;
+}
+
+.carrito-seguimiento-linea-segunda {
+    left: 50%;
+}
+
+.carrito-seguimiento-linea-activa {
+    background: #4ac447;
+}
+
+.carrito-estado-envio {
+    padding: 14px 0 0;
+    border-top: 1px solid #111;
+    color: #111;
+    font-size: 12px;
+}
+
+.carrito-entregado {
+    padding-top: 14px;
+    border-top: 1px solid #111;
+    color: #111;
+    text-align: center;
+}
+
+.carrito-entregado h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.carrito-entregado p {
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+.carrito-productos-entregados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding-bottom: 4px;
+}
+
+.carrito-producto-entregado {
+    display: flex;
+    width: calc(50% - 6px);
+    min-height: 84px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: #eee;
+    color: #252525;
+    text-align: left;
+    cursor: pointer;
+}
+
+.carrito-producto-entregado img {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f7eade;
+    object-fit: cover;
+}
+
+.carrito-producto-entregado span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+}

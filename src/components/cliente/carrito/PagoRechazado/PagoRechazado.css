@@ -1,0 +1,47 @@
+.carrito-pago-rechazado {
+    display: flex;
+    min-height: 205px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 8px 22px;
+    color: #111;
+    text-align: center;
+}
+
+.carrito-pago-rechazado-icono {
+    display: flex;
+    width: 98px;
+    height: 98px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f52b3a;
+    color: #fff;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.carrito-pago-rechazado h2 {
+    margin-top: 2px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.carrito-pago-rechazado p {
+    font-size: 13px;
+}
+
+.carrito-pago-rechazado button {
+    min-height: 38px;
+    margin-top: 5px;
+    padding: 7px 20px;
+    border: 1px solid #f52b3a;
+    border-radius: 22px;
+    background: #fff;
+    color: #f52b3a;
+    font: inherit;
+    cursor: pointer;
+}

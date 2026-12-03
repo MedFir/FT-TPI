@@ -14,6 +14,9 @@
     border: solid 2px #EAE2DC;
 }
 .navbarClienteBody .navbar-vista,.navbarClienteBody .navbar-carrito{
+    border: 0;
+    background: transparent;
+    color: inherit;
     border-radius: 15px;
     display: flex;
     justify-content: center;

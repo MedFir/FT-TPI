@@ -131,9 +131,11 @@
 }
 
 .producto-detalle-titulo h1 {
+    min-width: 0;
     color: #252525;
     font-size: 26px;
     line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
 .producto-detalle-titulo p {

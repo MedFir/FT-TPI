@@ -1,10 +1,18 @@
 import './ProductoHorizontal.css'
 import { useLocation } from 'wouter'
+import { useState } from 'react'
+import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
 export default function ProductoHorizontal({ producto }) {
     const [, setLocation] = useLocation()
+    const [agregado, setAgregado] = useState(false)
 
     const abrirDetalle = () => setLocation(`/producto/${producto.id}`)
+    const agregar = (event) => {
+        event.stopPropagation()
+        agregarProductoAlCarrito(producto)
+        setAgregado(true)
+    }
 
     return (
         <article
@@ -34,9 +42,9 @@ export default function ProductoHorizontal({ producto }) {
             <button
                 className="cliente-producto-horizontal-agregar"
                 type="button"
-                onClick={(event) => event.stopPropagation()}
+                onClick={agregar}
             >
-                + Agregar
+                {agregado ? 'Agregado' : '+ Agregar'}
             </button>
         </article>
     )

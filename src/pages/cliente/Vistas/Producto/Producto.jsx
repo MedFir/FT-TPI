@@ -8,12 +8,14 @@ import FormularioResenaProducto from '../../../../components/cliente/Producto/Fo
 import negocios, { getNegocioById } from '../../../../services/negociosService.js'
 import resenas from '../../../../services/resenasService.js'
 import { obtenerProductos } from '../../../../services/productosService.js'
+import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
 export default function Producto() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
     const [carga, setCarga] = useState({ id: null, productos: [], error: false })
     const [imagenModal, setImagenModal] = useState(null)
+    const [productoAgregado, setProductoAgregado] = useState(null)
 
     useEffect(() => {
         let activo = true
@@ -55,6 +57,15 @@ export default function Producto() {
         (resena) => Number(resena.producto_id) === Number(producto.id) && !resena.eliminado
     )
     const negociosDestacados = negocios.slice(0, 3)
+    const agregarAlCarrito = () => {
+        agregarProductoAlCarrito(producto)
+        setProductoAgregado(producto.id)
+    }
+
+    const comprarAhora = () => {
+        const carritoId = agregarProductoAlCarrito(producto)
+        setLocation(`/carrito/${carritoId}`)
+    }
 
     return (
         <section className="producto-detalle">
@@ -86,8 +97,10 @@ export default function Producto() {
                 <p className="producto-detalle-precio">${Number(producto.precio).toLocaleString('es-AR')}</p>
                 <p className="producto-detalle-descripcion">{producto.descripcion}</p>
                 <div className="producto-detalle-acciones">
-                    <button className="producto-detalle-agregar" type="button">+ Agregar al carrito</button>
-                    <button className="producto-detalle-comprar" type="button">¡Comprar ahora!</button>
+                    <button className="producto-detalle-agregar" type="button" onClick={agregarAlCarrito}>
+                        {productoAgregado === producto.id ? 'Agregado al carrito' : '+ Agregar al carrito'}
+                    </button>
+                    <button className="producto-detalle-comprar" type="button" onClick={comprarAhora}>¡Comprar ahora!</button>
                 </div>
             </div>
 
