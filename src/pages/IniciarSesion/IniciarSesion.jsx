@@ -23,15 +23,15 @@ export default function IniciarSesion () {
   }
 
   return (
-    <main className="login-page">
+    <div className="login-page">
       <img className="login-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
 
-      <section className="login-content" aria-labelledby="login-title">
+      <div className="login-content">
         <div className="login-card">
           <h1 id="login-title">Iniciar sesión</h1>
 
           <form className="login-form" onSubmit={handleSubmit}>
-            <label htmlFor="login-email">Correo electrónico</label>
+            <span className="login-label">Correo electrónico</span>
             <input
               id="login-email"
               name="email"
@@ -43,7 +43,7 @@ export default function IniciarSesion () {
               required
             />
 
-            <label htmlFor="login-password">Contraseña</label>
+            <span className="login-label">Contraseña</span>
             <input
               id="login-password"
               name="password"
@@ -58,7 +58,7 @@ export default function IniciarSesion () {
             {error && <p className="login-error">{error}</p>}
 
             <button className="login-submit" type="submit">Confirmar</button>
-            <button className="login-google" type="button" aria-label="Iniciar sesión con Google">
+            <button className="login-google" type="button">
               <img src="/Login/google-auth.png" alt="" />
             </button>
           </form>
@@ -67,7 +67,7 @@ export default function IniciarSesion () {
         <p className="login-register">
           ¿No tienes cuenta? <a href="/registro">Regístrate</a>
         </p>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }

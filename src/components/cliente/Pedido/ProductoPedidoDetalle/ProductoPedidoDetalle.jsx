@@ -7,8 +7,8 @@ export default function ProductoPedidoDetalle({ producto }) {
     const unidad = producto.cantidad === 1 ? 'unidad' : 'unidades'
 
     return (
-        <article className="ProductoPedidoDetalle">
-            <span className="ProductoPedidoDetalleIcono" aria-hidden="true">
+        <div className="ProductoPedidoDetalle">
+            <span className="ProductoPedidoDetalleIcono">
                 {producto.icono}
             </span>
             <div className="ProductoPedidoDetalleDatos">
@@ -25,6 +25,6 @@ export default function ProductoPedidoDetalle({ producto }) {
                     <strong>$ {formatoPrecio.format(subtotal)}</strong>
                 </p>
             </div>
-        </article>
+        </div>
     )
 }

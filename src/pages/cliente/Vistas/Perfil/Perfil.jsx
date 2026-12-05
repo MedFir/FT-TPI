@@ -33,9 +33,9 @@ export default function Perfil() {
 
     if (!usuario) {
         return (
-            <section className="Perfil" aria-label="Perfil del usuario">
-                <article className="PerfilNoLogueado">
-                    <div className="PerfilNoLogueadoIcono" aria-hidden="true">
+            <div className="Perfil">
+                <div className="PerfilNoLogueado">
+                    <div className="PerfilNoLogueadoIcono">
                         <img src="/clientes/general/usuarioAvatar.png" alt="" />
                     </div>
                     <h2>No has iniciado sesión</h2>
@@ -44,13 +44,13 @@ export default function Perfil() {
                         <a className="PerfilBtnPrimario" href="/iniciar-sesion">Iniciar sesión</a>
                         <a className="PerfilBtnSecundario" href="/registro">Crear una nueva cuenta</a>
                     </div>
-                </article>
-            </section>
+                </div>
+            </div>
         )
     }
 
     return (
-        <section className="Perfil" aria-label="Perfil del usuario">
+        <div className="Perfil">
 
             {/* muestra el aviso de éxito al editar datos del usuario */}
             {mensajeExito && (
@@ -65,14 +65,14 @@ export default function Perfil() {
                     onGuardado={handleUsuarioGuardado} //actualiza el estado de usuario y regresa a la vista de perfil
                 />
             ) : (
-                <article
+                <div
                     className="PerfilUsuario"
                     onClick={() => {
                         setMensajeExito('') //limpia el aviso si vuelve a abrir la edición
                         setEditandoUsuario(true)
                     }}
                 >
-                    <div className="PerfilUsuarioAvatar" aria-hidden="true">
+                    <div className="PerfilUsuarioAvatar">
                         {usuario.imagen_url ? (
                             <img src={usuario.imagen_url} alt="" />
                         ) : (
@@ -85,18 +85,17 @@ export default function Perfil() {
                         className="PerfilCerrarSesion"
                         type="button"
                         onClick={handleCerrarSesion}
-                        aria-label="Cerrar sesión"
                     >
                         <img src="/Login/logout.png" alt="" />
                     </button>
-                </article>
+                </div>
             )}
 
             {/* Metodos de pago */}
-            <article className="PerfilMetodosPago">
+            <div className="PerfilMetodosPago">
                 <header className="PerfilSeccionTitulo">
                     <h2>Metodos de pago</h2>
-                    <button className="PerfilCrearMetodoPago" type="button" aria-label="Agregar metodo de pago">
+                    <button className="PerfilCrearMetodoPago" type="button">
                         <img src="/perfil/create.png" alt="" />
                     </button>
                 </header>
@@ -109,10 +108,10 @@ export default function Perfil() {
                 ) : (
                     <p className="PerfilMetodosPagoVacios">No tenes metodos de pago cargados</p>
                 )}
-            </article>
+            </div>
 
             {/* Direcciones */}
-            <article className="PerfilDirecciones">
+            <div className="PerfilDirecciones">
                 <header className="PerfilDireccionSeccionTitulo">
                     <div className="PerfilSeccionTitulo">
                         <h2>Direccion seleccionada</h2>
@@ -120,21 +119,20 @@ export default function Perfil() {
                         {formDireccion ? (
                             <div className='PerfilFormDireccionBotones'>
 
-                                <button onClick={() => setFormDireccion(!formDireccion)} type="button" aria-label="Agregar direccion">
+                                <button onClick={() => setFormDireccion(!formDireccion)} type="button">
                                     <img src="/perfil/cancel.png" alt="cerrar formulario" />
                                 </button>
 
                                 <button
                                     form="form-nueva-direccion"
                                     type="submit"
-                                    aria-label="Confirmar direccion"
                                 >
                                     <img src="/perfil/submit.png" alt="enviar formulario" />
                                 </button>
 
                             </div>
                         ):(
-                            <button onClick={() => setFormDireccion(!formDireccion)} type="button" aria-label="Agregar direccion">
+                            <button onClick={() => setFormDireccion(!formDireccion)} type="button">
                                 <img src="/perfil/create.png" alt="abrir formulario" />
                             </button>
                         )}
@@ -173,8 +171,9 @@ export default function Perfil() {
                 ) : (
                     <p className="PerfilDireccionesVacias">No tenes direcciones cargadas</p>
                 )}
-            </article>
+            </div>
 
-        </section>
+
+        </div>
     )
 }

@@ -2,6 +2,7 @@ import './ProductoHorizontal.css'
 import { useLocation } from 'wouter'
 import { useState } from 'react'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
+import { getUploadImageUrl } from '../../../../services/api.js'
 
 export default function ProductoHorizontal({ producto }) {
     const [, setLocation] = useLocation()
@@ -15,24 +16,21 @@ export default function ProductoHorizontal({ producto }) {
     }
 
     return (
-        <article
+        <div
             className="cliente-producto-horizontal"
             onClick={abrirDetalle}
         >
-            <div className="cliente-producto-horizontal-imagen" aria-hidden="true">
-                {producto.imagen_url && <img src={producto.imagen_url} alt="" />}
+            <div className="cliente-producto-horizontal-imagen">
+                {producto.imagen_url && <img src={getUploadImageUrl(producto.imagen_url)} alt={producto.imagen_url} />}
             </div>
             <div className="cliente-producto-horizontal-detalle">
                 <h2>{producto.nombre}</h2>
                 <p className="cliente-producto-horizontal-negocio">{producto.descripcion}</p>
-                <p
-                    className="cliente-producto-horizontal-calificacion"
-                    aria-label={`Calificación media: ${producto.puntuacion_media} de 5`}
-                >
-                    <span aria-hidden="true">★</span> {producto.puntuacion_media}
+                <p className="cliente-producto-horizontal-calificacion">
+                    <span>★</span> {producto.puntuacion_media}
                 </p>
                 <p className="cliente-producto-horizontal-disponibilidad">
-                    <span aria-hidden="true" />
+                    <span />
                     {producto.esta_disponible ? 'Disponible' : 'No disponible'}
                 </p>
                 <p className="cliente-producto-horizontal-precio">
@@ -46,6 +44,6 @@ export default function ProductoHorizontal({ producto }) {
             >
                 {agregado ? 'Agregado' : '+ Agregar'}
             </button>
-        </article>
+        </div>
     )
 }

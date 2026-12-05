@@ -18,7 +18,7 @@ export default function Direccion() {
 
     return (
         <Link href="/perfil" className="cliente-header-direccion">
-            <span className="cliente-header-direccion-punto" aria-hidden="true" />
+            <span className="cliente-header-direccion-punto" />
             {direccionSeleccionada ? (
                 <span>{direccionSeleccionada.nombre_direccion} - {direccionSeleccionada.calle} {direccionSeleccionada.numero}</span>
             ) : (

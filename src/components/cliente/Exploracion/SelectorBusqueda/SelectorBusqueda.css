@@ -1,6 +1,6 @@
 .cliente-exploracion-buscar {
     display: grid;
-    grid-template-columns: minmax(70px, 30%) minmax(0, 1fr);
+    grid-template-columns: 70px auto;
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
@@ -12,7 +12,7 @@
 
 .cliente-exploracion-opciones {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 50%);
     padding: 4px;
     border-radius: 999px;
     background: #ededed;

@@ -70,7 +70,7 @@ export default function Home() {
         </div>
 
         <h2>Para vos</h2>
-        <h3 style={{color: "#77706C"}}>Recomendados segun tus gustos</h3>
+        <h3 className="home-recomendados-titulo" style={{color: "#77706C"}}>Recomendados segun tus gustos</h3>
 
         <div className="ListaParaVos">
             {cuatroProductos.map((producto) => (

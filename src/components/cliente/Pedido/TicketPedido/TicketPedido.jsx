@@ -25,16 +25,13 @@ export default function TicketPedido({ pedido, onSelect }) {
     }
 
     return (
-        <article
+        <div
             className="TicketPedido"
-            role="button"
-            tabIndex={0}
             onClick={onSelect}
             onKeyDown={seleccionarConTeclado}
-            aria-label={`Ver pedido de ${pedido.negocio_nombre}`}
         >
             <div className="TicketPedidoNegocio">
-                <span className="TicketPedidoNegocioIcono" aria-hidden="true">
+                <span className="TicketPedidoNegocioIcono">
                     {pedido.negocio_icono}
                 </span>
                 <div className="TicketPedidoNegocioDatos">
@@ -52,19 +49,18 @@ export default function TicketPedido({ pedido, onSelect }) {
                 <span>$ {formatoPrecio.format(total)}</span>
             </div>
 
-            <ul className="TicketPedidoProductos" aria-label="Productos del pedido">
+            <ul className="TicketPedidoProductos">
                 {pedido.productos.flatMap((producto) =>
                     Array.from({ length: producto.cantidad }, (_, indice) => (
                         <li
                             className="TicketPedidoProducto"
                             key={`${producto.id}-${indice}`}
-                            aria-label={producto.nombre}
                         >
-                            <span aria-hidden="true">{producto.icono}</span>
+                            <span>{producto.icono}</span>
                         </li>
                     )),
                 )}
             </ul>
-        </article>
+        </div>
     )
 }

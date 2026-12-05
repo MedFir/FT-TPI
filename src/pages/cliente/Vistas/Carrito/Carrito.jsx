@@ -1,107 +1,105 @@
 import './Carrito.css'
 import { useEffect, useState } from 'react'
-import { useLocation, useParams } from 'wouter'
-import ListaCarritos from '../../../../components/cliente/carrito/ListaCarritos/ListaCarritos.jsx'
+import { useLocation } from 'wouter'
 import { getUploadImageUrl } from '../../../../services/api.js'
 import {
     cambiarCantidadProducto,
     eliminarProductoDelCarrito,
-    obtenerCarrito,
+    obtenerCarritos,
     obtenerSubtotal,
     suscribirCarritos,
 } from '../../../../services/carritoService.js'
 
-function moneda(valor) {
-    return Number(valor).toLocaleString('es-AR')
-}
-
 export default function Carrito() {
-    const { id } = useParams()
+    const [carritos, setCarritos] = useState(() => obtenerCarritos())
     const [, setLocation] = useLocation()
-    const [carrito, setCarrito] = useState(() => id ? obtenerCarrito(id) : null)
 
-    useEffect(() => {
-        return suscribirCarritos(() => setCarrito(id ? obtenerCarrito(id) : null))
-    }, [id])
+    useEffect(() => suscribirCarritos(() => setCarritos(obtenerCarritos())), [])
 
-    if (!id) {
-        return <section className="carrito-pagina"><ListaCarritos /></section>
-    }
-
-    if (!carrito || carrito.estado !== 'local') {
-        return (
-            <section className="carrito-pagina">
-                <section className="carrito-detalle">
-                    <p className="carrito-vacio">Este carrito ya no está disponible.</p>
-                    <button className="carrito-boton-principal" type="button" onClick={() => setLocation('/carrito')}>
-                        Volver a mis carritos
-                    </button>
-                </section>
-            </section>
-        )
-    }
-
-    const subtotal = obtenerSubtotal(carrito)
     return (
-        <section className="carrito-pagina">
-            <section className="carrito-detalle">
-                <div className="carrito-titulo">
-                    <button className="carrito-volver" type="button" aria-label="Volver a mis carritos" onClick={() => setLocation('/carrito')}>‹</button>
-                    <h1>Tu carrito <span>|</span> {carrito.negocio}</h1>
-                </div>
-                <h2 className="carrito-negocio">{carrito.negocio}</h2>
-                {carrito.productos.length === 0 ? (
-                    <p className="carrito-vacio">No quedan productos en este carrito.</p>
-                ) : carrito.productos.map((producto) => (
-                    <article className="carrito-producto" key={producto.id}>
-                        <img className="carrito-producto-imagen" src={getUploadImageUrl(producto.imagen)} alt="" />
-                        <div className="carrito-producto-info">
-                            <p>{producto.nombre}</p>
-                            <div className="carrito-producto-acciones">
-                                <button
-                                    className="carrito-eliminar"
-                                    type="button"
-                                    aria-label={`Eliminar ${producto.nombre}`}
-                                    onClick={() => eliminarProductoDelCarrito(carrito.id, producto.id)}
-                                >
-                                    <img src="/perfil/trash.png" alt="" />
-                                </button>
-                                <button
-                                    type="button"
-                                    aria-label={`Quitar una unidad de ${producto.nombre}`}
-                                    onClick={() => cambiarCantidadProducto(carrito.id, producto.id, -1)}
-                                >
-                                    −
-                                </button>
-                                <span>{producto.cantidad}</span>
-                                <button
-                                    type="button"
-                                    aria-label={`Agregar una unidad de ${producto.nombre}`}
-                                    onClick={() => cambiarCantidadProducto(carrito.id, producto.id, 1)}
-                                >
-                                    +
-                                </button>
-                                <small>C/U: <strong>${moneda(producto.precio)}</strong></small>
-                            </div>
-                        </div>
-                        <div className="carrito-producto-total">
-                            <span>Total:</span>
-                            <strong>${moneda(producto.precio * producto.cantidad)}</strong>
-                        </div>
-                    </article>
-                ))}
-                {carrito.productos.length > 0 && (
-                    <div className="carrito-resumen">
-                        <p className="carrito-subtotal">
-                            <span>Subtotal:</span>
-                            <strong>${moneda(subtotal)}</strong>
-                        </p>
-                        <button className="carrito-boton-principal" type="button" onClick={() => setLocation(`/carrito/${carrito.id}/pago`)}>
-                            Ir a pagar
-                        </button>
+        <div className="carrito-pagina">
+            <div className="lista-carritos">
+                        <h1>Carritos de compras</h1>
+                        {carritos.length === 0
+                            ? <p className="lista-carritos-vacia">Todavía no tienes carritos.</p>
+                            : (
+                                <div className="lista-carritos-elementos">
+                                    {carritos.map((carrito, index) => {
+                                        const enEnvio = carrito.estado === 'enviado'
+                                        const subtotal = obtenerSubtotal(carrito)
+            
+                                        return (
+                                            <div className="lista-carrito-item" key={carrito.id}>
+                                                <div className="lista-carrito-cabecera">
+                                                    <div>
+                                                        <span className="lista-carrito-numero">Carrito {index + 1}</span>
+                                                        <h2>{carrito.negocio}</h2>
+                                                    </div>
+                                                    <span className={`lista-carrito-estado ${enEnvio ? 'lista-carrito-estado-envio' : ''}`}>
+                                                        {enEnvio ? 'En proceso de envío' : 'Pendiente de pago'}
+                                                    </span>
+                                                </div>
+            
+                                                <div className="lista-carrito-productos">
+                                                    {carrito.productos.map((producto) => (
+                                                        <div className="lista-carrito-producto" key={producto.id}>
+                                                            <img src={getUploadImageUrl(producto.imagen)} alt="" />
+                                                            <div className="lista-carrito-producto-info">
+                                                                <p>{producto.nombre}</p>
+                                                                <div className="lista-carrito-producto-acciones">
+                                                                    {enEnvio ? (
+                                                                        <span>{producto.cantidad} {producto.cantidad === 1 ? 'unidad' : 'unidades'}</span>
+                                                                    ) : (
+                                                                        <>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => eliminarProductoDelCarrito(carrito.id, producto.id)}
+                                                                            >
+                                                                                ×
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => cambiarCantidadProducto(carrito.id, producto.id, -1)}
+                                                                            >
+                                                                                −
+                                                                            </button>
+                                                                            <span>{producto.cantidad}</span>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() => cambiarCantidadProducto(carrito.id, producto.id, 1)}
+                                                                            >
+                                                                                +
+                                                                            </button>
+                                                                        </>
+                                                                    )}
+                                                                    <small>C/U: ${producto.precio}</small>
+                                                                </div>
+                                                            </div>
+                                                            <strong className="lista-carrito-producto-total">
+                                                                ${producto.precio * producto.cantidad}
+                                                            </strong>
+                                                        </div>
+                                                    ))}
+                                                </div>
+            
+                                                <div className="lista-carrito-pie">
+                                                    <p>
+                                                        <span>Subtotal</span>
+                                                        <strong>${subtotal}</strong>
+                                                    </p>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setLocation(`/carrito/${carrito.id}/${enEnvio ? 'envio' : 'pago'}`)}
+                                                    >
+                                                        {enEnvio ? 'Ver proceso de envío' : 'Continuar al pago'}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            )}
                     </div>
-                )}
-            </section>
-        </section>
+        </div>
     )
 }

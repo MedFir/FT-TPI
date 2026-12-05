@@ -1,6 +1,6 @@
 .cliente-negocio-horizontal {
     display: grid;
-    grid-template-columns: minmax(72px, 30%) minmax(0, 1fr) auto;
+    grid-template-columns: 72px auto auto;
     align-items: center;
     gap: 9px;
     min-height: 140px;
@@ -27,7 +27,7 @@
 }
 
 .cliente-negocio-horizontal-imagen span {
-    font-size: clamp(32px, 10vw, 48px);
+    font-size: 40px;
     line-height: 1;
 }
 
@@ -40,7 +40,7 @@
 .cliente-negocio-horizontal-detalle h2 {
     overflow: hidden;
     color: #252525;
-    font-size: clamp(13px, 3.5vw, 16px);
+    font-size: 14px;
     line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: clamp(11px, 2.8vw, 14px);
+    font-size: 12px;
 }
 
 .cliente-negocio-horizontal-calificacion {
@@ -94,7 +94,7 @@
     border-radius: 999px;
     background: #fff;
     color: #f52b3a;
-    font-size: clamp(11px, 3vw, 14px);
+    font-size: 12px;
     font-weight: 700;
     text-align: center;
     text-decoration: none;

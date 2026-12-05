@@ -72,7 +72,7 @@ export default function Exploracion({ filtrosAbiertos }) {
         })
 
     return (
-        <section className="cliente-exploracion">
+        <div className="cliente-exploracion">
 
 
             {filtrosAbiertos &&
@@ -108,6 +108,6 @@ export default function Exploracion({ filtrosAbiertos }) {
                     </p>
                 )
             )}
-        </section>
+        </div>
     )
 }

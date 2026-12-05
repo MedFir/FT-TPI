@@ -115,7 +115,7 @@
     color: #FF4854;
 }
 
-.HistorialPedidos .DetallePedido .DetallePedidoTotales p:last-child{
+.HistorialPedidos .DetallePedido .DetallePedido-Total{
     font-size: 16px;
     font-weight: 700;
 }

@@ -4,12 +4,12 @@ import Direccion from '../../../components/cliente/Header/Direccion/Direccion.js
 
 export default function Header() {
     return (
-        <header className="cliente-header">
-            <Link href="/inicio" className="cliente-header-marca" aria-label="KeKeYa! - Inicio">
+        <div className="cliente-header">
+            <Link href="/inicio" className="cliente-header-marca">
                 <span className="cliente-header-nombre">KeKeYa!</span>
                 <span className="cliente-header-eslogan">COMIDA A CASA</span>
             </Link>
             <Direccion />
-        </header>
+        </div>
     )
 }

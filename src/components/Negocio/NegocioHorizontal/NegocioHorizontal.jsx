@@ -12,31 +12,28 @@ export default function NegocioHorizontal({ negocio }) {
     const horaEstado = minutos === '00' ? `${Number(hora)} h` : `${Number(hora)}:${minutos} h`
 
     return (
-        <article className="cliente-negocio-horizontal">
+        <div className="cliente-negocio-horizontal">
             <div className="cliente-negocio-horizontal-imagen">
                 {negocio.imagen_url ? (
                     <img src={negocio.imagen_url} alt="" />
                 ) : (
-                    <span aria-hidden="true">🏪</span>
+                    <span>🏪</span>
                 )}
             </div>
             <div className="cliente-negocio-horizontal-detalle">
                 <h2>{negocio.nombre}</h2>
-                <p
-                    className="cliente-negocio-horizontal-calificacion"
-                    aria-label={`Calificación promedio: ${negocio.puntuacion_media} de 5, ${negocio.cantidad_valoraciones} valoraciones`}
-                >
-                    <span aria-hidden="true">★</span>
+                <p className="cliente-negocio-horizontal-calificacion">
+                    <span>★</span>
                     {negocio.puntuacion_media} ({negocio.cantidad_valoraciones})
                 </p>
                 <p className={`cliente-negocio-horizontal-estado ${abierto ? 'abierto' : 'cerrado'}`}>
-                    <span aria-hidden="true" />
+                    <span />
                     {abierto ? `Abierto hasta las ${horaEstado}` : `Cerrado; abre a las ${horaEstado}`}
                 </p>
             </div>
             <Link className="cliente-negocio-horizontal-ver" href={`/negocio/${negocio.id}`}>
                 Ver negocio
             </Link>
-        </article>
+        </div>
     )
 }

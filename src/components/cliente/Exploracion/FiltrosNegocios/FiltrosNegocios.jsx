@@ -2,9 +2,9 @@ import '../FiltrosCompartidos.css'
 
 export default function FiltrosNegocios({ filtros, setFiltros }) {
     return (
-        <div className="cliente-panel-filtros" id="cliente-panel-filtros" aria-label="Filtros de negocios">
+        <div className="cliente-panel-filtros" id="cliente-panel-filtros">
             <div className="cliente-filtro-fila">
-                <label htmlFor="cliente-filtro-negocio-estado">Estado del negocio:</label>
+                <span className="cliente-filtro-label">Estado del negocio:</span>
                 <select
                     className="cliente-filtro-select"
                     id="cliente-filtro-negocio-estado"
@@ -19,7 +19,7 @@ export default function FiltrosNegocios({ filtros, setFiltros }) {
                 </select>
             </div>
             <div className="cliente-filtro-fila">
-                <label htmlFor="cliente-filtro-negocio-orden">Ordenar por:</label>
+                <span className="cliente-filtro-label">Ordenar por:</span>
                 <select
                     className="cliente-filtro-select"
                     id="cliente-filtro-negocio-orden"

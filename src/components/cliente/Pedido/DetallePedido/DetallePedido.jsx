@@ -17,22 +17,21 @@ export default function DetallePedido({ pedido, onVolver }) {
     const total = subtotalProductos + pedido.costo_envio
 
     return (
-        <div className="DetallePedido" aria-labelledby="DetallePedidoTitulo">
+        <div className="DetallePedido">
             <div className="DetallePedidoCabecera">
                 <button
                     className="DetallePedidoVolver"
                     type="button"
                     onClick={onVolver}
-                    aria-label="Volver al historial de pedidos"
                 >
                     ‹
                 </button>
-                <h1 id="DetallePedidoTitulo">Detalles de pedido</h1>
+                <h1 className="DetallePedidoTitulo">Detalles de pedido</h1>
             </div>
 
-            <article className="DetallePedidoTarjeta">
+            <div className="DetallePedidoTarjeta">
                 <div className="DetallePedidoNegocio">
-                    <span className="DetallePedidoNegocioIcono" aria-hidden="true">
+                    <span className="DetallePedidoNegocioIcono">
                         {pedido.negocio_icono}
                     </span>
                     <span>{pedido.negocio_nombre}</span>
@@ -84,12 +83,12 @@ export default function DetallePedido({ pedido, onVolver }) {
                         <span>Costo de envío:</span>
                         <strong>$ {formatoPrecio.format(pedido.costo_envio)}</strong>
                     </p>
-                    <p>
+                    <p className="DetallePedido-Total">
                         <span>Total:</span>
                         <strong>$ {formatoPrecio.format(total)}</strong>
                     </p>
                 </div>
-            </article>
+            </div>
         </div>
     )
 }

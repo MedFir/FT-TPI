@@ -2,9 +2,9 @@ import '../FiltrosCompartidos.css'
 
 export default function FiltrosProductos({ filtros, setFiltros }) {
     return (
-        <div className="cliente-panel-filtros" id="cliente-panel-filtros" aria-label="Filtros de productos">
+        <div className="cliente-panel-filtros" id="cliente-panel-filtros">
             <div className="cliente-filtro-fila">
-                <label htmlFor="cliente-filtro-producto-orden">Ordenar por:</label>
+                <span className="cliente-filtro-label">Ordenar por:</span>
                 <select
                     className="cliente-filtro-select"
                     id="cliente-filtro-producto-orden"
@@ -19,7 +19,7 @@ export default function FiltrosProductos({ filtros, setFiltros }) {
                 </select>
             </div>
             <div className="cliente-filtro-fila">
-                <label htmlFor="cliente-filtro-producto-categoria">Filtrar por categoría:</label>
+                <span className="cliente-filtro-label">Filtrar por categoría:</span>
                 <select
                     className="cliente-filtro-select"
                     id="cliente-filtro-producto-categoria"
@@ -36,26 +36,24 @@ export default function FiltrosProductos({ filtros, setFiltros }) {
                 </select>
             </div>
             <div className="cliente-filtro-fila cliente-filtro-precio">
-                <label htmlFor="cliente-filtro-producto-precio-minimo">Rango de precio:</label>
+                <span className="cliente-filtro-label">Rango de precio:</span>
                 <div className="cliente-filtro-rango">
                     <input
                         id="cliente-filtro-producto-precio-minimo"
                         type="number"
                         min="0"
                         placeholder="Mínimo"
-                        aria-label="Precio mínimo"
                         value={filtros.precioMinimo}
                         onChange={(event) =>
                             setFiltros((actuales) => ({ ...actuales, precioMinimo: event.target.value }))
                         }
                     />
-                    <span aria-hidden="true">-</span>
+                    <span>-</span>
                     <input
                         id="cliente-filtro-producto-precio-maximo"
                         type="number"
                         min="0"
                         placeholder="Máximo"
-                        aria-label="Precio máximo"
                         value={filtros.precioMaximo}
                         onChange={(event) =>
                             setFiltros((actuales) => ({ ...actuales, precioMaximo: event.target.value }))

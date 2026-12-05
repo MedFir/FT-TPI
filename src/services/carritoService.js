@@ -1,17 +1,21 @@
 import { getNegocioById } from './negociosService.js'
 
-const STORAGE_KEY = 'kekeya-carritos'
-const EVENT_NAME = 'kekeya-carritos-actualizados'
-const CARRITOS_DE_EJEMPLO = new Set(['grido-en-envio', 'freddo-local', 'kawasaki-local'])
-export const ESTADOS_ENVIO = ['esperando_confirmacion', 'confirmado', 'en_camino', 'entregado']
+//FUNCIONES DE ADMINISTRACION DEL CARRITO EN EL LOCALSTORAGE:
 
+// Guardar carritos y sus productos en localStorage y renderizarlos en pantalla
 function guardarCarritos(carritos) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(carritos))
-    window.dispatchEvent(new Event(EVENT_NAME))
+    localStorage.setItem('kekeya-carritos', JSON.stringify(carritos))
+    // Esto actualiza componentes en pantalla
+    window.dispatchEvent(new Event('kekeya-carritos-actualizados'))
 }
-
+// Escuchador para cuando cambien los carritos y así se actualicen
+export function suscribirCarritos(actualizar) {
+    window.addEventListener('kekeya-carritos-actualizados', actualizar)
+    return () => window.removeEventListener('kekeya-carritos-actualizados', actualizar)
+}
+// Saca los carritos del localStorage
 export function obtenerCarritos() {
-    const guardados = localStorage.getItem(STORAGE_KEY)
+    const guardados = localStorage.getItem('kekeya-carritos')
     if (guardados === null) return []
 
     const carritos = JSON.parse(guardados)
@@ -19,41 +23,36 @@ export function obtenerCarritos() {
         throw new Error('Los datos guardados de los carritos no son válidos.')
     }
 
-    const carritosActualizados = carritos
-        .filter((carrito) => !CARRITOS_DE_EJEMPLO.has(carrito.id))
-        .map(({ precioEnvio, ...carrito }) => carrito)
-
-    if (carritosActualizados.length !== carritos.length || carritos.some((carrito) => Object.hasOwn(carrito, 'precioEnvio'))) {
-        guardarCarritos(carritosActualizados)
-    }
-
-    return carritosActualizados
+    return carritos
 }
-
-export function suscribirCarritos(actualizar) {
-    window.addEventListener(EVENT_NAME, actualizar)
-    return () => window.removeEventListener(EVENT_NAME, actualizar)
-}
-
+// Obtiene un carrito por ID
 export function obtenerCarrito(id) {
     return obtenerCarritos().find((carrito) => carrito.id === id) ?? null
 }
-
+// Obtiene la cantidad total de productos de un carrito
 export function obtenerCantidadArticulos(carrito) {
     return carrito.productos.reduce((total, producto) => total + producto.cantidad, 0)
 }
-
+// Obtiene el precio subtotal de un carrito
 export function obtenerSubtotal(carrito) {
     return carrito.productos.reduce((total, producto) => total + producto.precio * producto.cantidad, 0)
 }
-
+// Agrega un producto al carrito correspondiente al negocio
 export function agregarProductoAlCarrito(producto) {
     const negocioId = Number(producto.negocio_id)
-    if (producto.id === undefined || producto.id === null || !producto.nombre || !Number.isFinite(negocioId) || !Number.isFinite(Number(producto.precio))) {
-        throw new Error('No se puede agregar un producto sin datos válidos.')
+    if (
+        producto.id === undefined ||
+        producto.id === null ||
+        !producto.nombre ||
+        !Number.isFinite(negocioId) ||
+        !Number.isFinite(Number(producto.precio))
+    ) {
+        console.error('No se puede agregar un producto sin datos válidos.')
+        return null
     }
 
     const carritos = obtenerCarritos()
+    // Si no existe un carrito del negocio del producto entrante, se crea uno nuevo
     let carrito = carritos.find((item) => item.negocioId === negocioId && item.estado === 'local')
     if (!carrito) {
         carrito = {
@@ -66,6 +65,7 @@ export function agregarProductoAlCarrito(producto) {
         carritos.push(carrito)
     }
 
+    // Si ya se agregó el producto se suma su cantidad; si no, se agrega el primero
     const itemExistente = carrito.productos.find((item) => String(item.id) === String(producto.id))
     if (itemExistente) {
         itemExistente.cantidad += 1
@@ -73,7 +73,7 @@ export function agregarProductoAlCarrito(producto) {
         carrito.productos.push({
             id: String(producto.id),
             nombre: producto.nombre,
-            imagen: producto.imagen_url || '/productos/hamburguesa.webp',
+            imagen: producto.imagen_url,
             precio: Number(producto.precio),
             cantidad: 1,
         })
@@ -82,22 +82,33 @@ export function agregarProductoAlCarrito(producto) {
     guardarCarritos(carritos)
     return carrito.id
 }
-
+//restar o sumar producto del carrito
 export function cambiarCantidadProducto(carritoId, productoId, cambio) {
     const carritos = obtenerCarritos()
     const carrito = carritos.find((item) => item.id === carritoId)
-    if (!carrito) throw new Error('No se encontró el carrito.')
-
+    if (!carrito) {
+        console.error('No se encontró el carrito.')
+        return
+    }
     const producto = carrito.productos.find((item) => String(item.id) === String(productoId))
-    if (!producto) throw new Error('No se encontró el producto en el carrito.')
+    if (!producto) {
+        console.error('No se encontró el producto en el carrito.')
+        return
+    }
+
+    //Si le envio -1 resta si le envio +1 suma, estos valores se envian dependiendo que boton apretaste.
     producto.cantidad = Math.max(1, producto.cantidad + cambio)
     guardarCarritos(carritos)
 }
-
+//eliminar todas las unidades del mismo producto
 export function eliminarProductoDelCarrito(carritoId, productoId) {
     const carritos = obtenerCarritos()
     const carrito = carritos.find((item) => item.id === carritoId)
-    if (!carrito) throw new Error('No se encontró el carrito.')
+
+    if (!carrito) {
+        console.error('No se encontró el carrito.')
+        return
+    }
 
     carrito.productos = carrito.productos.filter((item) => String(item.id) !== String(productoId))
     const carritosActualizados = carrito.productos.length > 0
@@ -105,7 +116,7 @@ export function eliminarProductoDelCarrito(carritoId, productoId) {
         : carritos.filter((item) => item.id !== carritoId)
     guardarCarritos(carritosActualizados)
 }
-
+//elimina el carrito cuando se completa el pago
 export function eliminarCarrito(carritoId) {
     const carritos = obtenerCarritos()
     const carritosActualizados = carritos.filter((carrito) => carrito.id !== carritoId)
@@ -114,48 +125,63 @@ export function eliminarCarrito(carritoId) {
     }
 }
 
-export function simularPago(carritoId, tarjeta, direccion, forzarRechazo = false) {
-    const carritos = obtenerCarritos()
-    const carrito = carritos.find((item) => item.id === carritoId)
-    if (!carrito || carrito.estado !== 'local') throw new Error('El carrito ya no está disponible para pagar.')
-    if (!tarjeta || !direccion) throw new Error('Selecciona una tarjeta y una dirección para continuar.')
 
-    carrito.metodoPago = {
-        id: tarjeta.id,
-        alias: tarjeta.alias,
-        marca: tarjeta.marca,
-        ultimos_digitos: tarjeta.ultimos_digitos,
-    }
-    carrito.direccion = direccion
 
-    if (forzarRechazo) {
-        carrito.estadoPago = 'rechazado'
-        guardarCarritos(carritos)
-        return false
-    }
 
-    carrito.estado = 'enviado'
-    carrito.estadoPago = 'aprobado'
-    carrito.estadoEnvio = ESTADOS_ENVIO[0]
-    guardarCarritos(carritos)
-    return true
-}
+//PROCESO DE COMPRA DE CARRITO: (hardcodeado/simulado)
 
+export const ESTADOS_ENVIO = ['esperando_confirmacion', 'confirmado', 'en_camino', 'entregado']
+//Avanza el estado del pedido despues del pago. Si no se inicio, se inicia
 export function avanzarEstadoEnvio(carritoId) {
     const carritos = obtenerCarritos()
     const carrito = carritos.find((item) => item.id === carritoId)
     if (!carrito || carrito.estado !== 'enviado') {
-        throw new Error('No se encontró un pedido en proceso de envío.')
+        console.error('No se encontró un pedido en proceso de envío.')
+        return null
     }
-
+    //Obtengo el estado del envio, si no existe se inicia
     const estadoActual = carrito.estadoEnvio ?? ESTADOS_ENVIO[0]
+    //Obtengo el indice del estado (0,1,2,3)
     const indiceActual = ESTADOS_ENVIO.indexOf(estadoActual)
-    if (indiceActual < 0) throw new Error(`Estado de envío desconocido: ${estadoActual}`)
 
+
+    if (indiceActual < 0) {
+        console.error(`Estado de envío desconocido: ${estadoActual}`)
+        return null
+    }
     if (indiceActual < ESTADOS_ENVIO.length - 1) {
         carrito.estadoEnvio = ESTADOS_ENVIO[indiceActual + 1]
         guardarCarritos(carritos)
     }
 
     return carrito
+}
+//Simulacion del pago
+export function simularPago(carritoId, tarjeta, direccion) {
+    const carritos = obtenerCarritos()
+    const carrito = carritos.find((item) => item.id === carritoId)
+    if (!carrito || carrito.estado !== 'local') {
+        console.error('El carrito ya no está disponible para pagar.')
+        return false
+    }
+    if (!tarjeta || !direccion) {
+        console.error('Selecciona un método de pago y una dirección para continuar.')
+        return false
+    }
+
+    carrito.metodoPago = String(tarjeta.id) === 'efectivo'
+        ? { id: 'efectivo', alias: 'Efectivo' }
+        : {
+            id: tarjeta.id,
+            alias: tarjeta.alias,
+            marca: tarjeta.marca,
+            ultimos_digitos: tarjeta.ultimos_digitos,
+        }
+    carrito.direccion = direccion
+
+    carrito.estado = 'enviado'
+    carrito.estadoPago = 'aprobado'
+    carrito.estadoEnvio = ESTADOS_ENVIO[0]
+    guardarCarritos(carritos)
+    return true
 }

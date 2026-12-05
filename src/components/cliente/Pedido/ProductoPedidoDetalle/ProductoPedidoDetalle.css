@@ -1,6 +1,6 @@
 .HistorialPedidos .DetallePedido .DetallePedidoListaProductos .ProductoPedidoDetalle{
     display: grid;
-    grid-template-columns: 58px minmax(0, 1fr) auto;
+    grid-template-columns: 58px auto auto;
     align-items: center;
     column-gap: 8px;
     row-gap: 4px;

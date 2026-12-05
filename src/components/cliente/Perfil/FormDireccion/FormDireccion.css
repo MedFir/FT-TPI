@@ -15,7 +15,7 @@
   width: calc(50% - 8px);
 }
 
-.form-direcciones-campo label {
+.form-direcciones-campo span {
   margin-bottom: 5px;
   font-size: 12px;
 }

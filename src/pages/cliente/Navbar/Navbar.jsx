@@ -1,9 +1,8 @@
 import './Navbar.css'
-import {useLocation} from "wouter";
+import { useLocation } from 'wouter'
 
-export default function Navbar({ onCartClick, cartModalOpen = false }) {
-    const [location,navigate] = useLocation();
-    const carritoSeleccionado = cartModalOpen || location.startsWith('/carrito')
+export default function Navbar() {
+    const [location, navigate] = useLocation()
     return (
     <div className='navbarClienteBody'>
         <div onClick={()=>navigate("/inicio")} className={`navbar-vista ${location === "/inicio" ? "seleccionado" : ""}`}>
@@ -21,10 +20,8 @@ export default function Navbar({ onCartClick, cartModalOpen = false }) {
         </div>
         <button
             type="button"
-            onClick={onCartClick || (() => navigate('/carrito'))}
-            className={`navbar-carrito ${carritoSeleccionado ? "seleccionado" : ""}`}
-            aria-label="Abrir carritos de compras"
-            aria-pressed={cartModalOpen}
+            onClick={() => navigate('/carrito')}
+            className={`navbar-carrito ${location === "/carrito" ? "seleccionado" : ""}`}
         >
             <div className='navbar-imagenCarrito'>
                 <img src="/NavbarCliente/cart.png" alt="" />

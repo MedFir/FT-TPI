@@ -2,13 +2,13 @@ import './MetodoPago.css'
 
 export default function MetodoPago({ tarjeta }) {
     return (
-        <article className="PerfilMetodoPago">
+        <div className="PerfilMetodoPago">
             <div className="PerfilMetodoPagoContenido">
                 <h3>{tarjeta.alias}</h3>
                 <p>**** {tarjeta.ultimos_digitos}</p>
                 <p className="PerfilMetodoPagoTitular">{tarjeta.titular}</p>
             </div>
-            <button className="PerfilMetodoPagoEliminar" type="button" aria-label={`Eliminar ${tarjeta.alias}`}>
+            <button className="PerfilMetodoPagoEliminar" type="button">
                 <img src="/perfil/trash.png" alt="" />
             </button>
             {tarjeta.marca === 'Visa' ? (
@@ -16,6 +16,6 @@ export default function MetodoPago({ tarjeta }) {
             ) : (
                 <img className="PerfilMetodoPagoMarca" src="/perfil/master.png" alt="Mastercard" />
             )}
-        </article>
+        </div>
     )
 }

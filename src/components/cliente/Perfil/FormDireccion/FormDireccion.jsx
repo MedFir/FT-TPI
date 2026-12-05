@@ -38,7 +38,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       onSubmit={handleSubmit}
     >
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-nombre">Nombre de dirección</label>
+        <span className="form-direcciones-label">Nombre de dirección</span>
         <input
           id="form-direcciones-nombre"
           name="nombre_direccion"
@@ -55,7 +55,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-calle">Calle</label>
+        <span className="form-direcciones-label">Calle</span>
         <input
           id="form-direcciones-calle"
           name="calle"
@@ -72,7 +72,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-numero">Número</label>
+        <span className="form-direcciones-label">Número</span>
         <input
           id="form-direcciones-numero"
           name="numero"
@@ -88,7 +88,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-piso">Piso (opcional)</label>
+        <span className="form-direcciones-label">Piso (opcional)</span>
         <input
           id="form-direcciones-piso"
           name="piso"
@@ -101,7 +101,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-depto">Depto (opcional)</label>
+        <span className="form-direcciones-label">Depto (opcional)</span>
         <input
           id="form-direcciones-depto"
           name="depto"
@@ -114,7 +114,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-barrio">Barrio (opcional)</label>
+        <span className="form-direcciones-label">Barrio (opcional)</span>
         <input
           id="form-direcciones-barrio"
           name="barrio"
@@ -127,7 +127,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-ciudad">Ciudad</label>
+        <span className="form-direcciones-label">Ciudad</span>
         <input
           id="form-direcciones-ciudad"
           name="ciudad"
@@ -144,7 +144,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-provincia">Provincia</label>
+        <span className="form-direcciones-label">Provincia</span>
         <input
           id="form-direcciones-provincia"
           name="provincia"
@@ -161,7 +161,7 @@ export default function FormDireccion({ direccionInicial = null }) {
       </div>
 
       <div className="form-direcciones-campo">
-        <label htmlFor="form-direcciones-referencia">Referencia (opcional)</label>
+        <span className="form-direcciones-label">Referencia (opcional)</span>
         <input
           id="form-direcciones-referencia"
           name="referencia"

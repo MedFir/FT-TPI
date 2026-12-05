@@ -1,3 +1,11 @@
+.carrito-pagina {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 0 150px;
+}
+
+.carrito-detalle,
 .carrito-proceso {
     width: calc(100% - 36px);
     max-width: 590px;
@@ -7,50 +15,53 @@
     background: #fff;
 }
 
+.carrito-vacio {
+    padding: 22px 4px;
+    color: #77706c;
+    text-align: center;
+}
+
+.carrito-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.carrito-volver {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.carrito-titulo h1 {
+    color: #111;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.carrito-titulo h1 span {
+    color: #888;
+}
+
+.carrito-negocio {
+    padding: 0 4px 10px;
+    border-bottom: 1px solid #252525;
+    color: #111;
+    font-size: 18px;
+}
+
 .carrito-seguimiento {
     position: relative;
     display: flex;
     align-items: flex-start;
     justify-content: space-around;
     padding: 20px 0 26px;
-}
-
-.carrito-paso {
-    position: relative;
-    display: flex;
-    width: 33%;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: #111;
-    font-size: 11px;
-    text-align: center;
-}
-
-.carrito-paso-circulo {
-    z-index: 1;
-    display: flex;
-    width: 54px;
-    height: 54px;
-    align-items: center;
-    justify-content: center;
-    border: 5px solid #d9d9d9;
-    border-radius: 50%;
-    background: #fff;
-    color: #d9d9d9;
-    font-size: 22px;
-}
-
-.carrito-paso-activo .carrito-paso-circulo {
-    border-color: #4ac447;
-    color: #4ac447;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-.carrito-paso-en-curso .carrito-paso-circulo {
-    outline: 2px solid #168bff;
-    outline-offset: 0;
 }
 
 .carrito-seguimiento-linea {
@@ -71,6 +82,44 @@
 
 .carrito-seguimiento-linea-activa {
     background: #4ac447;
+}
+
+.carrito-paso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 33%;
+    color: #111;
+    font-size: 11px;
+    text-align: center;
+}
+
+.carrito-paso-circulo {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: 5px solid #d9d9d9;
+    border-radius: 50%;
+    background: #fff;
+    color: #d9d9d9;
+    font-size: 22px;
+}
+
+.carrito-paso-activo .carrito-paso-circulo {
+    border-color: #4ac447;
+    color: #4ac447;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.carrito-paso-en-curso .carrito-paso-circulo {
+    outline: 2px solid #168bff;
+    outline-offset: 0;
 }
 
 .carrito-estado-envio {
@@ -101,17 +150,17 @@
 .carrito-productos-entregados {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
     justify-content: center;
+    gap: 12px;
     padding-bottom: 4px;
 }
 
 .carrito-producto-entregado {
     display: flex;
-    width: calc(50% - 6px);
-    min-height: 84px;
     align-items: center;
     gap: 10px;
+    width: calc(50% - 6px);
+    min-height: 84px;
     padding: 8px;
     border: 0;
     border-radius: 12px;

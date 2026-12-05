@@ -60,35 +60,3 @@
     opacity: 1;
 }
 
-@media (max-width: 560px) {
-    .cliente-panel-filtros {
-        gap: 18px;
-        padding: 20px 16px;
-        border-radius: 30px;
-    }
-
-    .cliente-filtro-fila {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-        font-size: 18px;
-    }
-
-    .cliente-filtro-select {
-        width: 100%;
-        flex: auto;
-        height: 48px;
-        font-size: 18px;
-    }
-
-    .cliente-filtro-rango {
-        width: 100%;
-        gap: 10px;
-    }
-
-    .cliente-filtro-rango input {
-        width: min(40%, 128px);
-        padding: 0 10px;
-        font-size: 16px;
-    }
-}

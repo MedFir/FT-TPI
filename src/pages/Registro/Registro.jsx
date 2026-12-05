@@ -53,20 +53,20 @@ export default function Registro () {
   }
 
   return (
-    <main className="register-page">
+    <div className="register-page">
       <img className="register-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
 
-      <section className="register-content" aria-labelledby="register-title">
+      <div className="register-content">
         <div className="register-card">
           <h1 id="register-title">Registrarse</h1>
 
           <form className="register-form" onSubmit={handleSubmit}>
-            <label className="register-photo" htmlFor="register-photo">
+            <div className="register-photo">
               <span className="register-avatar">
                 {photo.previewUrl
                   ? <img src={photo.previewUrl} alt="" />
                   : (
-                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <svg viewBox="0 0 24 24">
                       <circle cx="12" cy="7" r="4" />
                       <path d="M3.5 21v-2.2a8.5 8.5 0 0 1 17 0V21Z" />
                     </svg>
@@ -81,11 +81,11 @@ export default function Registro () {
                 accept="image/*"
                 onChange={handlePhotoChange}
               />
-            </label>
+            </div>
 
             <div className="register-fields">
               <div className="register-field">
-                <label htmlFor="register-first-name">Nombres</label>
+                <span className="register-label">Nombres</span>
                 <input
                   id="register-first-name"
                   name="firstName"
@@ -99,7 +99,7 @@ export default function Registro () {
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-birthdate">Fecha de nacimiento</label>
+                <span className="register-label">Fecha de nacimiento</span>
                 <input
                   id="register-birthdate"
                   name="birthdate"
@@ -112,7 +112,7 @@ export default function Registro () {
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-last-name">Apellidos</label>
+                <span className="register-label">Apellidos</span>
                 <input
                   id="register-last-name"
                   name="lastName"
@@ -126,7 +126,7 @@ export default function Registro () {
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-password">Contraseña</label>
+                <span className="register-label">Contraseña</span>
                 <input
                   id="register-password"
                   name="password"
@@ -140,7 +140,7 @@ export default function Registro () {
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-dni">DNI</label>
+                <span className="register-label">DNI</span>
                 <input
                   id="register-dni"
                   name="dni"
@@ -154,7 +154,7 @@ export default function Registro () {
               </div>
 
               <div className="register-field register-email-field">
-                <label htmlFor="register-email">Correo electrónico</label>
+                <span className="register-label">Correo electrónico</span>
                 <input
                   id="register-email"
                   name="email"
@@ -177,7 +177,7 @@ export default function Registro () {
         <p className="register-login">
           ¿Tienes cuenta? <a href="/iniciar-sesion">Inicia sesión</a>
         </p>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }

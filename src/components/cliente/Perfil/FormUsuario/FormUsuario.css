@@ -73,7 +73,7 @@
     min-width: 0;
 }
 
-.form-usuario-campo label {
+.form-usuario-campo span {
     font-size: 13px;
     font-weight: 500;
     color: #1a1a1a;

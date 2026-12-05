@@ -57,11 +57,11 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
       onSubmit={handleSubmit}
     >
       <div className="form-usuario-cabecera">
-        <label className="form-usuario-avatar-label" htmlFor="form-usuario-imagen">
+        <div className="form-usuario-avatar-label">
           <div className="form-usuario-avatar">
             <img src={imagen.previewUrl} alt="" />
           </div>
-          <span className="form-usuario-lapiz" aria-hidden="true">✎</span>
+          <span className="form-usuario-lapiz">✎</span>
           <input
             id="form-usuario-imagen"
             name="imagen"
@@ -69,13 +69,13 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
             accept="image/*"
             onChange={handleImagenChange}
           />
-        </label>
+        </div>
         <h2>{usuarioInicial?.nombre} {usuarioInicial?.apellido}</h2>
       </div>
 
       <div className="form-usuario-campos">
         <div className="form-usuario-campo">
-          <label htmlFor="form-usuario-nombre">Nombres</label>
+          <span className="form-usuario-label">Nombres</span>
           <input
             id="form-usuario-nombre"
             name="nombre"
@@ -92,7 +92,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         </div>
 
         <div className="form-usuario-campo">
-          <label htmlFor="form-usuario-fecha">Fecha de nacimiento</label>
+          <span className="form-usuario-label">Fecha de nacimiento</span>
           <input
             id="form-usuario-fecha"
             name="fecha_nacimiento"
@@ -104,7 +104,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         </div>
 
         <div className="form-usuario-campo">
-          <label htmlFor="form-usuario-apellido">Apellidos</label>
+          <span className="form-usuario-label">Apellidos</span>
           <input
             id="form-usuario-apellido"
             name="apellido"
@@ -121,7 +121,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         </div>
 
         <div className="form-usuario-campo">
-          <label htmlFor="form-usuario-dni">DNI</label>
+          <span className="form-usuario-label">DNI</span>
           <input
             id="form-usuario-dni"
             type="text"
@@ -131,7 +131,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         </div>
 
         <div className="form-usuario-campo">
-          <label htmlFor="form-usuario-email">Correo electronico</label>
+          <span className="form-usuario-label">Correo electronico</span>
           <input
             id="form-usuario-email"
             type="email"

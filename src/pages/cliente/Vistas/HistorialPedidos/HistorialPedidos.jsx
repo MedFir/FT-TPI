@@ -15,7 +15,7 @@ export default function HistorialPedidos() {
                     onVolver={() => setPedidoSeleccionado(null)}
                 />
             ) : (
-                <div className="HistorialPedidosContenido" aria-labelledby="HistorialPedidosTitulo">
+                <div className="HistorialPedidosContenido">
                     <h1 id="HistorialPedidosTitulo">Historial de pedidos</h1>
                     <div className="ListaPedidos">
                         {pedidos.map((pedido) => (

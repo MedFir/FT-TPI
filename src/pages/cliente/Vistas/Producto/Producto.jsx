@@ -37,18 +37,18 @@ export default function Producto() {
     if (carga.id !== id) return null
 
     if (carga.error) {
-        return <section className="producto-detalle"><p className="producto-detalle-estado">No se pudo cargar el producto.</p></section>
+        return <div className="producto-detalle"><p className="producto-detalle-estado">No se pudo cargar el producto.</p></div>
     }
 
     const producto = carga.productos.find((item) => Number(item.id) === Number(id))
 
     if (!producto) {
         return (
-            <section className="producto-detalle">
+            <div className="producto-detalle">
                 <div className="productoNoEncontrado">
                     <p>Producto no encontrado.</p>
                 </div>
-            </section>
+            </div>
         )
     }
 
@@ -68,7 +68,7 @@ export default function Producto() {
     }
 
     return (
-        <section className="producto-detalle">
+        <div className="producto-detalle">
             <div className="producto-detalle-negocio">
                 {negocio?.imagen_url && <img src={negocio.imagen_url} alt="" />}
                 <p>{negocio?.nombre ?? `Negocio ${producto.negocio_id}`}</p>
@@ -81,7 +81,7 @@ export default function Producto() {
 
             <div className="producto-detalle-imagen">
                 <p className={producto.esta_disponible ? 'producto-detalle-disponible' : 'producto-detalle-no-disponible'}>
-                    <span aria-hidden="true" />
+                    <span />
                     {producto.esta_disponible ? 'Disponible' : 'No disponible'}
                 </p>
                 <img src={producto.imagen_url} alt={producto.nombre} />
@@ -90,8 +90,8 @@ export default function Producto() {
             <div className="producto-detalle-informacion">
                 <div className="producto-detalle-titulo">
                     <h1>{producto.nombre}</h1>
-                    <p aria-label={`Calificación: ${producto.puntuacion_media} de 5`}>
-                        <span aria-hidden="true">★</span> {producto.puntuacion_media} ({resenasProducto.length})
+                    <p>
+                        <span>★</span> {producto.puntuacion_media} ({resenasProducto.length})
                     </p>
                 </div>
                 <p className="producto-detalle-precio">${Number(producto.precio).toLocaleString('es-AR')}</p>
@@ -138,6 +138,6 @@ export default function Producto() {
                     alternarModal={() => setImagenModal(null)}
                 />
             )}
-        </section>
+        </div>
     )
 }

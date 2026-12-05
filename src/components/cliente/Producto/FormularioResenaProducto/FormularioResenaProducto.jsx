@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import obtenerUsuario from '../../../../services/usuarioService.js'
 import './FormularioResenaProducto.css'
 
@@ -10,6 +10,7 @@ export default function FormularioResenaProducto({ productoId }) {
     const [texto, setTexto] = useState('')
     const [puntuacion, setPuntuacion] = useState(0)
     const [imagen, setImagen] = useState(null)
+    const inputImagenRef = useRef(null)
     const [errorContenido, setErrorContenido] = useState('')
     const [inputImagenKey, setInputImagenKey] = useState(0)
 
@@ -63,7 +64,6 @@ export default function FormularioResenaProducto({ productoId }) {
             </p>
 
             <textarea
-                aria-label="Texto de la reseña"
                 value={texto}
                 onChange={(event) => {
                     setTexto(event.target.value)
@@ -93,24 +93,22 @@ export default function FormularioResenaProducto({ productoId }) {
             <div className="formulario-resena-producto-opciones">
                 <fieldset className="formulario-resena-producto-puntuacion">
                     {puntuaciones.map((valor) => (
-                        <label
+                        <span
                             key={valor}
                             className={puntuacion >= valor ? 'seleccionada' : ''}
-                            htmlFor={`resena-puntuacion-${productoId}-${valor}`}
-                            aria-label={`${valor} ${valor === 1 ? 'estrella' : 'estrellas'}`}
+                            onClick={() => setPuntuacion(valor)}
                         >
                             <input
                                 id={`resena-puntuacion-${productoId}-${valor}`}
                                 type="radio"
                                 name={`resena-puntuacion-${productoId}`}
                                 value={valor}
-                                aria-label={`${valor} ${valor === 1 ? 'estrella' : 'estrellas'}`}
                                 checked={puntuacion === valor}
                                 onChange={(event) => setPuntuacion(Number(event.target.value))}
                                 required
                             />
-                            <span aria-hidden="true">★</span>
-                        </label>
+                            <span>★</span>
+                        </span>
                     ))}
                 </fieldset>
 
@@ -124,13 +122,14 @@ export default function FormularioResenaProducto({ productoId }) {
                         setImagen(event.target.files?.[0] ?? null)
                         setErrorContenido('')
                     }}
+                    ref={inputImagenRef}
                 />
-                <label
-                    htmlFor={`resena-imagen-${productoId}`}
+                <span
                     className="formulario-resena-producto-adjuntar"
+                    onClick={() => inputImagenRef.current?.click()}
                 >
                     {imagen ? imagen.name : 'Adjuntar imagen'}
-                </label>
+                </span>
             </div>
         </form>
     )
