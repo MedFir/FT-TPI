@@ -1,68 +1,105 @@
-const negocios = [
-    {
-        id: 1,
-        nombre: 'Grido Helados',
-        imagen_url: '/negocios/negociosEjemplo.webp',
-        numero_contacto: '0800-555-5555',
-        biografia: 'Helados y postres para disfrutar en cualquier momento.',
-        horario_apertura: '00:00',
-        horario_clausura: '23:00',
-        puntuacion_media: 4.9,
-        cantidad_valoraciones: 56,
-    },
-    {
-        id: 2,
-        nombre: 'Burger House',
-        imagen_url: '/negocios/negociosEjemplo.webp',
-        numero_contacto: '0800-555-5556',
-        biografia: 'Hamburguesas caseras preparadas con ingredientes frescos.',
-        
-        horario_apertura: '11:00',
-        horario_clausura: '00:00',
-        puntuacion_media: 4.7,
-        cantidad_valoraciones: 42,
-    },
-    {
-        id: 3,
-        nombre: 'Pizzería Central',
-        imagen_url: '/negocios/negociosEjemplo.webp',
-        numero_contacto: '0800-555-5557',
-        biografia: 'Pizzas artesanales para compartir con amigos y familia.',
-        horario_apertura: '12:00',
-        horario_clausura: '23:30',
-        puntuacion_media: 4.8,
-        cantidad_valoraciones: 38,
-    },
-    {
-        id: 4,
-        nombre: 'Empanadas de Casa',
-        imagen_url: '/negocios/negociosEjemplo.webp',
-        numero_contacto: '0800-555-5558',
-        biografia: 'Empanadas caseras con sabores tradicionales.',
-        horario_apertura: '11:00',
-        horario_clausura: '22:00',
-        puntuacion_media: 4.6,
-        cantidad_valoraciones: 29,
-    },
-]
+import axios from 'axios';
+import { API_URL, getAuthHeaders, getUploadImageUrl } from "./api";
 
+function normalizarNegocio(negocio) {
+  return {
+    ...negocio,
+    imagen_url: getUploadImageUrl(negocio.imagen_url),
+    horarios: negocio.horarios ?? [],
+  };
+}
 
+// Obtengo todos los negocios ya con sus horarios en una sola petición
+export function obtenerNegocios() {
+  return axios
+    .get(`${API_URL}/negocios`, { headers: getAuthHeaders() })
+    .then((resp) => resp.data.map(normalizarNegocio))
+    .catch((error) => {
+      console.error("Error al obtener negocios:", error);
+      throw error;
+    });
+}
+
+// Obtengo solo un negocio
 export function getNegocioById(id) {
-  return negocios.find((negocio) => negocio.id === Number(id)) || null;
+  return axios
+    .get(`${API_URL}/negocios/${id}`, { headers: getAuthHeaders() })
+    .then((resp) => normalizarNegocio(resp.data))
+    .catch((error) => {
+      console.error("Error al obtener el negocio:", error);
+      throw error;
+    });
 }
 
-export function negocioEstaAbierto(negocio, minutosActuales) {
-    const [horaApertura, minutosApertura] = negocio.horario_apertura.split(':').map(Number)
-    const [horaClausura, minutosClausura] = negocio.horario_clausura.split(':').map(Number)
-    const apertura = horaApertura * 60 + minutosApertura
-    const clausura = horaClausura * 60 + minutosClausura
 
-    if (apertura === clausura) return false
-    if (clausura < apertura) {
-        return minutosActuales >= apertura || minutosActuales < clausura
+const DIAS_SEMANA = ['D', 'L', 'MA', 'MI', 'J', 'V', 'S']
+//Retorna un boleano dependiendo si el negocio esta abierto y:
+// "Cerrado hoy" si 'no abre hoy' o:
+// "Abierto/Cerrado hasta las [hora de apertura]"
+export function obtenerEstadoHorarioNegocio(negocio) {
+    
+    const fecha = new Date()
+
+    if (!negocio || !Array.isArray(negocio.horarios)) {
+        console.error("Negocio invalido");
+        return { abierto: false, texto: 'Cerrado' }
     }
-    return minutosActuales >= apertura && minutosActuales < clausura
+
+    //Convierto la hora a minutos ej: "14:30:00" a "870"
+    const aMinutos = (horaStr) => {
+        const [hora, minutos] = horaStr.split(':').map(Number)
+        return hora * 60 + minutos
+    }
+
+    //Simplifico hora. Ej:
+    //"09:00:00" a "9 h"
+    //"23:59:00" a "23:59 h"
+    const formatearHoraCorta = (horaStr) => {
+        const [hora, minutos] = horaStr.split(':')
+        return minutos === '00' ? `${Number(hora)} h` : `${Number(hora)}:${minutos} h`
+    }
+
+    const diaActual = DIAS_SEMANA[fecha.getDay()]
+    const minutosActuales = fecha.getHours() * 60 + fecha.getMinutes()
+
+    const horariosHoy = negocio.horarios.filter(
+        (h) => h.dia === diaActual && h.activo && h.horario_apertura && h.horario_clausura
+    )
+
+    if (horariosHoy.length === 0) {
+        console.error("No hay horarios para hoy definidos");
+        return { abierto: false, texto: 'Cerrado hoy' }
+    }
+
+    const turnoAbierto = horariosHoy.find((h) => {
+        const apertura = aMinutos(h.horario_apertura)
+        const clausura = aMinutos(h.horario_clausura)
+        if (apertura === clausura) return false
+        //Verifica si el negocio tiene un horario de apertura y clausula de madgrugada ej abre 20:00 y cierra 05:00 del siguiente dia.
+        //Retorna correctamente si esta abierto en ese caso
+        if (clausura < apertura) {
+            return minutosActuales >= apertura || minutosActuales < clausura
+        }
+        //Verifico si el negocio esta abierto con un horario normal de apertura y clausula el mismo dia
+        return minutosActuales >= apertura && minutosActuales < clausura
+    })
+
+    if (turnoAbierto) {
+        return {
+            abierto: true,
+            texto: `Abierto hasta las ${formatearHoraCorta(turnoAbierto.horario_clausura)}`,
+        }
+    }
+
+    //Encuentro el proximo horario de apertura y lo muestro si ahora esta cerrado
+    const proximoTurno = horariosHoy.find((h) => aMinutos(h.horario_apertura) > minutosActuales) || horariosHoy[0]
+    return {
+        abierto: false,
+        texto: `Cerrado; abre a las ${formatearHoraCorta(proximoTurno.horario_apertura)}`,
+    }
 }
 
-export default negocios
-
+//Solo retorna true o false si esta abierto el negocio cuando se llame a la funcion
+export function negocioEstaAbierto(negocio) {
+    return obtenerEstadoHorarioNegocio(negocio).abierto
+}
