@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'wouter'
 import { registrarUsuario } from '../../services/authService'
 import './Registro.css'
@@ -13,37 +13,48 @@ export default function Registro () {
   const [photo, setPhoto] = useState({ file: null, previewUrl: '' })
   const [error, setError] = useState('')
   const [, setLocation] = useLocation()
-  const photoPreviewUrl = photo.previewUrl
+  const photoInputRef = useRef(null)
 
   useEffect(() => {
-    return () => {
-      if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl)
+    let previewUrl = ''
+    if (photo.file) {
+      previewUrl = URL.createObjectURL(photo.file)
     }
-  }, [photoPreviewUrl])
+    // AGENTS.md exige generar la vista previa con URL.createObjectURL dentro de useEffect;
+    // el setState funcional con guardia evita renders en cascada.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPhoto((prev) =>
+      prev.previewUrl === previewUrl ? prev : { ...prev, previewUrl }
+    )
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl)
+    }
+  }, [photo.file])
+
+  function handlePhotoClick () {
+    photoInputRef.current?.click()
+  }
 
   function handlePhotoChange (event) {
     const file = event.target.files?.[0] ?? null
-    setPhoto({
-      file,
-      previewUrl: file ? URL.createObjectURL(file) : ''
-    })
+    setPhoto({ file, previewUrl: photo.previewUrl })
   }
 
   function handleSubmit (event) {
     event.preventDefault()
     setError('')
 
-    const datosUsuario = {
-      nombre: nombre.trim(),
-      apellido: apellido.trim(),
-      dni: dni.trim(),
-      email: email.trim(),
-      fecha_nacimiento: fechaNacimiento,
-      password: password.trim(),
-      rol_id: 4
-    }
+    const formData = new FormData()
+    formData.append('nombre', nombre.trim())
+    formData.append('apellido', apellido.trim())
+    formData.append('dni', dni.trim())
+    formData.append('email', email.trim())
+    formData.append('fecha_nacimiento', fechaNacimiento)
+    formData.append('password', password.trim())
+    formData.append('rol_id', 4)
+    if (photo.file) formData.append('photo', photo.file)
 
-    registrarUsuario(datosUsuario)
+    registrarUsuario(formData)
       .then(() => {
         setLocation('/iniciar-sesion')
       })
@@ -61,7 +72,7 @@ export default function Registro () {
           <h1 id="register-title">Registrarse</h1>
 
           <form className="register-form" onSubmit={handleSubmit}>
-            <div className="register-photo">
+            <div className="register-photo" onClick={handlePhotoClick}>
               <span className="register-avatar">
                 {photo.previewUrl
                   ? <img src={photo.previewUrl} alt="" />
@@ -74,6 +85,7 @@ export default function Registro () {
               </span>
               <span>Adjuntar imagen</span>
               <input
+                ref={photoInputRef}
                 className="register-photo-input"
                 id="register-photo"
                 name="photo"
@@ -139,7 +151,7 @@ export default function Registro () {
                 />
               </div>
 
-              <div className="register-field">
+              <div className="register-field register-full">
                 <span className="register-label">DNI</span>
                 <input
                   id="register-dni"
@@ -153,7 +165,7 @@ export default function Registro () {
                 />
               </div>
 
-              <div className="register-field register-email-field">
+              <div className="register-field register-full">
                 <span className="register-label">Correo electrónico</span>
                 <input
                   id="register-email"

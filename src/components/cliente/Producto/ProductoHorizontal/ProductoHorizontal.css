@@ -1,10 +1,10 @@
 .cliente-producto-horizontal {
     display: grid;
-    grid-template-columns: 72px auto auto;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 7px;
+    gap: 10px;
     min-height: 0;
-    padding: 5px;
+    padding: 8px;
     border: 4px solid #fff;
     border-radius: 24px;
     background: #fff;
@@ -13,12 +13,12 @@
 
 .cliente-producto-horizontal-imagen {
     display: flex;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1;
+    width: 96px;
+    height: 96px;
+    aspect-ratio: 1 / 1;
     place-items: center;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 18px;
     background: #f7e9de;
     justify-content: center;
     align-items: center;
@@ -28,29 +28,24 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.cliente-producto-horizontal-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    display: block;
 }
 
 .cliente-producto-horizontal-imagen span {
-    font-size: 42px;
+    font-size: 36px;
     line-height: 1;
 }
 
 .cliente-producto-horizontal-detalle {
     min-width: 0;
     align-self: center;
-    padding: 2px 0;
+    padding: 0;
 }
 
 .cliente-producto-horizontal-detalle h2 {
     overflow: hidden;
     color: #252525;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.15;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -59,7 +54,8 @@
 .cliente-producto-horizontal-negocio {
     overflow: hidden;
     color: #817a77;
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -68,53 +64,54 @@
 .cliente-producto-horizontal-disponibilidad {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 13px;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.15;
 }
 
 .cliente-producto-horizontal-calificacion {
-    margin-top: 6px;
+    margin-top: 3px;
     color: #f3a900;
     font-weight: 600;
 }
 
 .cliente-producto-horizontal-calificacion span {
-    font-size: 15px;
+    font-size: 13px;
 }
 
 .cliente-producto-horizontal-disponibilidad {
-    margin-top: 6px;
+    margin-top: 3px;
     color: #20a85a;
 }
 
 .cliente-producto-horizontal-disponibilidad span {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     flex: 0 0 auto;
     border-radius: 50%;
     background: currentColor;
 }
 
 .cliente-producto-horizontal-precio {
-    margin-top: 6px;
+    margin-top: 4px;
     color: #f52b3a;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.1;
 }
 
 .cliente-producto-horizontal-agregar {
     justify-self: end;
     min-width: 0;
-    min-height: 40px;
-    padding: 7px 10px;
+    min-height: 36px;
+    padding: 6px 12px;
     border: 2px solid #f52b3a;
     border-radius: 999px;
     background: #fff;
     color: #f52b3a;
     cursor: pointer;
     font: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
     transition: transform 120ms ease;

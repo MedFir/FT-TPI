@@ -6,20 +6,37 @@ import FiltrosProductos from '../../../../components/cliente/Exploracion/Filtros
 import FiltrosNegocios from '../../../../components/cliente/Exploracion/FiltrosNegocios/FiltrosNegocios.jsx'
 import SelectorBusqueda from '../../../../components/cliente/Exploracion/SelectorBusqueda/SelectorBusqueda.jsx'
 import { obtenerProductos } from "../../../../services/productosService.js";
+import { obtenerNegocios, negocioEstaAbierto } from '../../../../services/negociosService.js'
 
-import negocios, { negocioEstaAbierto } from '../../../../services/negociosService.js'
+const DIAS_SEMANA = ['D', 'L', 'MA', 'MI', 'J', 'V', 'S']
 
 export default function Exploracion({ filtrosAbiertos }) {
 
     const [productos, setProductos] = useState([])
+    const [negocios, setNegocios] = useState([])
+
     useEffect(() => {
+        let activo = true
+
         obtenerProductos()
             .then((data) => {
-                setProductos(data)
+                if (activo) setProductos(data)
             })
             .catch((error) => {
-                console.error("Error al cargar productos en Home:", error)
+                console.error("Error al cargar productos en Exploracion:", error)
             })
+
+        obtenerNegocios()
+            .then((data) => {
+                if (activo) setNegocios(data)
+            })
+            .catch((error) => {
+                console.error("Error al cargar negocios en Exploracion:", error)
+            })
+
+        return () => {
+            activo = false
+        }
     }, [])
 
 
@@ -44,9 +61,15 @@ export default function Exploracion({ filtrosAbiertos }) {
     })
     //Se obtiene el tiempo actual para saber si un negocio abrio o no a la hora de filtrarlos.
     const ahora = new Date()
-    const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes()
+    const diaActual = DIAS_SEMANA[ahora.getDay()]
 
-    
+    const obtenerHorarioHoy = (negocio) => {
+        return negocio.horarios?.find(
+            (h) => h.dia === diaActual && h.activo && h.horario_apertura && h.horario_clausura
+        ) ?? null
+    }
+
+
     //Aqui se generan los arrays de objetos de productos/negocios filtrados segun los formularios de filtros.
     const productosFiltrados = [...productos]
         .filter((producto) => filtros.categoria === 'todas' || String(producto.categoria_id) === filtros.categoria)
@@ -56,17 +79,22 @@ export default function Exploracion({ filtrosAbiertos }) {
             if (filtros.orden === 'nombre') return a.nombre.localeCompare(b.nombre, 'es')
             return a.precio - b.precio
         })
+
     const negociosFiltrados = [...negocios]
         .filter((negocio) => {
             if (filtrosNegocios.estado === 'todos') return true
-            return negocioEstaAbierto(negocio, minutosActuales) === (filtrosNegocios.estado === 'abiertos')
+            return negocioEstaAbierto(negocio) === (filtrosNegocios.estado === 'abiertos')
         })
         .sort((a, b) => {
             if (filtrosNegocios.orden === 'apertura') {
-                return a.horario_apertura.localeCompare(b.horario_apertura)
+                const aperturaA = obtenerHorarioHoy(a)?.horario_apertura ?? '99:99'
+                const aperturaB = obtenerHorarioHoy(b)?.horario_apertura ?? '99:99'
+                return aperturaA.localeCompare(aperturaB)
             }
             if (filtrosNegocios.orden === 'clausura') {
-                return a.horario_clausura.localeCompare(b.horario_clausura)
+                const clausuraA = obtenerHorarioHoy(a)?.horario_clausura ?? '99:99'
+                const clausuraB = obtenerHorarioHoy(b)?.horario_clausura ?? '99:99'
+                return clausuraA.localeCompare(clausuraB)
             }
             return a.nombre.localeCompare(b.nombre, 'es')
         })

@@ -36,7 +36,7 @@ export default function IniciarSesion () {
               id="login-email"
               name="email"
               type="email"
-              placeholder="Ej: correo@example.com"
+              placeholder="Ej: ezequielbysuarez@gmail.com"
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}

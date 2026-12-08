@@ -5,7 +5,7 @@ import TargetaResenas from '../../../../components/resena/Resena.jsx'
 import ModalImagen from '../../../../components/resena/ModalImagen.jsx'
 import NegocioRectangular from '../../../../components/Negocio/NegocioRectangular/NegocioRectangular.jsx'
 import FormularioResenaProducto from '../../../../components/cliente/Producto/FormularioResenaProducto/FormularioResenaProducto.jsx'
-import negocios, { getNegocioById } from '../../../../services/negociosService.js'
+import { obtenerNegocios, getNegocioById } from '../../../../services/negociosService.js'
 import resenas from '../../../../services/resenasService.js'
 import { obtenerProductos } from '../../../../services/productosService.js'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
@@ -13,7 +13,10 @@ import { agregarProductoAlCarrito } from '../../../../services/carritoService.js
 export default function Producto() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
-    const [carga, setCarga] = useState({ id: null, productos: [], error: false })
+    const [productos, setProductos] = useState([])
+    const [error, setError] = useState(false)
+    const [negocios, setNegocios] = useState([])
+    const [negocio, setNegocio] = useState(null)
     const [imagenModal, setImagenModal] = useState(null)
     const [productoAgregado, setProductoAgregado] = useState(null)
 
@@ -22,11 +25,11 @@ export default function Producto() {
 
         obtenerProductos()
             .then((data) => {
-                if (activo) setCarga({ id, productos: data, error: false })
+                if (activo) setProductos(data)
             })
             .catch((error) => {
                 console.error('Error al cargar el detalle del producto:', error)
-                if (activo) setCarga({ id, productos: [], error: true })
+                if (activo) setError(true)
             })
 
         return () => {
@@ -34,13 +37,50 @@ export default function Producto() {
         }
     }, [id])
 
-    if (carga.id !== id) return null
+    useEffect(() => {
+        let activo = true
 
-    if (carga.error) {
+        obtenerNegocios()
+            .then((data) => {
+                if (activo) setNegocios(data)
+            })
+            .catch((error) => {
+                console.error('Error al cargar negocios destacados:', error)
+            })
+
+        return () => {
+            activo = false
+        }
+    }, [])
+
+    const producto = productos.find((item) => Number(item.id) === Number(id))
+
+    useEffect(() => {
+        if (!producto?.negocio_id) {
+            setNegocio(null)
+            return
+        }
+
+        let activo = true
+        setNegocio(null)
+
+        getNegocioById(producto.negocio_id)
+            .then((data) => {
+                if (activo) setNegocio(data)
+            })
+            .catch((error) => {
+                console.error('Error al cargar el negocio del producto:', error)
+                if (activo) setNegocio(null)
+            })
+
+        return () => {
+            activo = false
+        }
+    }, [producto?.negocio_id])
+
+    if (error) {
         return <div className="producto-detalle"><p className="producto-detalle-estado">No se pudo cargar el producto.</p></div>
     }
-
-    const producto = carga.productos.find((item) => Number(item.id) === Number(id))
 
     if (!producto) {
         return (
@@ -52,11 +92,11 @@ export default function Producto() {
         )
     }
 
-    const negocio = getNegocioById(producto.negocio_id)
     const resenasProducto = resenas.filter(
         (resena) => Number(resena.producto_id) === Number(producto.id) && !resena.eliminado
     )
     const negociosDestacados = negocios.slice(0, 3)
+
     const agregarAlCarrito = () => {
         agregarProductoAlCarrito(producto)
         setProductoAgregado(producto.id)
@@ -64,7 +104,7 @@ export default function Producto() {
 
     const comprarAhora = () => {
         const carritoId = agregarProductoAlCarrito(producto)
-        setLocation(`/carrito/${carritoId}`)
+        setLocation(`/carrito/${carritoId}/pago`)
     }
 
     return (

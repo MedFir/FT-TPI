@@ -22,12 +22,7 @@ export default function obtenerUsuario() {
 export function actualizarUsuario(datosActualizados) {
   return axios
     .put(`${API_URL}/usuarios`, datosActualizados, { headers: getAuthHeaders() })
-    .then((resp) => {
-      const usuarioGuardado = JSON.parse(localStorage.getItem("usuario") || "{}");
-      const usuarioNuevo = { ...usuarioGuardado, ...datosActualizados };
-      localStorage.setItem("usuario", JSON.stringify(usuarioNuevo));
-      return resp.data;
-    })
+    .then((resp) => resp.data)
     .catch((error) => {
       const mensaje = error.response?.data?.error || "Error al actualizar usuario";
       throw new Error(mensaje);

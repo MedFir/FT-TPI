@@ -2,7 +2,6 @@ import './ProductoHorizontal.css'
 import { useLocation } from 'wouter'
 import { useState } from 'react'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
-import { getUploadImageUrl } from '../../../../services/api.js'
 
 export default function ProductoHorizontal({ producto }) {
     const [, setLocation] = useLocation()
@@ -21,7 +20,7 @@ export default function ProductoHorizontal({ producto }) {
             onClick={abrirDetalle}
         >
             <div className="cliente-producto-horizontal-imagen">
-                {producto.imagen_url && <img src={getUploadImageUrl(producto.imagen_url)} alt={producto.imagen_url} />}
+                {producto.imagen_url && <img src={producto.imagen_url} alt={producto.nombre} />}
             </div>
             <div className="cliente-producto-horizontal-detalle">
                 <h2>{producto.nombre}</h2>

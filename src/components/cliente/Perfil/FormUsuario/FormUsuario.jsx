@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { actualizarUsuario } from '../../../../services/usuarioService.js';
 import './FormUsuario.css';
 
@@ -13,22 +13,27 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
     previewUrl: usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png',
   });
   const [error, setError] = useState('');
-  const previewUrl = imagen.previewUrl;
+  const imagenInputRef = useRef(null);
 
   useEffect(() => {
+    let url = '';
+    if (imagen.file) {
+      url = URL.createObjectURL(imagen.file);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setImagen((prev) => ({ ...prev, previewUrl: url }));
+    }
     return () => {
-      if (previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+      if (url.startsWith('blob:')) URL.revokeObjectURL(url);
     };
-  }, [previewUrl]);
+  }, [imagen.file]);
+
+  const handleImagenClick = () => {
+    imagenInputRef.current?.click();
+  };
 
   const handleImagenChange = (event) => {
     const file = event.target.files?.[0] ?? null;
-    setImagen({
-      file,
-      previewUrl: file
-        ? URL.createObjectURL(file)
-        : usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png',
-    });
+    setImagen({ file, previewUrl: imagen.previewUrl });
   };
 
   const handleSubmit = (event) => {
@@ -40,8 +45,19 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
       fecha_nacimiento: fechaNacimiento.trim(),
     };
 
-    actualizarUsuario(datos)
+    const formData = new FormData();
+    formData.append('nombre', datos.nombre);
+    formData.append('apellido', datos.apellido);
+    formData.append('fecha_nacimiento', datos.fecha_nacimiento);
+    if (imagen.file) formData.append('imagen', imagen.file);
+
+    actualizarUsuario(formData)
       .then(() => {
+        const usuarioGuardado = JSON.parse(
+          localStorage.getItem('usuario') || '{}'
+        );
+        const usuarioNuevo = { ...usuarioGuardado, ...datos };
+        localStorage.setItem('usuario', JSON.stringify(usuarioNuevo));
         if (onGuardado) onGuardado();
       })
       .catch((err) => {
@@ -57,12 +73,13 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
       onSubmit={handleSubmit}
     >
       <div className="form-usuario-cabecera">
-        <div className="form-usuario-avatar-label">
+        <div className="form-usuario-avatar-label" onClick={handleImagenClick}>
           <div className="form-usuario-avatar">
-            <img src={imagen.previewUrl} alt="" />
+            {imagen.previewUrl && <img src={imagen.previewUrl} alt="" />}
           </div>
           <span className="form-usuario-lapiz">✎</span>
           <input
+            ref={imagenInputRef}
             id="form-usuario-imagen"
             name="imagen"
             type="file"
