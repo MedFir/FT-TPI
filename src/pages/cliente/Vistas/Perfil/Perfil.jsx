@@ -7,12 +7,14 @@ import MetodoPago from '../../../../components/cliente/Perfil/MetodoPago/MetodoP
 import Direccion from '../../../../components/cliente/Perfil/Direccion/Direccion.jsx'
 import FormDireccion from '../../../../components/cliente/Perfil/FormDireccion/FormDireccion.jsx'
 import FormUsuario from '../../../../components/cliente/Perfil/FormUsuario/FormUsuario.jsx'
+import FormMetodoPago from '../../../../components/cliente/Perfil/FormMetodoPago/FormMetodoPago.jsx'
 import { useState } from 'react'
 
 export default function Perfil() {
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
     const otrasDirecciones = direcciones.filter((direccion) => direccion !== direccionSeleccionada)
     const [formDireccion, setFormDireccion] = useState(false)
+    const [formMetodoPago, setFormMetodoPago] = useState(false)
     const [editandoUsuario, setEditandoUsuario] = useState(false)
     const [usuario, setUsuario] = useState(() => obtenerUsuario()) // MODIFICADO: guardado en estado para refrescar la vista al editar
     const [mensajeExito, setMensajeExito] = useState('') // AGREGADO: mensaje de confirmación al guardar cambios
@@ -95,10 +97,32 @@ export default function Perfil() {
             <div className="PerfilMetodosPago">
                 <header className="PerfilSeccionTitulo">
                     <h2>Metodos de pago</h2>
-                    <button className="PerfilCrearMetodoPago" type="button">
-                        <img src="/perfil/create.png" alt="" />
-                    </button>
+                    {formMetodoPago ? (
+                        <div className='PerfilFormMetodoPagoBotones'>
+                            <button
+                                onClick={() => setFormMetodoPago(false)}
+                                type="button"
+                            >
+                                <img src="/perfil/cancel.png" alt="cerrar formulario" />
+                            </button>
+                            <button
+                                form="form-metodo-pago"
+                                type="submit"
+                            >
+                                <img src="/perfil/submit.png" alt="enviar formulario" />
+                            </button>
+                        </div>
+                    ) : (
+                        <button className="PerfilCrearMetodoPago" type="button" onClick={() => setFormMetodoPago(true)}>
+                            <img src="/perfil/create.png" alt="" />
+                        </button>
+                    )}
                 </header>
+                {formMetodoPago && (
+                    <div className='PerfilSeccionForm'>
+                        <FormMetodoPago onCancelar={() => setFormMetodoPago(false)} />
+                    </div>
+                )}
                 {tarjetas.length > 0 ? (
                     <div className="PerfilMetodosPagoLista">
                         {tarjetas.map((tarjeta) => (
@@ -142,7 +166,7 @@ export default function Perfil() {
                     <div className='PerfilSeccionForm'>
                         {/* Aqui se ve el formulario de crear direccion */}
                         {formDireccion && (
-                            <FormDireccion/>
+                            <FormDireccion onCancelar={() => setFormDireccion(false)} />
                         )}
                     </div>
                     

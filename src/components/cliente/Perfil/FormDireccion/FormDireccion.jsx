@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './FormDireccion.css';
 
-export default function FormDireccion({ direccionInicial = null }) {
+export default function FormDireccion({ direccionInicial = null, onCancelar }) {
   const [nombreDireccion, setNombreDireccion] = useState(direccionInicial?.nombre_direccion ?? '');
   const [calle, setCalle] = useState(direccionInicial?.calle ?? '');
   const [numero, setNumero] = useState(direccionInicial?.numero ?? '');
@@ -11,6 +11,12 @@ export default function FormDireccion({ direccionInicial = null }) {
   const [ciudad, setCiudad] = useState(direccionInicial?.ciudad ?? '');
   const [provincia, setProvincia] = useState(direccionInicial?.provincia ?? '');
   const [referencia, setReferencia] = useState(direccionInicial?.referencia ?? '');
+
+  const soloNumeros = (valor) => valor.replace(/\D/g, '');
+
+  const handleNumeroChange = (event) => {
+    setNumero(soloNumeros(event.target.value));
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -28,6 +34,7 @@ export default function FormDireccion({ direccionInicial = null }) {
     };
 
     console.log(datos);
+    if (onCancelar) onCancelar();
   };
 
   return (
@@ -77,13 +84,14 @@ export default function FormDireccion({ direccionInicial = null }) {
           id="form-direcciones-numero"
           name="numero"
           type="text"
-          placeholder="Ej: 450"
+          inputMode="numeric"
+            placeholder="Ej: 450"
           value={numero}
-          onChange={(event) => setNumero(event.target.value)}
+          onChange={handleNumeroChange}
           required
           maxLength={10}
-          pattern="[0-9A-Za-z\-\/]+"
-          title="Ingresa un número o altura válida (ej: 450, 12B o S/N)"
+          pattern="[0-9]+"
+          title="Ingresa solo números"
         />
       </div>
 
