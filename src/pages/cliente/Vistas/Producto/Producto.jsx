@@ -40,7 +40,7 @@ export default function Producto() {
     useEffect(() => {
         let activo = true
 
-        obtenerNegocios()
+        obtenerNegocios(3)
             .then((data) => {
                 if (activo) setNegocios(data)
             })
@@ -93,7 +93,6 @@ export default function Producto() {
     const resenasProducto = resenas.filter(
         (resena) => Number(resena.producto_id) === Number(producto.id) && !resena.eliminado
     )
-    const negociosDestacados = negocios.slice(0, 3)
 
     const agregarAlCarrito = () => {
         agregarProductoAlCarrito(producto)
@@ -164,7 +163,7 @@ export default function Producto() {
             <div className="producto-detalle-negocios">
                 <h2>Negocios destacados</h2>
                 <div className="producto-detalle-negocios-lista">
-                    {negociosDestacados.map((negocioDestacado) => (
+                    {negocios.map((negocioDestacado) => (
                         <NegocioRectangular key={negocioDestacado.id} negocio={negocioDestacado} />
                     ))}
                 </div>

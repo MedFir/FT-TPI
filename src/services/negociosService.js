@@ -9,10 +9,13 @@ function normalizarNegocio(negocio) {
   };
 }
 
-// Obtengo todos los negocios ya con sus horarios en una sola petición
-export function obtenerNegocios() {
+export function obtenerNegocios(limit) {
+  const params = limit ? { limit } : {};
   return axios
-    .get(`${API_URL}/negocios`, { headers: getAuthHeaders() })
+    .get(`${API_URL}/negocios`, {
+      headers: getAuthHeaders(),
+      params,
+    })
     .then((resp) => resp.data.map(normalizarNegocio))
     .catch((error) => {
       console.error("Error al obtener negocios:", error);

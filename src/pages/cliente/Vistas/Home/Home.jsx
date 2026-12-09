@@ -30,7 +30,7 @@ export default function Home() {
                 console.error("Error al cargar productos en Home:", error)
             })
 
-        obtenerNegocios()
+        obtenerNegocios(3)
             .then((data) => {
                 setNegocios(data)
             })
@@ -52,7 +52,6 @@ export default function Home() {
 
     const primerosProductos = productos.slice(0, 3)
     const primerasResenas = resenas.slice(0, 2)
-    const primerosNegocios = negocios.slice(0, 3)
 
     return <div className='HomeCliente'>
 
@@ -79,7 +78,7 @@ export default function Home() {
 
         <h2>Negocios destacados</h2>
         <div className="NegociosLista">
-            {primerosNegocios.map((negocio) => (
+            {negocios.map((negocio) => (
                 <NegocioRectangular key={negocio.id} negocio={negocio} />
             ))}
         </div>

@@ -18,7 +18,7 @@ export default function Exploracion({ filtrosAbiertos }) {
     useEffect(() => {
         let activo = true
 
-        obtenerProductos(10)
+        obtenerProductos(15)
             .then((data) => {
                 if (activo) setProductos(data)
             })
@@ -26,7 +26,7 @@ export default function Exploracion({ filtrosAbiertos }) {
                 console.error("Error al cargar productos en Exploracion:", error)
             })
 
-        obtenerNegocios()
+        obtenerNegocios(15)
             .then((data) => {
                 if (activo) setNegocios(data)
             })
