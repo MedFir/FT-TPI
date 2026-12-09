@@ -19,6 +19,7 @@
     flex-direction: column;
     gap: 5px;
     max-width: 97px;
+    max-height: 282px;
 }
 
 .ProductoVertical img{

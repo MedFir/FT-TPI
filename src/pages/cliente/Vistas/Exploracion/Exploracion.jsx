@@ -18,7 +18,7 @@ export default function Exploracion({ filtrosAbiertos }) {
     useEffect(() => {
         let activo = true
 
-        obtenerProductos()
+        obtenerProductos(10)
             .then((data) => {
                 if (activo) setProductos(data)
             })

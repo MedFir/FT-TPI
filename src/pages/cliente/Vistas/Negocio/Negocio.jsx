@@ -40,7 +40,7 @@ export default function Negocio() {
     useEffect(() => {
         let activo = true;
 
-        obtenerProductos()
+        obtenerProductos(3)
             .then((data) => {
                 if (activo) setProductos(data);
             })

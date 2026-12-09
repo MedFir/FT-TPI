@@ -22,7 +22,7 @@ export default function Home() {
     const [categorias, setCategorias] = useState([])
 
     useEffect(() => {
-        obtenerProductos()
+        obtenerProductos(4)
             .then((data) => {
                 setProductos(data)
             })
@@ -51,7 +51,6 @@ export default function Home() {
     }
 
     const primerosProductos = productos.slice(0, 3)
-    const cuatroProductos = productos.slice(0, 4)
     const primerasResenas = resenas.slice(0, 2)
     const primerosNegocios = negocios.slice(0, 3)
 
@@ -89,7 +88,7 @@ export default function Home() {
         <h3 className="home-recomendados-titulo" style={{color: "#77706C"}}>Recomendados segun tus gustos</h3>
 
         <div className="ListaParaVos">
-            {cuatroProductos.map((producto) => (
+            {productos.map((producto) => (
                 <TargetaProductosRectangular key={producto.id} producto={producto} />
             ))}
         </div>

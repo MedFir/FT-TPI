@@ -7,13 +7,13 @@ import NegocioRectangular from '../../../../components/Negocio/NegocioRectangula
 import FormularioResenaProducto from '../../../../components/cliente/Producto/FormularioResenaProducto/FormularioResenaProducto.jsx'
 import { obtenerNegocios, getNegocioById } from '../../../../services/negociosService.js'
 import resenas from '../../../../services/resenasService.js'
-import { obtenerProductos } from '../../../../services/productosService.js'
+import { getProductoById } from '../../../../services/productosService.js'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
 export default function Producto() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
-    const [productos, setProductos] = useState([])
+    const [producto, setProducto] = useState([])
     const [error, setError] = useState(false)
     const [negocios, setNegocios] = useState([])
     const [negocio, setNegocio] = useState(null)
@@ -23,9 +23,9 @@ export default function Producto() {
     useEffect(() => {
         let activo = true
 
-        obtenerProductos()
+        getProductoById(id)
             .then((data) => {
-                if (activo) setProductos(data)
+                if (activo) setProducto(data)
             })
             .catch((error) => {
                 console.error('Error al cargar el detalle del producto:', error)
@@ -52,8 +52,6 @@ export default function Producto() {
             activo = false
         }
     }, [])
-
-    const producto = productos.find((item) => Number(item.id) === Number(id))
 
     useEffect(() => {
         if (!producto?.negocio_id) {
