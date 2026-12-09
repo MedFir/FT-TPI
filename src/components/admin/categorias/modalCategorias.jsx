@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './ModalCategoria.css'
+import './modalCategorias.css'
 
 function obtenerMensajeError(error) {
     const mensajeApi = error?.response?.data?.message ?? error?.response?.data?.error
@@ -11,7 +11,7 @@ function obtenerMensajeError(error) {
     return 'No se pudo guardar la categoría. Inténtalo nuevamente.'
 }
 
-export default function ModalCategoria({ categoria, modo, onCambiarModo, onGuardar }) {
+export default function ModalCategorias({ categoria, modo, onCambiarModo, onGuardar }) {
     const [nombre, setNombre] = useState(categoria?.nombre_cat ?? '')
     const [guardando, setGuardando] = useState(false)
     const [error, setError] = useState('')
@@ -43,14 +43,14 @@ export default function ModalCategoria({ categoria, modo, onCambiarModo, onGuard
     }
 
     return (
-        <div className="modal-categoria">
-            <section className="modal-categoria__panel">
+        <div className="modal-categorias">
+            <section className="modal-categorias__panel">
                 <h2 id="modal-categoria-titulo">
                     {creando ? 'Crear categoría' : 'Editar categoría'}
                 </h2>
 
-                <form className="modal-categoria__formulario" onSubmit={manejarEnvio}>
-                    <label className="modal-categoria__solo-lectores" htmlFor="modal-categoria-nombre">
+                <form className="modal-categorias__formulario" onSubmit={manejarEnvio}>
+                    <label className="modal-categorias__solo-lectores" htmlFor="modal-categoria-nombre">
                         Nombre de la categoría
                     </label>
                     <input
@@ -61,9 +61,9 @@ export default function ModalCategoria({ categoria, modo, onCambiarModo, onGuard
                         value={nombre}
                     />
 
-                    {error && <p className="modal-categoria__error">{error}</p>}
+                    {error && <p className="modal-categorias__error">{error}</p>}
 
-                    <button className="modal-categoria__guardar" disabled={guardando} type="submit">
+                    <button className="modal-categorias__guardar" disabled={guardando} type="submit">
                         {guardando
                             ? 'Guardando...'
                             : creando
@@ -74,7 +74,7 @@ export default function ModalCategoria({ categoria, modo, onCambiarModo, onGuard
             </section>
 
             <button
-                className="modal-categoria__cambiar-modo"
+                className="modal-categorias__cambiar-modo"
                 onClick={() => onCambiarModo(creando ? 'editar' : 'crear')}
                 type="button"
             >

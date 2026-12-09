@@ -76,8 +76,8 @@
         flex-direction: column;
     }
 
-    .categorias-page__cuerpo .listado,
-    .categorias-page__cuerpo .modal-categoria {
+    .categorias-page__cuerpo .listado-categorias,
+    .categorias-page__cuerpo .modal-categorias {
         width: 100%;
         flex-basis: auto;
     }

@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react'
 import './Categorias.css'
-import Listado from '../../../Listado/Listado.jsx'
-import ModalCategoria from '../../../ModalCategoria/ModalCategoria.jsx'
+import ListadoCategorias from '../../../../components/admin/categorias/listadoCategorias.jsx'
+import ModalCategorias from '../../../../components/admin/categorias/modalCategorias.jsx'
 import { actualizarCategoria, crearCategoria, eliminarCategoria, obtenerCategorias } from '../../../../services/categoriasService.js'
-
-function nombreCategoria(categoria) {
-    return categoria.nombre_cat
-}
 
 function mensajeDeError(error, mensajePredeterminado) {
     const mensajeApi = error?.response?.data?.message ?? error?.response?.data?.error
@@ -134,29 +130,21 @@ export default function Categorias() {
         }
     }
 
-    const columnas = [
-        {
-            key: 'nombre_cat',
-            titulo: 'Categoría',
-            renderizar: nombreCategoria
-        }
-    ]
-
     return (
         <div className="categorias-page">
-            <header className="categorias-page__barra">
-                <nav className="categorias-page__migas">
+            <div className="categorias-page__barra">
+                <div className="categorias-page__migas">
                     <span>Administración</span>
                     <span>/</span>
                     <span>Categorías</span>
-                </nav>
+                </div>
                 <div className="categorias-page__cuenta">
                     <strong>Superadmin</strong>
                     <span>Cuenta principal</span>
                 </div>
-            </header>
+            </div>
 
-            <section className="categorias-page__contenido">
+            <div className="categorias-page__contenido">
                 <div className="categorias-page__titulo">
                     <h1>Categorías de productos</h1>
                     <p>Define y organiza las categorías disponibles para todos los negocios.</p>
@@ -165,21 +153,18 @@ export default function Categorias() {
                 {error && <p className="categorias-page__error">{error}</p>}
 
                 <div className="categorias-page__cuerpo">
-                    <Listado
-                        columnas={columnas}
-                        etiquetaRegistros="categorías"
-                        estaCargando={cargando}
+                    <ListadoCategorias
+                        categorias={categorias}
+                        cargando={cargando}
+                        offset={offset}
                         onBorrar={borrarCategoria}
                         onEditar={editar}
-                        placeholderBusqueda="Buscar categoría"
-                        registros={categorias}
+                        pasarPagina={actualizarListado}
                         totalPaginas={totalPaginas}
                         totalRegistros={totalRegistros}
-                        offset={offset}
-                        pasarPagina={actualizarListado}
                     />
 
-                    <ModalCategoria
+                    <ModalCategorias
                         categoria={categoriaSeleccionada}
                         key={categoriaSeleccionada ? `editar-${categoriaSeleccionada.id}` : 'crear'}
                         modo={modoModal}
@@ -187,7 +172,7 @@ export default function Categorias() {
                         onGuardar={guardarCategoria}
                     />
                 </div>
-            </section>
+            </div>
         </div>
     )
 }
