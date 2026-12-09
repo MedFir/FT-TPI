@@ -49,6 +49,7 @@
 }
 
 .register-photo {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -68,11 +69,6 @@
   background: #dedede;
 }
 
-.register-avatar svg {
-  width: 58%;
-  fill: #080808;
-}
-
 .register-avatar img {
   width: 100%;
   height: 100%;
@@ -81,12 +77,11 @@
 
 .register-photo-input {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .register-photo:focus-within .register-avatar {
@@ -113,7 +108,7 @@
   flex-basis: 100%;
 }
 
-.register-field label {
+.register-label {
   font-size: 13px;
   color: #080808;
 }
@@ -172,4 +167,3 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-

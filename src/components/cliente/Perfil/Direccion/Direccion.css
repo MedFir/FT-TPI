@@ -1,9 +1,14 @@
 .PerfilDireccion {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 68px;
+    flex-direction: column;
     gap: 8px;
+}
+
+.PerfilDireccionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 }
 
 .PerfilDireccionNoSeleccionada {
@@ -59,4 +64,37 @@
 
 .PerfilDireccionBotonSeleccionar:active {
     background: #bfe9cb;
+}
+
+.PerfilDireccionAccionesEdicion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.PerfilDireccionBotonIcono {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.PerfilDireccionBotonIcono img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.PerfilDireccionFormContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-basis: 100%;
+    padding: 10px 0;
 }

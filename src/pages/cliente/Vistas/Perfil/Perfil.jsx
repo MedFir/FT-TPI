@@ -11,21 +11,29 @@ import FormMetodoPago from '../../../../components/cliente/Perfil/FormMetodoPago
 import { useState } from 'react'
 
 export default function Perfil() {
+    // obtiene la direccion seleccionada o la primera de la lista
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
+    // obtiene todas las direcciones excepto la seleccionada
     const otrasDirecciones = direcciones.filter((direccion) => direccion !== direccionSeleccionada)
+
+    // controla si el formulario de direccion, de metodo de pago o de edicion de usuario esta abierto
     const [formDireccion, setFormDireccion] = useState(false)
     const [formMetodoPago, setFormMetodoPago] = useState(false)
     const [editandoUsuario, setEditandoUsuario] = useState(false)
-    const [usuario, setUsuario] = useState(() => obtenerUsuario()) // MODIFICADO: guardado en estado para refrescar la vista al editar
-    const [mensajeExito, setMensajeExito] = useState('') // AGREGADO: mensaje de confirmación al guardar cambios
 
+    // guarda el usuario actual para refrescar la vista al editar
+    const [usuario, setUsuario] = useState(() => obtenerUsuario())
+    // muestra el mensaje de confirmacion al guardar cambios
+    const [mensajeExito, setMensajeExito] = useState('')
+
+    // cierra sesion del usuario y redirige al login
     function handleCerrarSesion(event) {
         event.stopPropagation()
         cerrarSesion()
         window.location.href = '/iniciar-sesion'
     }
 
-    // recarga los datos del usuario desde localStorage, cierra el formulario y muestra confirmación
+    // recarga los datos del usuario, cierra el formulario y muestra confirmacion
     function handleUsuarioGuardado() {
         setUsuario(obtenerUsuario())
         setEditandoUsuario(false)
@@ -33,6 +41,7 @@ export default function Perfil() {
         setTimeout(() => setMensajeExito(''), 3000)
     }
 
+    //Si el usuario no esta logueado, muestra un mensaje y botones para iniciar sesion o registrarse
     if (!usuario) {
         return (
             <div className="Perfil">
@@ -54,23 +63,23 @@ export default function Perfil() {
     return (
         <div className="Perfil">
 
-            {/* muestra el aviso de éxito al editar datos del usuario */}
+            {/* muestra el aviso de exito al editar datos del usuario */}
             {mensajeExito && (
                 <p className="PerfilMensajeExito">{mensajeExito}</p>
             )}
 
-            {/* Datos de usuario */}
+            {/* seccion de datos del usuario */}
             {editandoUsuario ? (
                 <FormUsuario
                     usuarioInicial={usuario}
                     onCancelar={() => setEditandoUsuario(false)}
-                    onGuardado={handleUsuarioGuardado} //actualiza el estado de usuario y regresa a la vista de perfil
+                    onGuardado={handleUsuarioGuardado} // actualiza el estado y regresa a la vista de perfil
                 />
             ) : (
                 <div
                     className="PerfilUsuario"
                     onClick={() => {
-                        setMensajeExito('') //limpia el aviso si vuelve a abrir la edición
+                        setMensajeExito('') // limpia el aviso al abrir edicion
                         setEditandoUsuario(true)
                     }}
                 >
@@ -93,7 +102,7 @@ export default function Perfil() {
                 </div>
             )}
 
-            {/* Metodos de pago */}
+            {/* seccion de metodos de pago */}
             <div className="PerfilMetodosPago">
                 <header className="PerfilSeccionTitulo">
                     <h2>Metodos de pago</h2>
@@ -134,7 +143,7 @@ export default function Perfil() {
                 )}
             </div>
 
-            {/* Direcciones */}
+            {/* seccion de direcciones del usuario */}
             <div className="PerfilDirecciones">
                 <header className="PerfilDireccionSeccionTitulo">
                     <div className="PerfilSeccionTitulo">
@@ -148,7 +157,7 @@ export default function Perfil() {
                                 </button>
 
                                 <button
-                                    form="form-nueva-direccion"
+                                    form="form-direccion-nueva"
                                     type="submit"
                                 >
                                     <img src="/perfil/submit.png" alt="enviar formulario" />
@@ -164,7 +173,7 @@ export default function Perfil() {
                         
                     </div>
                     <div className='PerfilSeccionForm'>
-                        {/* Aqui se ve el formulario de crear direccion */}
+                        {/* renderiza el formulario de crear direccion */}
                         {formDireccion && (
                             <FormDireccion onCancelar={() => setFormDireccion(false)} />
                         )}
@@ -172,6 +181,7 @@ export default function Perfil() {
                     
                 </header>
                 
+                {/* renderiza la direccion seleccionada y el resto de direcciones */}
                 {direccionSeleccionada ? (
                     <>
                         <Direccion

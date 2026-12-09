@@ -23,8 +23,14 @@
     cursor: pointer;
 }
 
-.form-usuario-avatar-label input {
-    display: none;
+.form-usuario-imagen-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
 }
 
 .form-usuario-avatar {
@@ -87,14 +93,30 @@
     border: 0;
     border-radius: 20px;
     background: #eceaea;
-    color: #555;
+    color: #000;
     font-size: 13px;
     text-align: center;
     outline: none;
 }
 
+.form-usuario-campo input::placeholder {
+    color: #555;
+}
+
 .form-usuario-campo input:focus {
     box-shadow: 0 0 0 1.5px #f42b38;
+}
+
+.form-usuario-campo input[readonly] {
+    color: #777;
+    cursor: not-allowed;
+}
+
+.form-usuario-error {
+    margin: 0;
+    color: #e53935;
+    font-size: 12px;
+    text-align: center;
 }
 
 .form-usuario-acciones {
@@ -123,14 +145,4 @@
 .form-usuario-btn-confirmar {
     border: 1.5px solid #48c748;
     color: #48c748;
-}
-.form-usuario-campo input {
-    color: #000;
-}
-.form-usuario-campo input::placeholder {
-    color: #555;
-}
-.form-usuario-campo input[readonly] {
-    color: #777;
-    cursor: not-allowed;
 }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'wouter'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'wouter'
 import { registrarUsuario } from '../../services/authService'
 import './Registro.css'
 
@@ -10,36 +10,33 @@ export default function Registro () {
   const [email, setEmail] = useState('')
   const [fechaNacimiento, setFechaNacimiento] = useState('')
   const [password, setPassword] = useState('')
-  const [photo, setPhoto] = useState({ file: null, previewUrl: '' })
+  const [archivoImagen, setArchivoImagen] = useState(null)
+  const [previewUrl, setPreviewUrl] = useState('/clientes/general/usuarioAvatar.png')
   const [error, setError] = useState('')
   const [, setLocation] = useLocation()
-  const photoInputRef = useRef(null)
 
+  // Genera una URL temporal cuando se elige una imagen o vuelve al avatar por defecto
   useEffect(() => {
-    let previewUrl = ''
-    if (photo.file) {
-      previewUrl = URL.createObjectURL(photo.file)
+    if (!archivoImagen) {
+      setPreviewUrl('/clientes/general/usuarioAvatar.png')
+      return
     }
-    // AGENTS.md exige generar la vista previa con URL.createObjectURL dentro de useEffect;
-    // el setState funcional con guardia evita renders en cascada.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPhoto((prev) =>
-      prev.previewUrl === previewUrl ? prev : { ...prev, previewUrl }
-    )
+
+    const urlTemporal = URL.createObjectURL(archivoImagen)
+    setPreviewUrl(urlTemporal)
+
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl)
+      URL.revokeObjectURL(urlTemporal)
     }
-  }, [photo.file])
+  }, [archivoImagen])
 
-  function handlePhotoClick () {
-    photoInputRef.current?.click()
-  }
-
+  // Guarda el archivo seleccionado en el estado
   function handlePhotoChange (event) {
     const file = event.target.files?.[0] ?? null
-    setPhoto({ file, previewUrl: photo.previewUrl })
+    setArchivoImagen(file)
   }
 
+  // Arma el FormData y envia los datos para crear la cuenta
   function handleSubmit (event) {
     event.preventDefault()
     setError('')
@@ -52,7 +49,7 @@ export default function Registro () {
     formData.append('fecha_nacimiento', fechaNacimiento)
     formData.append('password', password.trim())
     formData.append('rol_id', 4)
-    if (photo.file) formData.append('photo', photo.file)
+    if (archivoImagen) formData.append('imagen', archivoImagen)
 
     registrarUsuario(formData)
       .then(() => {
@@ -72,29 +69,23 @@ export default function Registro () {
           <h1 id="register-title">Registrarse</h1>
 
           <form className="register-form" onSubmit={handleSubmit}>
-            <div className="register-photo" onClick={handlePhotoClick}>
+            {/* Selector de foto de perfil con vista previa */}
+            <div className="register-photo">
               <span className="register-avatar">
-                {photo.previewUrl
-                  ? <img src={photo.previewUrl} alt="" />
-                  : (
-                    <svg viewBox="0 0 24 24">
-                      <circle cx="12" cy="7" r="4" />
-                      <path d="M3.5 21v-2.2a8.5 8.5 0 0 1 17 0V21Z" />
-                    </svg>
-                  )}
+                {previewUrl && <img src={previewUrl} alt="" />}
               </span>
               <span>Adjuntar imagen</span>
               <input
-                ref={photoInputRef}
                 className="register-photo-input"
                 id="register-photo"
-                name="photo"
+                name="imagen"
                 type="file"
                 accept="image/*"
                 onChange={handlePhotoChange}
               />
             </div>
 
+            {/* Campos de datos personales */}
             <div className="register-fields">
               <div className="register-field">
                 <span className="register-label">Nombres</span>
@@ -180,6 +171,7 @@ export default function Registro () {
               </div>
             </div>
 
+            {/* Muestra el error si falla el registro */}
             {error && <p className="register-error">{error}</p>}
 
             <button className="register-submit" type="submit">Confirmar</button>
@@ -187,7 +179,7 @@ export default function Registro () {
         </div>
 
         <p className="register-login">
-          ¿Tienes cuenta? <a href="/iniciar-sesion">Inicia sesión</a>
+          ¿Tienes cuenta? <Link href="/iniciar-sesion">Inicia sesión</Link>
         </p>
       </div>
     </div>

@@ -1,44 +1,46 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { actualizarUsuario } from '../../../../services/usuarioService.js';
 import './FormUsuario.css';
 
 export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuardado }) {
+  // inicializa los campos editables con los datos actuales del usuario
   const [nombre, setNombre] = useState(usuarioInicial?.nombre ?? '');
   const [apellido, setApellido] = useState(usuarioInicial?.apellido ?? '');
   const [fechaNacimiento, setFechaNacimiento] = useState(
     usuarioInicial?.fecha_nacimiento ? usuarioInicial.fecha_nacimiento.slice(0, 10) : ''
   );
-  const [imagen, setImagen] = useState({
-    file: null,
-    previewUrl: usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png',
-  });
+  const [archivoImagen, setArchivoImagen] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(
+    usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png'
+  );
   const [error, setError] = useState('');
-  const imagenInputRef = useRef(null);
 
+  // genera y limpia la url temporal cuando se selecciona una imagen nueva
   useEffect(() => {
-    let url = '';
-    if (imagen.file) {
-      url = URL.createObjectURL(imagen.file);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setImagen((prev) => ({ ...prev, previewUrl: url }));
+    if (!archivoImagen) {
+      setPreviewUrl(usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png');
+      return;
     }
+
+    const urlTemporal = URL.createObjectURL(archivoImagen);
+    setPreviewUrl(urlTemporal);
+
     return () => {
-      if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+      URL.revokeObjectURL(urlTemporal);
     };
-  }, [imagen.file]);
+  }, [archivoImagen, usuarioInicial?.imagen_url]);
 
-  const handleImagenClick = () => {
-    imagenInputRef.current?.click();
-  };
-
+  // guarda el archivo de imagen elegido en el estado
   const handleImagenChange = (event) => {
     const file = event.target.files?.[0] ?? null;
-    setImagen({ file, previewUrl: imagen.previewUrl });
+    setArchivoImagen(file);
   };
 
+  // envia solo nombre, apellido, fecha de nacimiento e imagen al backend
   const handleSubmit = (event) => {
     event.preventDefault();
     setError('');
+
     const datos = {
       nombre: nombre.trim(),
       apellido: apellido.trim(),
@@ -49,14 +51,18 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
     formData.append('nombre', datos.nombre);
     formData.append('apellido', datos.apellido);
     formData.append('fecha_nacimiento', datos.fecha_nacimiento);
-    if (imagen.file) formData.append('imagen', imagen.file);
+    if (archivoImagen) formData.append('imagen', archivoImagen);
 
     actualizarUsuario(formData)
-      .then(() => {
-        const usuarioGuardado = JSON.parse(
-          localStorage.getItem('usuario') || '{}'
-        );
-        const usuarioNuevo = { ...usuarioGuardado, ...datos };
+      .then((resp) => {
+        // actualiza los datos del usuario guardados en localStorage
+        const usuarioGuardado = JSON.parse(localStorage.getItem('usuario') || '{}');
+        const nuevaImagen = resp?.imagen_url || resp?.data?.imagen_url;
+        const usuarioNuevo = {
+          ...usuarioGuardado,
+          ...datos,
+          ...(nuevaImagen ? { imagen_url: nuevaImagen } : {}),
+        };
         localStorage.setItem('usuario', JSON.stringify(usuarioNuevo));
         if (onGuardado) onGuardado();
       })
@@ -72,14 +78,15 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
       className="form-usuario"
       onSubmit={handleSubmit}
     >
+      {/* cabecera con la foto de perfil editable y el nombre completo */}
       <div className="form-usuario-cabecera">
-        <div className="form-usuario-avatar-label" onClick={handleImagenClick}>
+        <div className="form-usuario-avatar-label">
           <div className="form-usuario-avatar">
-            {imagen.previewUrl && <img src={imagen.previewUrl} alt="" />}
+            {previewUrl && <img src={previewUrl} alt="" />}
           </div>
           <span className="form-usuario-lapiz">✎</span>
           <input
-            ref={imagenInputRef}
+            className="form-usuario-imagen-input"
             id="form-usuario-imagen"
             name="imagen"
             type="file"
@@ -90,6 +97,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         <h2>{usuarioInicial?.nombre} {usuarioInicial?.apellido}</h2>
       </div>
 
+      {/* campos del formulario */}
       <div className="form-usuario-campos">
         <div className="form-usuario-campo">
           <span className="form-usuario-label">Nombres</span>
@@ -137,6 +145,7 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
           />
         </div>
 
+        {/* campos informativos de solo lectura */}
         <div className="form-usuario-campo">
           <span className="form-usuario-label">DNI</span>
           <input
@@ -159,8 +168,10 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
         </div>
       </div>
 
+      {/* muestra el mensaje de error si falla la actualizacion */}
       {error && <p className="form-usuario-error">{error}</p>}
 
+      {/* botones para cancelar o guardar cambios */}
       <div className="form-usuario-acciones">
         <button
           type="button"

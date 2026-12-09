@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import './FormDireccion.css';
 
-export default function FormDireccion({ direccionInicial = null, onCancelar }) {
+export default function FormDireccion({ direccionInicial = null, onCancelar, onGuardar }) {
+  // inicializa los campos con los datos de la direccion si existe
   const [nombreDireccion, setNombreDireccion] = useState(direccionInicial?.nombre_direccion ?? '');
   const [calle, setCalle] = useState(direccionInicial?.calle ?? '');
   const [numero, setNumero] = useState(direccionInicial?.numero ?? '');
@@ -12,16 +13,20 @@ export default function FormDireccion({ direccionInicial = null, onCancelar }) {
   const [provincia, setProvincia] = useState(direccionInicial?.provincia ?? '');
   const [referencia, setReferencia] = useState(direccionInicial?.referencia ?? '');
 
+  // permite solo numeros en el campo numero
   const soloNumeros = (valor) => valor.replace(/\D/g, '');
 
+  // filtra el input de numero para aceptar solo digitos
   const handleNumeroChange = (event) => {
     setNumero(soloNumeros(event.target.value));
   };
 
+  // evita el submit por defecto, registra los datos y llama a onGuardar y onCancelar
   const handleSubmit = (event) => {
     event.preventDefault();
 
     const datos = {
+      id: direccionInicial?.id ?? null,
       nombre_direccion: nombreDireccion.trim(),
       calle: calle.trim(),
       numero: numero.trim(),
@@ -33,13 +38,14 @@ export default function FormDireccion({ direccionInicial = null, onCancelar }) {
       referencia: referencia.trim(),
     };
 
-    console.log(datos);
+    console.log('Datos del formulario:', datos);
+    if (onGuardar) onGuardar(datos);
     if (onCancelar) onCancelar();
   };
 
   return (
     <form
-      id="form-nueva-direccion"
+      id={`form-direccion-${direccionInicial?.id ?? 'nueva'}`}
       key={direccionInicial?.id || 'nueva'}
       className="form-direcciones"
       onSubmit={handleSubmit}
