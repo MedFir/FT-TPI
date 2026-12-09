@@ -9,7 +9,7 @@ import NegocioRectangular from '../../../../components/Negocio/NegocioRectangula
 
 import ModalImagen from '../../../../components/resena/ModalImagen.jsx'
 
-import categorias from '../../../../services/categoriasService.js'
+import { obtenerCategorias } from '../../../../services/categoriasService.js'
 import { obtenerProductos } from "../../../../services/productosService.js";
 import resenas from '../../../../services/resenasService.js'
 import { obtenerNegocios } from '../../../../services/negociosService.js'
@@ -19,6 +19,7 @@ export default function Home() {
     const [modalImagen, setModalImagen] = useState(false)
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
+    const [categorias, setCategorias] = useState([])
 
     useEffect(() => {
         obtenerProductos()
@@ -35,6 +36,13 @@ export default function Home() {
             })
             .catch((error) => {
                 console.error("Error al cargar negocios en Home:", error)
+            })
+        obtenerCategorias(5)
+            .then((data) => {
+                setCategorias(data)
+            })
+            .catch((error) => {
+                console.error("Error al cargar categorias en Home:", error)
             })
     }, [])
 

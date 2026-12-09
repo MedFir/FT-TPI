@@ -1,9 +1,18 @@
-const categorias = [
-  { id: "4", urlImagen: "../../../../categorias/images(2).webp", nombre: "Elemento 5" },
-  { id: "3", urlImagen: "../../../../categorias/images(2).webp", nombre: "Elemento 4" },
-  { id: "2", urlImagen: "../../../../categorias/images(2).webp", nombre: "Elemento 3" },
-  { id: "5", urlImagen: "../../../../categorias/images(2).webp", nombre: "Elemento 6" },
-  { id: "1", urlImagen: "../../../../categorias/images(2).webp", nombre: "Elemento 2" },
-];
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
 
-export default categorias;
+export function obtenerCategorias(limit) {
+  const params = limit ? { limit } : {};
+  return axios
+    .get(`${API_URL}/categorias`, {
+      headers: getAuthHeaders(),
+      params,
+    })
+    .then((resp) => {
+      return resp.data;
+    })
+    .catch((error) => {
+      console.error("Error al obtener categorias:", error);
+      throw error;
+    });
+}
