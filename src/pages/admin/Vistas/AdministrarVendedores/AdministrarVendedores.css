@@ -1,3 +1,97 @@
-h1 {
-    font-size: 2rem;
+.vendedores-page {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 100vh;
+    background-color: #ffe8e9;
+    color: #29262b;
+}
+
+.vendedores-page__barra {
+    box-sizing: border-box;
+    display: flex;
+    min-height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    border-bottom: 1px solid rgba(115, 93, 93, 0.12);
+}
+
+.vendedores-page__migas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #817a7d;
+    font-size: 13px;
+}
+
+.vendedores-page__cuenta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    font-size: 12px;
+}
+
+.vendedores-page__cuenta span {
+    color: #817a7d;
+    font-size: 11px;
+}
+
+.vendedores-page__contenido {
+    padding: 20px 22px 28px;
+}
+
+.vendedores-page__titulo {
+    margin-bottom: 22px;
+}
+
+.vendedores-page__titulo h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+}
+
+.vendedores-page__titulo p {
+    margin: 0;
+    color: #817a7d;
+    font-size: 13px;
+}
+
+.vendedores-page__error {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #b42335;
+    font-size: 13px;
+}
+
+.vendedores-page__cuerpo {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.vendedores-page__cuerpo--detalle .listado-vendedores__herramientas {
+    flex-wrap: wrap;
+}
+
+.vendedores-page__cuerpo--detalle .listado-vendedores__busqueda {
+    flex-basis: 100%;
+}
+
+.vendedores-page__cuerpo--detalle .listado-vendedores__filtros {
+    flex: 1 1 auto;
+}
+
+@media (max-width: 980px) {
+    .vendedores-page__cuerpo {
+        flex-direction: column;
+    }
+
+    .vendedores-page__cuerpo .listado-vendedores,
+    .vendedores-page__cuerpo .modal-gestion-usuarios {
+        width: 100%;
+        flex-basis: auto;
+    }
 }
