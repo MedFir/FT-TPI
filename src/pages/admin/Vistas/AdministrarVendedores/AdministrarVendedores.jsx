@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import './AdministrarVendedores.css'
+import '../AdministrarUsuarios.css'
 import ListadoUsuarios from '../../../../components/admin/Listado/Listado.jsx'
 import ModalGestionUsuarios from '../../../../components/admin/modalGestionUsuarios/ModalGestionUsuarios.jsx'
 import {
