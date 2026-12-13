@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { crearUbicacion, actualizarUbicacion } from '../../../../services/direccionesService.js';
 import './FormDireccion.css';
 
 export default function FormDireccion({ direccionInicial = null, onCancelar, onGuardar }) {
@@ -8,10 +9,11 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
   const [numero, setNumero] = useState(direccionInicial?.numero ?? '');
   const [piso, setPiso] = useState(direccionInicial?.piso ?? '');
   const [depto, setDepto] = useState(direccionInicial?.depto ?? '');
-  const [barrio, setBarrio] = useState(direccionInicial?.barrio ?? '');
   const [ciudad, setCiudad] = useState(direccionInicial?.ciudad ?? '');
   const [provincia, setProvincia] = useState(direccionInicial?.provincia ?? '');
   const [referencia, setReferencia] = useState(direccionInicial?.referencia ?? '');
+  const [error, setError] = useState('');
+  const [enviando, setEnviando] = useState(false);
 
   // permite solo numeros en el campo numero
   const soloNumeros = (valor) => valor.replace(/\D/g, '');
@@ -21,26 +23,38 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
     setNumero(soloNumeros(event.target.value));
   };
 
-  // evita el submit por defecto, registra los datos y llama a onGuardar y onCancelar
+  // crea o actualiza la direccion segun exista un id inicial
   const handleSubmit = (event) => {
     event.preventDefault();
+    setError('');
+    setEnviando(true);
 
-    const datos = {
-      id: direccionInicial?.id ?? null,
+    const payload = {
       nombre_direccion: nombreDireccion.trim(),
+      provincia: provincia.trim(),
+      ciudad: ciudad.trim(),
       calle: calle.trim(),
       numero: numero.trim(),
-      piso: piso.trim(),
-      depto: depto.trim(),
-      barrio: barrio.trim(),
-      ciudad: ciudad.trim(),
-      provincia: provincia.trim(),
-      referencia: referencia.trim(),
+      num_dpto: depto.trim() || null,
+      piso: piso.trim() || null,
+      referencia: referencia.trim() || null,
     };
 
-    console.log('Datos del formulario:', datos);
-    if (onGuardar) onGuardar(datos);
-    if (onCancelar) onCancelar();
+    const peticion = direccionInicial?.id
+      ? actualizarUbicacion(direccionInicial.id, payload)
+      : crearUbicacion(payload);
+
+    peticion
+      .then((resp) => {
+        if (onGuardar) onGuardar({ ...payload, id: direccionInicial?.id ?? resp?.id ?? null });
+        if (onCancelar) onCancelar();
+      })
+      .catch((err) => {
+        setError(err?.response?.data?.error || err.message || 'No se pudo guardar la dirección');
+      })
+      .finally(() => {
+        setEnviando(false);
+      });
   };
 
   return (
@@ -63,7 +77,6 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           minLength={2}
           maxLength={25}
           pattern=".*\S+.*"
-          title="Ingresa un nombre para identificar esta dirección"
         />
       </div>
 
@@ -80,7 +93,6 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           minLength={3}
           maxLength={40}
           pattern=".*\S+.*"
-          title="Ingresa una calle válida (mínimo 3 caracteres)"
         />
       </div>
 
@@ -91,13 +103,12 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           name="numero"
           type="text"
           inputMode="numeric"
-            placeholder="Ej: 450"
+          placeholder="Ej: 450"
           value={numero}
           onChange={handleNumeroChange}
           required
           maxLength={10}
           pattern="[0-9]+"
-          title="Ingresa solo números"
         />
       </div>
 
@@ -128,19 +139,6 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
       </div>
 
       <div className="form-direcciones-campo">
-        <span className="form-direcciones-label">Barrio (opcional)</span>
-        <input
-          id="form-direcciones-barrio"
-          name="barrio"
-          type="text"
-          placeholder="Ej: Microcentro"
-          value={barrio}
-          onChange={(event) => setBarrio(event.target.value)}
-          maxLength={35}
-        />
-      </div>
-
-      <div className="form-direcciones-campo">
         <span className="form-direcciones-label">Ciudad</span>
         <input
           id="form-direcciones-ciudad"
@@ -152,8 +150,7 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           required
           minLength={3}
           maxLength={30}
-          pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
-          title="Ingresa una ciudad válida (solo letras)"
+          pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ\s]+"
         />
       </div>
 
@@ -169,8 +166,7 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           required
           minLength={3}
           maxLength={30}
-          pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
-          title="Ingresa una provincia válida (solo letras)"
+          pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ\s]+"
         />
       </div>
 
@@ -186,6 +182,20 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
           maxLength={100}
         />
       </div>
+
+      {/* muestra el error si falla el guardado en la api */}
+      {error && (
+        <div className="form-direcciones-campo">
+          <span>{error}</span>
+        </div>
+      )}
+
+      {/* indica que se esta enviando la peticion */}
+      {enviando && (
+        <div className="form-direcciones-campo">
+          <span>Guardando...</span>
+        </div>
+      )}
     </form>
   );
 }

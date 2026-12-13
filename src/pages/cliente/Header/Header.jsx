@@ -1,6 +1,6 @@
 import './Header.css'
 import { Link } from 'wouter'
-import Direccion from '../../../components/cliente/Header/Direccion/Direccion.jsx'
+import DireccionHeader from '../../../components/cliente/Header/Direccion/DireccionHeader.jsx'
 
 export default function Header() {
     return (
@@ -9,7 +9,7 @@ export default function Header() {
                 <span className="cliente-header-nombre">KeKeYa!</span>
                 <span className="cliente-header-eslogan">COMIDA A CASA</span>
             </Link>
-            <Direccion />
+            <DireccionHeader />
         </div>
     )
 }

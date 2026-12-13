@@ -2,15 +2,18 @@ import './Perfil.css'
 import obtenerUsuario from '../../../../services/usuarioService.js'
 import { cerrarSesion } from '../../../../services/authService.js'
 import tarjetas from '../../../../services/tarjetasService.js'
-import direcciones from '../../../../services/direccionesService.js'
+import { obtenerUbicaciones, guardarUbicacionSeleccionada } from '../../../../services/direccionesService.js'
 import MetodoPago from '../../../../components/cliente/Perfil/MetodoPago/MetodoPago.jsx'
 import Direccion from '../../../../components/cliente/Perfil/Direccion/Direccion.jsx'
 import FormDireccion from '../../../../components/cliente/Perfil/FormDireccion/FormDireccion.jsx'
 import FormUsuario from '../../../../components/cliente/Perfil/FormUsuario/FormUsuario.jsx'
 import FormMetodoPago from '../../../../components/cliente/Perfil/FormMetodoPago/FormMetodoPago.jsx'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Perfil() {
+    // guarda la lista de direcciones reales del usuario
+    const [direcciones, setDirecciones] = useState([])
+
     // obtiene la direccion seleccionada o la primera de la lista
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
     // obtiene todas las direcciones excepto la seleccionada
@@ -25,6 +28,41 @@ export default function Perfil() {
     const [usuario, setUsuario] = useState(() => obtenerUsuario())
     // muestra el mensaje de confirmacion al guardar cambios
     const [mensajeExito, setMensajeExito] = useState('')
+
+    // consulta y actualiza el listado de ubicaciones del usuario
+    function cargarDirecciones() {
+        obtenerUbicaciones()
+            .then((data) => {
+                setDirecciones(data)
+            })
+            .catch(() => {
+                setDirecciones([])
+            })
+    }
+
+    // carga las ubicaciones del usuario desde la api al montar el perfil
+    useEffect(() => {
+        if (!usuario) return
+        cargarDirecciones()
+    }, [usuario])
+
+    // marca una direccion como seleccionada y guarda su id en localStorage
+    function handleSeleccionarDireccion(id) {
+        guardarUbicacionSeleccionada(id)
+        setDirecciones((prev) =>
+            prev.map((direccion) => ({
+                ...direccion,
+                seleccionada: direccion.id === id,
+            }))
+        )
+    }
+
+    // refresca las direcciones al crear o editar una y muestra confirmacion
+    function handleDireccionGuardada() {
+        cargarDirecciones()
+        setMensajeExito('Dirección guardada correctamente')
+        setTimeout(() => setMensajeExito(''), 3000)
+    }
 
     // cierra sesion del usuario y redirige al login
     function handleCerrarSesion(event) {
@@ -41,7 +79,7 @@ export default function Perfil() {
         setTimeout(() => setMensajeExito(''), 3000)
     }
 
-    //Si el usuario no esta logueado, muestra un mensaje y botones para iniciar sesion o registrarse
+    // si el usuario no esta logueado, muestra un mensaje y botones para iniciar sesion o registrarse
     if (!usuario) {
         return (
             <div className="Perfil">
@@ -63,7 +101,7 @@ export default function Perfil() {
     return (
         <div className="Perfil">
 
-            {/* muestra el aviso de exito al editar datos del usuario */}
+            {/* muestra el aviso de exito al editar datos o guardar direccion */}
             {mensajeExito && (
                 <p className="PerfilMensajeExito">{mensajeExito}</p>
             )}
@@ -73,13 +111,13 @@ export default function Perfil() {
                 <FormUsuario
                     usuarioInicial={usuario}
                     onCancelar={() => setEditandoUsuario(false)}
-                    onGuardado={handleUsuarioGuardado} // actualiza el estado y regresa a la vista de perfil
+                    onGuardado={handleUsuarioGuardado}
                 />
             ) : (
                 <div
                     className="PerfilUsuario"
                     onClick={() => {
-                        setMensajeExito('') // limpia el aviso al abrir edicion
+                        setMensajeExito('')
                         setEditandoUsuario(true)
                     }}
                 >
@@ -104,7 +142,7 @@ export default function Perfil() {
 
             {/* seccion de metodos de pago */}
             <div className="PerfilMetodosPago">
-                <header className="PerfilSeccionTitulo">
+                <div className="PerfilSeccionTitulo">
                     <h2>Metodos de pago</h2>
                     {formMetodoPago ? (
                         <div className='PerfilFormMetodoPagoBotones'>
@@ -126,7 +164,7 @@ export default function Perfil() {
                             <img src="/perfil/create.png" alt="" />
                         </button>
                     )}
-                </header>
+                </div>
                 {formMetodoPago && (
                     <div className='PerfilSeccionForm'>
                         <FormMetodoPago onCancelar={() => setFormMetodoPago(false)} />
@@ -145,14 +183,13 @@ export default function Perfil() {
 
             {/* seccion de direcciones del usuario */}
             <div className="PerfilDirecciones">
-                <header className="PerfilDireccionSeccionTitulo">
+                <div className="PerfilDireccionSeccionTitulo">
                     <div className="PerfilSeccionTitulo">
                         <h2>Direccion seleccionada</h2>
 
                         {formDireccion ? (
                             <div className='PerfilFormDireccionBotones'>
-
-                                <button onClick={() => setFormDireccion(!formDireccion)} type="button">
+                                <button onClick={() => setFormDireccion(false)} type="button">
                                     <img src="/perfil/cancel.png" alt="cerrar formulario" />
                                 </button>
 
@@ -162,51 +199,52 @@ export default function Perfil() {
                                 >
                                     <img src="/perfil/submit.png" alt="enviar formulario" />
                                 </button>
-
                             </div>
-                        ):(
-                            <button onClick={() => setFormDireccion(!formDireccion)} type="button">
+                        ) : (
+                            <button onClick={() => setFormDireccion(true)} type="button">
                                 <img src="/perfil/create.png" alt="abrir formulario" />
                             </button>
                         )}
-                        
-                        
                     </div>
                     <div className='PerfilSeccionForm'>
                         {/* renderiza el formulario de crear direccion */}
                         {formDireccion && (
-                            <FormDireccion onCancelar={() => setFormDireccion(false)} />
+                            <FormDireccion
+                                onCancelar={() => setFormDireccion(false)}
+                                onGuardar={handleDireccionGuardada}
+                            />
                         )}
                     </div>
-                    
-                </header>
-                
+                </div>
+
                 {/* renderiza la direccion seleccionada y el resto de direcciones */}
                 {direccionSeleccionada ? (
-                    <>
+                    <div>
                         <Direccion
                             direccion={direccionSeleccionada}
                             seleccionada
+                            onGuardado={handleDireccionGuardada}
                         />
                         {otrasDirecciones.length > 0 && (
-                            <>
+                            <div>
                                 <h3>Otras direcciones</h3>
                                 <div className="PerfilDireccionesLista">
                                     {otrasDirecciones.map((direccion) => (
                                         <Direccion
                                             key={direccion.id}
                                             direccion={direccion}
+                                            onSeleccionar={handleSeleccionarDireccion}
+                                            onGuardado={handleDireccionGuardada}
                                         />
                                     ))}
                                 </div>
-                            </>
+                            </div>
                         )}
-                    </>
+                    </div>
                 ) : (
                     <p className="PerfilDireccionesVacias">No tenes direcciones cargadas</p>
                 )}
             </div>
-
 
         </div>
     )

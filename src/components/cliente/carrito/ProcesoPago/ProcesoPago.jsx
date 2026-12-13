@@ -1,12 +1,18 @@
 import './ProcesoPago.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
 import tarjetas from '../../../../services/tarjetasService.js'
-import direcciones from '../../../../services/direccionesService.js'
+import { obtenerUbicaciones, guardarUbicacionSeleccionada } from '../../../../services/direccionesService.js'
 import { obtenerCarrito, obtenerSubtotal, simularPago } from '../../../../services/carritoService.js'
 
+// arma el texto legible de cada direccion para el selector
 function etiquetaDireccion(direccion) {
-    const domicilio = [direccion.calle, direccion.numero, direccion.piso && `Piso ${direccion.piso}`, direccion.depto && `Depto. ${direccion.depto}`]
+    const domicilio = [
+        direccion.calle,
+        direccion.numero,
+        direccion.piso && `Piso ${direccion.piso}`,
+        direccion.depto && `Depto. ${direccion.depto}`,
+    ]
         .filter(Boolean)
         .join(' ')
     return `${direccion.nombre_direccion} · ${domicilio}, ${direccion.ciudad}`
@@ -15,22 +21,45 @@ function etiquetaDireccion(direccion) {
 export default function PagoCarrito() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
-    const [, navigate] = useLocation()
 
     const estaLogueado = Boolean(localStorage.getItem('token'))
-
     const carrito = obtenerCarrito(id)
 
     const tarjetaPredeterminada = tarjetas.find((tarjeta) => tarjeta.predeterminada) ?? tarjetas[0]
-    const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
 
-    const [tarjetaId, setTarjetaId] = useState(() => tarjetaPredeterminada ? String(tarjetaPredeterminada.id) : 'efectivo')
-    const [direccionId, setDireccionId] = useState(() => direccionSeleccionada ? String(direccionSeleccionada.id) : '')
+    const [direcciones, setDirecciones] = useState([])
+    const [tarjetaId, setTarjetaId] = useState(() => (tarjetaPredeterminada ? String(tarjetaPredeterminada.id) : 'efectivo'))
+    const [direccionId, setDireccionId] = useState('')
 
-    //Si no se logeo el usuario:
+    // carga las ubicaciones del usuario y deja seleccionada la activa
+    useEffect(() => {
+        if (!estaLogueado) return
+
+        obtenerUbicaciones()
+            .then((data) => {
+                setDirecciones(data)
+                const seleccionada = data.find((direccion) => direccion.seleccionada) ?? data[0]
+                setDireccionId(seleccionada ? String(seleccionada.id) : '')
+            })
+            .catch(() => {
+                setDirecciones([])
+                setDireccionId('')
+            })
+    }, [estaLogueado])
+
+    // actualiza la direccion elegida en el estado y en localStorage
+    function handleCambiarDireccion(event) {
+        const nuevoId = event.target.value
+        setDireccionId(nuevoId)
+        if (nuevoId) {
+            guardarUbicacionSeleccionada(nuevoId)
+        }
+    }
+
+    // si el usuario no inicio sesion muestra el aviso correspondiente
     if (!estaLogueado) {
         return (
-            <section className="carrito-pagina">
+            <div className="carrito-pagina">
                 <div className="pago-no-sesion">
                     <div className="pago-no-sesion-icono">
                         <img src="/clientes/general/usuarioAvatar.png" alt="" />
@@ -44,17 +73,22 @@ export default function PagoCarrito() {
                         Crear una nueva cuenta
                     </a>
                 </div>
-            </section>
+            </div>
         )
     }
 
-    //Si el estado del carrito no se inicio osea no se pago (no deberia verse este componente, ProcesoPago.jsx)
+    // si no existe un carrito pendiente de pago muestra el mensaje vacio
     if (!carrito || carrito.estado !== 'local') {
-        return <section className="carrito-pagina"><section className="carrito-detalle"><p className="carrito-vacio">No hay un carrito pendiente de pago.</p></section></section>
+        return (
+            <div className="carrito-pagina">
+                <div className="carrito-detalle">
+                    <p className="carrito-vacio">No hay un carrito pendiente de pago.</p>
+                </div>
+            </div>
+        )
     }
 
-
-    //Evento del formulario para pagar el carrito
+    // procesa el formulario para confirmar el pago del carrito
     function confirmarPago(event) {
         event.preventDefault()
 
@@ -68,8 +102,8 @@ export default function PagoCarrito() {
     }
 
     return (
-        <section className="carrito-pagina">
-            <section className="carrito-detalle">
+        <div className="carrito-pagina">
+            <div className="carrito-detalle">
                 <div className="carrito-titulo">
                     <button className="carrito-volver" type="button" onClick={() => setLocation('/carrito')}>‹</button>
                     <h1>Tu carrito <span>|</span> Proceso de pago</h1>
@@ -90,12 +124,11 @@ export default function PagoCarrito() {
                                         {tarjeta.alias} · {tarjeta.marca} terminada en {tarjeta.ultimos_digitos}
                                     </option>
                                 ))}
-
                             </select>
                         </div>
                         {tarjetas.length === 0 && (
                             <p className="pago-aviso-perfil">
-                                No tienes tarjetas guardadas. <a onClick={()=>navigate("/perfil")}>Agrega una en tu perfil</a>.
+                                No tienes tarjetas guardadas. <a onClick={() => setLocation('/perfil')}>Agrega una en tu perfil</a>.
                             </p>
                         )}
                     </div>
@@ -106,21 +139,23 @@ export default function PagoCarrito() {
                             <select
                                 id="direccion-entrega"
                                 value={direccionId}
-                                onChange={(event) => setDireccionId(event.target.value)}
+                                onChange={handleCambiarDireccion}
                                 disabled={direcciones.length === 0}
                             >
                                 {direcciones.length === 0 ? (
                                     <option value="">No tienes direcciones guardadas</option>
                                 ) : (
                                     direcciones.map((direccion) => (
-                                        <option key={direccion.id} value={direccion.id}>{etiquetaDireccion(direccion)}</option>
+                                        <option key={direccion.id} value={direccion.id}>
+                                            {etiquetaDireccion(direccion)}
+                                        </option>
                                     ))
                                 )}
                             </select>
                         </div>
                         {direcciones.length === 0 && (
                             <p className="pago-aviso-perfil">
-                                Necesitas una dirección de entrega. <a onClick={()=>navigate("/perfil")}>Agrega una en tu perfil</a>.
+                                Necesitas una dirección de entrega. <a onClick={() => setLocation('/perfil')}>Agrega una en tu perfil</a>.
                             </p>
                         )}
                     </div>
@@ -135,7 +170,7 @@ export default function PagoCarrito() {
                         </button>
                     </div>
                 </form>
-            </section>
-        </section>
+            </div>
+        </div>
     )
 }

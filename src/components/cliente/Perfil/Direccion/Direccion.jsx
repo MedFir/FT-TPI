@@ -2,14 +2,14 @@ import { useState } from 'react';
 import './Direccion.css';
 import FormDireccion from '../FormDireccion/FormDireccion.jsx';
 
-export default function Direccion({ direccion, seleccionada = false }) {
+export default function Direccion({ direccion, seleccionada = false, onSeleccionar, onGuardado }) {
     // estado que controla si el formulario de edicion esta abierto
     const [editando, setEditando] = useState(false);
 
-    // guarda los datos de la direccion y cierra el formulario
+    // guarda los datos de la direccion, cierra el formulario y avisa al padre
     const handleGuardarDireccion = (datos) => {
-        console.log('Dirección actualizada:', datos);
         setEditando(false);
+        if (onGuardado) onGuardado(datos);
     };
 
     return (
@@ -62,7 +62,11 @@ export default function Direccion({ direccion, seleccionada = false }) {
                 ) : (
                     <div className="PerfilDireccionAcciones">
                         {/* muestra botones seleccionar y editar si no esta seleccionada */}
-                        <button type="button" className="PerfilDireccionBoton PerfilDireccionBotonSeleccionar">
+                        <button
+                            type="button"
+                            className="PerfilDireccionBoton PerfilDireccionBotonSeleccionar"
+                            onClick={() => onSeleccionar && onSeleccionar(direccion.id)}
+                        >
                             Seleccionar
                         </button>
                         <span
