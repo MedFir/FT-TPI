@@ -1,0 +1,246 @@
+.listado-vendedores {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.listado-vendedores__herramientas {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.listado-vendedores__busqueda {
+    flex: 1 1 250px;
+}
+
+.listado-vendedores__busqueda input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #3b373b;
+    font: inherit;
+    font-size: 12px;
+}
+
+.listado-vendedores__filtros {
+    display: flex;
+    gap: 10px;
+}
+
+.listado-vendedores__filtro {
+    box-sizing: border-box;
+    width: 175px;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #817a7d;
+    font: inherit;
+    font-size: 11px;
+}
+
+.listado-vendedores__total {
+    flex: 0 0 150px;
+    margin: 0 0 0 auto;
+    color: #817a7d;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.listado-vendedores__tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.listado-vendedores__tabla {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 12px;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.listado-vendedores__tabla th,
+.listado-vendedores__tabla td {
+    padding: 7px 8px;
+    border-bottom: 4px solid rgba(112, 90, 90, 0.19);
+    white-space: nowrap;
+}
+
+.listado-vendedores__tabla th {
+    padding-top: 5px;
+    padding-bottom: 4px;
+    font-weight: 700;
+}
+
+.listado-vendedores__columna--nombre {
+    width: 17%;
+}
+
+.listado-vendedores__columna--fecha_registro {
+    width: 17%;
+}
+
+.listado-vendedores__columna--dni {
+    width: 13%;
+}
+
+.listado-vendedores__columna--correo {
+    width: 25%;
+}
+
+.listado-vendedores__columna--estado {
+    width: 15%;
+}
+
+.listado-vendedores__columna--acciones {
+    width: 13%;
+    text-align: center;
+}
+
+.listado-vendedores__tabla td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listado-vendedores__orden {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: inherit;
+}
+
+.listado-vendedores__orden-icono {
+    display: block;
+    width: 10px;
+    height: 8px;
+    object-fit: contain;
+}
+
+.listado-vendedores__orden-icono--desc {
+    transform: rotate(180deg);
+}
+
+.listado-vendedores__acciones {
+    text-align: center;
+}
+
+.listado-vendedores__ver-cuenta {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ed1738;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+
+.listado-vendedores__estado {
+    display: inline-flex;
+    min-width: 62px;
+    min-height: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 10px;
+    border-radius: 10px;
+    color: #181818;
+}
+
+.listado-vendedores__estado--activo {
+    background-color: #8df78b;
+}
+
+.listado-vendedores__estado--inactivo {
+    background-color: #ffce42;
+}
+
+.listado-vendedores__pie {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    color: #817a7d;
+    font-size: 11px;
+}
+
+.listado-vendedores__pie p {
+    margin: 0;
+}
+
+.listado-vendedores__paginacion {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.listado-vendedores__paginacion button {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #ff9a9f;
+    color: #171717;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.listado-vendedores__paginacion .listado-vendedores__pagina--actual {
+    background-color: #ff384e;
+    color: #fff;
+}
+
+.listado-vendedores__paginacion button:disabled {
+    background-color: transparent;
+    cursor: default;
+    font-size: 21px;
+}
+
+.listado-vendedores__orden:focus-visible,
+.listado-vendedores__ver-cuenta:focus-visible,
+.listado-vendedores__paginacion button:focus-visible {
+    outline: 2px solid #ee2345;
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .listado-vendedores__herramientas {
+        flex-wrap: wrap;
+    }
+
+    .listado-vendedores__busqueda {
+        flex-basis: 100%;
+    }
+
+    .listado-vendedores__filtros {
+        flex-wrap: wrap;
+    }
+
+    .listado-vendedores__total {
+        flex: 1 1 auto;
+        text-align: right;
+    }
+
+    .listado-vendedores__pie {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
