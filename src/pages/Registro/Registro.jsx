@@ -30,6 +30,14 @@ export default function Registro () {
     }
   }, [archivoImagen])
 
+  // permite solo numeros en el campo dni
+  const soloNumeros = (valor) => valor.replace(/\D/g, '')
+
+  // filtra el input de dni para aceptar solo digitos
+  const handleDniChange = (event) => {
+    setDni(soloNumeros(event.target.value))
+  }
+
   // Guarda el archivo seleccionado en el estado
   function handlePhotoChange (event) {
     const file = event.target.files?.[0] ?? null
@@ -151,7 +159,7 @@ export default function Registro () {
                   placeholder="Ej: 45123456"
                   inputMode="numeric"
                   value={dni}
-                  onChange={(event) => setDni(event.target.value)}
+                  onChange={handleDniChange}
                   required
                 />
               </div>
@@ -180,6 +188,9 @@ export default function Registro () {
 
         <p className="register-login">
           ¿Tienes cuenta? <Link href="/iniciar-sesion">Inicia sesión</Link>
+        </p>
+        <p className="register-login register-work-with-us">
+          <Link href="/registro-miembros-comerciales">¿Quieres trabajar con nosotros?</Link>
         </p>
       </div>
     </div>

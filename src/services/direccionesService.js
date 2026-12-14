@@ -7,7 +7,7 @@ export function guardarUbicacionSeleccionada(id) {
   window.dispatchEvent(new Event("ubicacionSeleccionadaCambio"));
 }
 
-// Obtiene las ubicaciones del usuario y marca con seleccionada: true la guardada en localStorage
+// get
 export function obtenerUbicaciones() {
   return axios
     .get(`${API_URL}/ubicacionesUsuarios`, {
@@ -37,7 +37,7 @@ export function obtenerUbicaciones() {
     });
 }
 
-// Crea una nueva ubicacion para el usuario autenticado
+// post
 export function crearUbicacion(datos) {
   return axios
     .post(`${API_URL}/ubicacionesUsuarios`, datos, {
@@ -50,7 +50,7 @@ export function crearUbicacion(datos) {
     });
 }
 
-// Actualiza una ubicacion existente por id para el usuario autenticado
+// put
 export function actualizarUbicacion(id, datos) {
   return axios
     .put(`${API_URL}/ubicacionesUsuarios/${id}`, datos, {

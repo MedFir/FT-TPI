@@ -22,7 +22,7 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
 
                 {editando ? (
                     <div className="PerfilDireccionAccionesEdicion">
-                        {/* muestra botones cancelar y guardar cuando se edita */}
+                        {/* CANCELAR y GUARDAR al editar*/}
                         <button
                             onClick={() => setEditando(false)}
                             type="button"
@@ -40,7 +40,7 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
                     </div>
                 ) : seleccionada ? (
                     <div className="PerfilDireccionAccionesEdicion">
-                        {/* muestra boton editar solo si la direccion esta seleccionada */}
+                        {/* EDITAR */}
                         <span
                             onClick={(event) => {
                                 event.preventDefault();
@@ -61,7 +61,7 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
                     </div>
                 ) : (
                     <div className="PerfilDireccionAcciones">
-                        {/* muestra botones seleccionar y editar si no esta seleccionada */}
+                        {/* SELECIONAR, EDITAR */}
                         <button
                             type="button"
                             className="PerfilDireccionBoton PerfilDireccionBotonSeleccionar"
@@ -90,7 +90,7 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
                 )}
             </div>
 
-            {/* renderiza el formulario de direccion debajo de los datos */}
+            {/* renderiza el formulario de direccion (para editar o crear) debajo de los datos */}
             {editando && (
                 <div className="PerfilDireccionFormContainer">
                     <FormDireccion

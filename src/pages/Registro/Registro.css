@@ -167,3 +167,13 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.register-work-with-us {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .register-work-with-us {
+    display: block;
+  }
+}
