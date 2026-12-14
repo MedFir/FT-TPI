@@ -1,8 +1,3 @@
-.register-page,
-.register-page * {
-  box-sizing: border-box;
-}
-
 .register-page {
   display: flex;
   flex-direction: column;
@@ -51,82 +46,6 @@
   align-items: center;
   gap: 16px;
   width: 100%;
-}
-
-.register-role-select {
-  display: flex;
-  width: 100%;
-  min-height: 50px;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 15px;
-  padding: 6px 8px 6px 12px;
-  border: 1px solid #e6e2e2;
-  border-radius: 12px;
-  text-align: left;
-}
-
-.register-role-prompt {
-  font-size: 12px;
-}
-
-.register-role-options {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  border: 1px solid #e6e2e2;
-  border-radius: 24px;
-}
-
-.register-role-legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.register-role-option {
-  position: relative;
-  display: flex;
-  width: 100px;
-  min-height: 34px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 24px;
-  color: #666;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.register-role-option-employee {
-  border-left: 1px solid #e6e2e2;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.register-role-option-vendor {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.register-role-option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.register-role-option.is-selected {
-  color: #ff263b;
-  font-weight: 700;
-}
-
-.register-role-option:focus-within {
-  outline: 2px solid #42cf4f;
-  outline-offset: 2px;
 }
 
 .register-photo {
@@ -235,24 +154,6 @@
 
 .register-submit:hover {
   background: #f5fff6;
-}
-
-.register-submit:disabled {
-  cursor: wait;
-  opacity: 0.7;
-}
-
-.register-commercial-link {
-  margin-top: 18px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #080808;
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .register-login {

@@ -1,6 +1,7 @@
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
 
-import api from "./api";
-
+// Obtiene el listado paginado y filtrado de usuarios
 export function obtenerUsuarios(
   pagina = 1,
   limit = 10,
@@ -12,8 +13,8 @@ export function obtenerUsuarios(
   orden = "ASC",
   rolId
 ) {
-  return api
-    .get("/usuarios", {
+  return axios
+    .get(`${API_URL}/usuarios`, {
       params: {
         pagina,
         limit,
@@ -24,7 +25,8 @@ export function obtenerUsuarios(
         ordenarPor,
         orden,
         rol_id: rolId
-      }
+      },
+      headers: getAuthHeaders()
     })
     .then((resp) => {
       return resp.data;
@@ -35,9 +37,12 @@ export function obtenerUsuarios(
     });
 }
 
+// Crea un nuevo usuario (soporta objeto JSON o FormData con imagen)
 export function crearUsuario(usuario) {
-  return api
-    .post("/usuarios", usuario)
+  return axios
+    .post(`${API_URL}/usuarios`, usuario, {
+      headers: getAuthHeaders()
+    })
     .then((resp) => {
       return resp.data;
     })
@@ -47,9 +52,12 @@ export function crearUsuario(usuario) {
     });
 }
 
+// Actualiza los datos de un usuario existente
 export function actualizarUsuario(id, usuario) {
-  return api
-    .put(`/usuarios/${id}`, usuario)
+  return axios
+    .put(`${API_URL}/usuarios/${id}`, usuario, {
+      headers: getAuthHeaders()
+    })
     .then((resp) => {
       return resp.data;
     })
@@ -59,9 +67,14 @@ export function actualizarUsuario(id, usuario) {
     });
 }
 
+// Cambia el estado activo/eliminado de un usuario
 export function actualizarEstadoUsuario(id, eliminado) {
-  return api
-    .put(`/usuarios/estado/${id}`, { eliminado })
+  return axios
+    .put(
+      `${API_URL}/usuarios/estado/${id}`,
+      { eliminado },
+      { headers: getAuthHeaders() }
+    )
     .then((resp) => {
       return resp.data;
     })
@@ -71,9 +84,12 @@ export function actualizarEstadoUsuario(id, eliminado) {
     });
 }
 
+// Elimina un usuario por su id
 export function eliminarUsuario(id) {
-  return api
-    .delete(`/usuarios/${id}`)
+  return axios
+    .delete(`${API_URL}/usuarios/${id}`, {
+      headers: getAuthHeaders()
+    })
     .then((resp) => {
       return resp.data;
     })

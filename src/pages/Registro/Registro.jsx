@@ -13,7 +13,6 @@ export default function Registro () {
   const [archivoImagen, setArchivoImagen] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('/clientes/general/usuarioAvatar.png')
   const [error, setError] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [, setLocation] = useLocation()
 
   // Genera una URL temporal cuando se elige una imagen o vuelve al avatar por defecto
@@ -48,9 +47,7 @@ export default function Registro () {
   // Arma el FormData y envia los datos para crear la cuenta
   function handleSubmit (event) {
     event.preventDefault()
-    if (isSubmitting) return
     setError('')
-    setIsSubmitting(true)
 
     const formData = new FormData()
     formData.append('nombre', nombre.trim())
@@ -77,9 +74,7 @@ export default function Registro () {
 
       <div className="register-content">
         <div className="register-card">
-          <h1 id="register-title">
-            {esMiembroComercial ? 'Miembros comerciales' : 'Registrarse'}
-          </h1>
+          <h1 id="register-title">Registrarse</h1>
 
           <form className="register-form" onSubmit={handleSubmit}>
             {/* Selector de foto de perfil con vista previa */}
@@ -187,24 +182,9 @@ export default function Registro () {
             {/* Muestra el error si falla el registro */}
             {error && <p className="register-error">{error}</p>}
 
-            <button className="register-submit" type="submit" disabled={isSubmitting}>
-              {isSubmitting
-                ? 'Enviando...'
-                : esMiembroComercial
-                  ? 'Enviar solicitud'
-                  : 'Confirmar'}
-            </button>
+            <button className="register-submit" type="submit">Confirmar</button>
           </form>
         </div>
-
-        <button
-          className="register-commercial-link"
-          type="button"
-          aria-expanded={esMiembroComercial}
-          onClick={() => setEsMiembroComercial((value) => !value)}
-        >
-          {esMiembroComercial ? 'Volver al registro' : '¿Quieres trabajar para nosotros?'}
-        </button>
 
         <p className="register-login">
           ¿Tienes cuenta? <Link href="/iniciar-sesion">Inicia sesión</Link>

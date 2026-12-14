@@ -1,4 +1,4 @@
-import api from '../../../services/api.js'
+import { API_URL } from '../../../services/api.js'
 import './ModalGestionUsuarios.css'
 
 export default function ModalGestionUsuarios({
@@ -11,8 +11,9 @@ export default function ModalGestionUsuarios({
     usuario
 }) {
     const nombreRol = rolId === 2 ? 'vendedor' : rolId === 3 ? 'empleado' : 'cliente'
+    // construye la url completa de la foto usando el origen de API_URL
     const foto = usuario.imagen_url
-        ? new URL(usuario.imagen_url, `${new URL(api.defaults.baseURL).origin}/`)
+        ? new URL(usuario.imagen_url, `${new URL(API_URL).origin}/`)
         : ''
 
     return (

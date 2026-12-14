@@ -37,9 +37,9 @@ export default function Home() {
             .catch((error) => {
                 console.error("Error al cargar negocios en Home:", error)
             })
-        obtenerCategorias(5)
+        obtenerCategorias(1, 5)
             .then((data) => {
-                setCategorias(data)
+                setCategorias(data.data || [])
             })
             .catch((error) => {
                 console.error("Error al cargar categorias en Home:", error)
