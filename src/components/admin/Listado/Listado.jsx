@@ -135,7 +135,7 @@ export default function ListadoUsuarios({
                                         className={`listado-vendedores__orden-icono ${columnaOrdenada === 'nombre'
                                             ? `listado-vendedores__orden-icono--${orden.toLowerCase()}`
                                             : ''}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>
@@ -151,7 +151,7 @@ export default function ListadoUsuarios({
                                         className={`listado-vendedores__orden-icono ${columnaOrdenada === 'fecha_registro'
                                             ? `listado-vendedores__orden-icono--${orden.toLowerCase()}`
                                             : ''}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>
@@ -167,7 +167,7 @@ export default function ListadoUsuarios({
                                         className={`listado-vendedores__orden-icono ${columnaOrdenada === 'dni'
                                             ? `listado-vendedores__orden-icono--${orden.toLowerCase()}`
                                             : ''}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>
@@ -183,7 +183,7 @@ export default function ListadoUsuarios({
                                         className={`listado-vendedores__orden-icono ${columnaOrdenada === 'correo'
                                             ? `listado-vendedores__orden-icono--${orden.toLowerCase()}`
                                             : ''}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>
@@ -199,7 +199,7 @@ export default function ListadoUsuarios({
                                         className={`listado-vendedores__orden-icono ${columnaOrdenada === 'estado'
                                             ? `listado-vendedores__orden-icono--${orden.toLowerCase()}`
                                             : ''}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>

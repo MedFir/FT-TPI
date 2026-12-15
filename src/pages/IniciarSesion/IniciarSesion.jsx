@@ -24,7 +24,7 @@ export default function IniciarSesion () {
 
   return (
     <div className="login-page">
-      <img className="login-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
+      <img className="login-logo" src="/general/logo-kekeya.png" alt="KeKe YA!" />
 
       <div className="login-content">
         <div className="login-card">

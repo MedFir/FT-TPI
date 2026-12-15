@@ -28,7 +28,7 @@ export default function Resenas({ resena, alternarModal }) {
     return (
         <div className='Resena'>
             <div className='BodyResena'>
-                <img className="ResenaFotoPerfil" src={resena.img_perfil ?? "/clientes/general/usuarioAvatar.png"} alt={`Foto de perfil de ${resena.nombre_cliente}`} />
+                <img className="ResenaFotoPerfil" src={resena.img_perfil ?? "/general/usuarioAvatar.png"} alt={`Foto de perfil de ${resena.nombre_cliente}`} />
                 <div className='InformacionResena'>
                     <div className="CabeceraResena">
                         <p style={{ fontWeight: "bold" }}>{resena.nombre_cliente}</p>

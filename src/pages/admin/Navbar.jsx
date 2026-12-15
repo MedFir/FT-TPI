@@ -14,7 +14,7 @@ export default function Navbar() {
     return (
         <div className="navbar-panel">
             <div className="navbar-panel__logo">
-                <img src="/Login/logo-kekeya.png" alt="KeKe YA!" className="navbar-panel__logo-img" />
+                <img src="/general/logo-kekeya.png" alt="KeKe YA!" className="navbar-panel__logo-img" />
             </div>
 
             <div className="navbar-panel__subtitulo">ADMINISTRACIÓN</div>
@@ -75,7 +75,7 @@ export default function Navbar() {
                     onClick={handleCerrarSesion}
                 >
                     <img
-                        src="/Login/logout.png"
+                        src="/general/logout.png"
                         alt=""
                         className="navbar-panel__logout-icono"
                     />

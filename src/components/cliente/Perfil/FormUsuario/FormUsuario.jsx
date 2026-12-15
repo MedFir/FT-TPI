@@ -11,14 +11,14 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
   );
   const [archivoImagen, setArchivoImagen] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(
-    usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png'
+    usuarioInicial?.imagen_url || '/general/usuarioAvatar.png'
   );
   const [error, setError] = useState('');
 
   // genera y limpia la url temporal cuando se selecciona una imagen nueva
   useEffect(() => {
     if (!archivoImagen) {
-      setPreviewUrl(usuarioInicial?.imagen_url || '/clientes/general/usuarioAvatar.png');
+      setPreviewUrl(usuarioInicial?.imagen_url || '/general/usuarioAvatar.png');
       return;
     }
 

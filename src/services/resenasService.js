@@ -21,7 +21,7 @@ export function obtenerResenas(productoId, pagina = 1, limit = 10) {
                 ...resena,
                 img_perfil: resena.img_perfil
                     ? getUploadImageUrl(resena.img_perfil)
-                    : "/clientes/general/usuarioAvatar.png",
+                    : "/general/usuarioAvatar.png",
                 img_comentario: resena.img_comentario
                     ? getUploadImageUrl(resena.img_comentario)
                     : null,

@@ -11,14 +11,14 @@ export default function Registro () {
   const [fechaNacimiento, setFechaNacimiento] = useState('')
   const [password, setPassword] = useState('')
   const [archivoImagen, setArchivoImagen] = useState(null)
-  const [previewUrl, setPreviewUrl] = useState('/clientes/general/usuarioAvatar.png')
+  const [previewUrl, setPreviewUrl] = useState('/general/usuarioAvatar.png')
   const [error, setError] = useState('')
   const [, setLocation] = useLocation()
 
   // Genera una URL temporal cuando se elige una imagen o vuelve al avatar por defecto
   useEffect(() => {
     if (!archivoImagen) {
-      setPreviewUrl('/clientes/general/usuarioAvatar.png')
+      setPreviewUrl('/general/usuarioAvatar.png')
       return
     }
 
@@ -70,7 +70,7 @@ export default function Registro () {
 
   return (
     <div className="register-page">
-      <img className="register-logo" src="/Login/logo-kekeya.png" alt="KeKe YA!" />
+      <img className="register-logo" src="/general/logo-kekeya.png" alt="KeKe YA!" />
 
       <div className="register-content">
         <div className="register-card">

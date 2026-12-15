@@ -73,7 +73,7 @@ export default function PagoCarrito() {
             <div className="carrito-pagina">
                 <div className="pago-no-sesion">
                     <div className="pago-no-sesion-icono">
-                        <img src="/clientes/general/usuarioAvatar.png" alt="" />
+                        <img src="/general/usuarioAvatar.png" alt="" />
                     </div>
                     <h2>No has iniciado sesión</h2>
                     <p>Inicia sesión o crea una nueva cuenta para continuar con el proceso de pago.</p>

@@ -38,7 +38,7 @@ export default function ModalGestionUsuarios({
                     <div className="modal-gestion-usuarios__foto">
                         <img
                             alt=""
-                            src={foto ? foto.toString() : '/noImagenUser.png'}
+                            src={foto ? foto.toString() : '/general/noImagenUser.png'}
                         />
                     </div>
                     <div className="modal-gestion-usuarios__nombre">

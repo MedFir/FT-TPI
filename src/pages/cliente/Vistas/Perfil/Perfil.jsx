@@ -150,7 +150,7 @@ export default function Perfil() {
             <div className="Perfil">
                 <div className="PerfilNoLogueado">
                     <div className="PerfilNoLogueadoIcono">
-                        <img src="/clientes/general/usuarioAvatar.png" alt="" />
+                        <img src="/general/usuarioAvatar.png" alt="" />
                     </div>
                     <h2>No has iniciado sesión</h2>
                     <p>Inicia sesión o crea una nueva cuenta para ver tu perfil, direcciones y métodos de pago.</p>
@@ -190,7 +190,7 @@ export default function Perfil() {
                         {usuario.imagen_url ? (
                             <img src={usuario.imagen_url} alt="" />
                         ) : (
-                            <img src="/clientes/general/usuarioAvatar.png" alt="" />
+                            <img src="/general/usuarioAvatar.png" alt="" />
                         )}
                     </div>
                     <h1>{usuario.nombre} {usuario.apellido}</h1>
@@ -200,7 +200,7 @@ export default function Perfil() {
                         type="button"
                         onClick={handleCerrarSesion}
                     >
-                        <img src="/Login/logout.png" alt="" />
+                        <img src="/general/logout.png" alt="" />
                     </button>
                 </div>
             )}

@@ -81,7 +81,7 @@ export default function ListadoCategorias({
                                     <img
                                         alt=""
                                         className={`listado-categorias__orden-icono listado-categorias__orden-icono--${orden.toLowerCase()}`}
-                                        src="/ordenar-categoria.png"
+                                        src="/general/ordenar-categoria.png"
                                     />
                                 </button>
                             </th>
