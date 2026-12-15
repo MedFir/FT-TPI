@@ -79,21 +79,20 @@ export default function RegistroMiembrosComerciales () {
           <h1 id="register-title">Miembros comerciales</h1>
 
           <form className="register-form" onSubmit={handleSubmit}>
-            {/* Switch para elegir entre Vendedor (3) y Empleado (2) */}
             <div className="member-type-box">
               <span className="member-type-label">Seleccionar tipo de miembro:</span>
               <div className="member-type-switch">
                 <button
                   type="button"
-                  className={`member-type-option ${rolId === 3 ? 'active' : ''}`}
-                  onClick={() => setRolId(3)}
+                  className={`member-type-option ${rolId === 2 ? 'active' : ''}`}
+                  onClick={() => setRolId(2)}
                 >
                   Vendedor
                 </button>
                 <button
                   type="button"
-                  className={`member-type-option ${rolId === 2 ? 'active' : ''}`}
-                  onClick={() => setRolId(2)}
+                  className={`member-type-option ${rolId === 3 ? 'active' : ''}`}
+                  onClick={() => setRolId(3)}
                 >
                   Empleado
                 </button>
