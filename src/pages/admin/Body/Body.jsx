@@ -3,7 +3,7 @@ import AdministrarClientes from '../Vistas/AdministrarClientes/AdministrarClient
 import AdministrarEmpleados from '../Vistas/AdministrarEmpleados/AdministrarEmpleados.jsx'
 import AdministrarVendedores from '../Vistas/AdministrarVendedores/AdministrarVendedores.jsx'
 import Categorias from '../Vistas/Categorias/Categorias.jsx'
-import Navbar from '../../navbar/Navbar.jsx'
+import Navbar from '../Navbar.jsx'
 
 import { Switch, Route, Redirect } from 'wouter'
 

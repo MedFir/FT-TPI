@@ -1,0 +1,83 @@
+import '../Navbar.css'
+import { useLocation } from 'wouter'
+import { cerrarSesion, obtenerUsuarioActual } from '../../services/authService.js'
+
+export default function Navbar() {
+    const [location, navigate] = useLocation()
+    const usuario = obtenerUsuarioActual()
+
+    const handleCerrarSesion = () => {
+        cerrarSesion()
+        window.location.assign('/iniciar-sesion')
+    }
+
+    return (
+        <div className="navbar-panel">
+            <div className="navbar-panel__logo">
+                <img src="/Login/logo-kekeya.png" alt="KeKe YA!" className="navbar-panel__logo-img" />
+            </div>
+
+            <div className="navbar-panel__subtitulo">ADMINISTRACIÓN</div>
+
+            <div className="navbar-panel__nav">
+                <button
+                    className={`navbar-panel__opcion ${location === '/clientes' ? 'navbar-panel__opcion--seleccionada' : ''}`}
+                    onClick={() => navigate('/clientes')}
+                    type="button"
+                >
+                    Clientes
+                </button>
+                <button
+                    className={`navbar-panel__opcion ${location === '/empleados' ? 'navbar-panel__opcion--seleccionada' : ''}`}
+                    onClick={() => navigate('/empleados')}
+                    type="button"
+                >
+                    Empleados
+                </button>
+                <button
+                    className={`navbar-panel__opcion ${location === '/vendedores' ? 'navbar-panel__opcion--seleccionada' : ''}`}
+                    onClick={() => navigate('/vendedores')}
+                    type="button"
+                >
+                    Vendedores
+                </button>
+                <button
+                    className={`navbar-panel__opcion ${location === '/categorias' ? 'navbar-panel__opcion--seleccionada' : ''}`}
+                    onClick={() => navigate('/categorias')}
+                    type="button"
+                >
+                    Categorias
+                </button>
+            </div>
+
+            <div className="navbar-panel__footer">
+                <div className="navbar-panel__perfil">
+                    <div className="navbar-panel__avatar">
+                        <img
+                            src={usuario?.foto}
+                            alt={usuario?.nombre}
+                            className="navbar-panel__avatar-img"
+                        />
+                    </div>
+                    <div className="navbar-panel__perfil-info">
+                        <div className="navbar-panel__perfil-nombre">{usuario?.nombre}</div>
+                        <div className="navbar-panel__perfil-rol">Administrador</div>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    className="navbar-panel__logout"
+                    onClick={handleCerrarSesion}
+                >
+                    <img
+                        src="/Login/logout.png"
+                        alt=""
+                        className="navbar-panel__logout-icono"
+                    />
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </div>
+    )
+}
