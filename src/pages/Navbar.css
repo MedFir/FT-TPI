@@ -42,7 +42,9 @@
 }
 
 .navbar-panel__opcion {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     width: 100%;
     padding: 13px 16px;
     border: 0;
@@ -55,10 +57,23 @@
     text-align: left;
 }
 
+.navbar-panel__opcion-icono {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
 .navbar-panel__opcion:hover,
 .navbar-panel__opcion--seleccionada {
     background-color: #fff;
     color: #ff0017;
+}
+
+.navbar-panel__opcion:hover .navbar-panel__opcion-icono,
+.navbar-panel__opcion--seleccionada .navbar-panel__opcion-icono {
+    filter: brightness(0) saturate(100%) invert(14%) sepia(99%) saturate(7454%) hue-rotate(354deg) brightness(98%) contrast(116%);
 }
 
 .navbar-panel__opcion:focus-visible,

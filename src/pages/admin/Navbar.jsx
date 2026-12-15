@@ -25,28 +25,32 @@ export default function Navbar() {
                     onClick={() => navigate('/clientes')}
                     type="button"
                 >
-                    Clientes
+                    <img src="/NavbarPanel/cuenta.png" alt="" className="navbar-panel__opcion-icono" />
+                    <span>Clientes</span>
                 </button>
                 <button
                     className={`navbar-panel__opcion ${location === '/empleados' ? 'navbar-panel__opcion--seleccionada' : ''}`}
                     onClick={() => navigate('/empleados')}
                     type="button"
                 >
-                    Empleados
+                    <img src="/NavbarPanel/empleados.png" alt="" className="navbar-panel__opcion-icono" />
+                    <span>Empleados</span>
                 </button>
                 <button
                     className={`navbar-panel__opcion ${location === '/vendedores' ? 'navbar-panel__opcion--seleccionada' : ''}`}
                     onClick={() => navigate('/vendedores')}
                     type="button"
                 >
-                    Vendedores
+                    <img src="/NavbarPanel/locales.png" alt="" className="navbar-panel__opcion-icono" />
+                    <span>Vendedores</span>
                 </button>
                 <button
                     className={`navbar-panel__opcion ${location === '/categorias' ? 'navbar-panel__opcion--seleccionada' : ''}`}
                     onClick={() => navigate('/categorias')}
                     type="button"
                 >
-                    Categorias
+                    <img src="/NavbarPanel/categorias.png" alt="" className="navbar-panel__opcion-icono" />
+                    <span>Categorias</span>
                 </button>
             </div>
 

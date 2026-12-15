@@ -1,9 +1,9 @@
 import { Redirect, Route, Router, Switch } from 'wouter'
 import './App.css'
-import BodyEmpleado from './pages/empleado/Body/Body.jsx'
-import BodyAdmin from './pages/admin/Body/Body.jsx'
+import BodyEmpleado from './pages/empleado/Body.jsx'
+import BodyAdmin from './pages/admin/Body.jsx'
 import BodyCliente from './pages/cliente/Body/Body.jsx'
-import BodyVendedor from './pages/vendedor/Body/Body.jsx'
+import BodyVendedor from './pages/vendedor/Body.jsx'
 import IniciarSesion from './pages/IniciarSesion/IniciarSesion.jsx'
 import Registro from './pages/Registro/Registro.jsx'
 import RegistroMiembrosComerciales from './pages/RegistroMiembrosComerciales/RegistroMiembrosComerciales.jsx'
@@ -28,6 +28,15 @@ function RedireccionInicial () {
   return <Redirect to={ruta} replace />
 }
 
+function RutaProtegida ({ Component }) {
+  const usuario = obtenerUsuarioActual()
+  if (!usuario) {
+    return <Redirect to="~/iniciar-sesion" replace />
+  }
+
+  return <Component />
+}
+
 export default function App () {
   return (
     <Router>
@@ -37,9 +46,9 @@ export default function App () {
         <Route path="/registro" component={Registro} />
         <Route path="/registro-miembros-comerciales" component={RegistroMiembrosComerciales} />
         <Route path="/cliente" nest component={BodyCliente} />
-        <Route path="/vendedor" nest component={BodyVendedor} />
-        <Route path="/empleado" nest component={BodyEmpleado} />
-        <Route path="/administrador" nest component={BodyAdmin} />
+        <Route path="/vendedor" nest>{() => <RutaProtegida Component={BodyVendedor} />}</Route>
+        <Route path="/empleado" nest>{() => <RutaProtegida Component={BodyEmpleado} />}</Route>
+        <Route path="/administrador" nest>{() => <RutaProtegida Component={BodyAdmin} />}</Route>
         <Route component={NotFound} />
       </Switch>
     </Router>
