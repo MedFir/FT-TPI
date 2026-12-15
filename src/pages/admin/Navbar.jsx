@@ -1,10 +1,11 @@
-import '../Navbar.css'
+import '../VistasCompartidas/Navbar.css'
 import { useLocation } from 'wouter'
-import { cerrarSesion, obtenerUsuarioActual } from '../../services/authService.js'
+import { cerrarSesion } from '../../services/authService.js'
+import obtenerUsuario from '../../services/usuarioService.js'
 
 export default function Navbar() {
     const [location, navigate] = useLocation()
-    const usuario = obtenerUsuarioActual()
+    const usuario = obtenerUsuario()
 
     const handleCerrarSesion = () => {
         cerrarSesion()
@@ -58,7 +59,7 @@ export default function Navbar() {
                 <div className="navbar-panel__perfil">
                     <div className="navbar-panel__avatar">
                         <img
-                            src={usuario?.foto}
+                            src={usuario?.imagen_url || '/general/usuarioAvatar.png'}
                             alt={usuario?.nombre}
                             className="navbar-panel__avatar-img"
                         />

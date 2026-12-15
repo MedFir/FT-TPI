@@ -1,7 +1,7 @@
-import '../Body.css'
+import '../VistasCompartidas/Body.css'
 import AdministrarEmpleados from './Vistas/AdministrarEmpleados/AdministrarEmpleados.jsx'
 import AdministrarNegocios from './Vistas/AdministrarNegocios/AdministrarNegocios.jsx'
-import Perfil from './Vistas/Perfil/Perfil.jsx'
+import Perfil from '../VistasCompartidas/Perfil/Perfil.jsx'
 import Navbar from './Navbar.jsx'
 import { Switch, Route, Redirect } from 'wouter'
 
