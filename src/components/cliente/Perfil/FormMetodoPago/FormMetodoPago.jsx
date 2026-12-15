@@ -1,12 +1,15 @@
 import { useState } from 'react';
+import { crearTarjeta } from '../../../../services/tarjetasService.js';
 import './FormMetodoPago.css';
 
-export default function FormMetodoPago({ onCancelar }) {
+export default function FormMetodoPago({ onCancelar, onGuardar }) {
   const [numeroTarjeta, setNumeroTarjeta] = useState('');
   const [codigoSeguridad, setCodigoSeguridad] = useState('');
   const [nombreTitular, setNombreTitular] = useState('');
   const [fechaVencimiento, setFechaVencimiento] = useState('');
   const [nombreTarjeta, setNombreTarjeta] = useState('');
+  const [error, setError] = useState('');
+  const [guardando, setGuardando] = useState(false);
 
   const soloNumeros = (valor) => valor.replace(/\D/g, '');
   const soloLetrasEspacios = (valor) => valor.replace(/[^a-zA-ZÁÉÍÓÚáéíóúÑñ\s]/g, '');
@@ -41,21 +44,40 @@ export default function FormMetodoPago({ onCancelar }) {
     setNombreTarjeta(event.target.value);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setError('');
 
     const digitosTarjeta = numeroTarjeta.replace(/\s/g, '');
+    const [mesStr, anioStr] = fechaVencimiento.trim().split('/');
+    const mes_vencimiento = Number(mesStr);
+    const anio_vencimiento = 2000 + Number(anioStr);
 
-    const datos = {
-      numeroTarjeta: digitosTarjeta,
-      codigoSeguridad: codigoSeguridad.trim(),
-      nombreTitular: nombreTitular.trim(),
-      fechaVencimiento: fechaVencimiento.trim(),
-      nombreTarjeta: nombreTarjeta.trim(),
-    };
+    if (!Number.isInteger(mes_vencimiento) || mes_vencimiento < 1 || mes_vencimiento > 12) {
+      setError('El mes de vencimiento debe estar entre 01 y 12.');
+      return;
+    }
 
-    console.log(datos);
-    onCancelar();
+    const marca = digitosTarjeta.startsWith('4') ? 'Visa' : 'Mastercard';
+
+    setGuardando(true);
+    try {
+      await crearTarjeta({
+        marca,
+        alias: nombreTarjeta.trim(),
+        titular: nombreTitular.trim(),
+        digitos: digitosTarjeta.slice(-4),
+        mes_vencimiento,
+        anio_vencimiento,
+        predeterminada: false,
+      });
+      onGuardar?.();
+      onCancelar();
+    } catch (err) {
+      setError(err.response?.data?.error || 'No se pudo guardar el método de pago.');
+    } finally {
+      setGuardando(false);
+    }
   };
 
   return (
@@ -145,9 +167,11 @@ export default function FormMetodoPago({ onCancelar }) {
             required
             minLength={3}
             maxLength={40}
+            disabled={guardando}
           />
         </div>
       </div>
+      {error && <p className="form-metodo-pago-error">{error}</p>}
     </form>
   );
 }

@@ -1,8 +1,8 @@
 import './Perfil.css'
 import obtenerUsuario from '../../../../services/usuarioService.js'
 import { cerrarSesion } from '../../../../services/authService.js'
-import tarjetas from '../../../../services/tarjetasService.js'
-import { obtenerUbicaciones, guardarUbicacionSeleccionada } from '../../../../services/direccionesService.js'
+import { obtenerTarjetas, eliminarTarjeta } from '../../../../services/tarjetasService.js'
+import { obtenerUbicaciones, guardarUbicacionSeleccionada, eliminarUbicacion } from '../../../../services/direccionesService.js'
 import MetodoPago from '../../../../components/cliente/Perfil/MetodoPago/MetodoPago.jsx'
 import Direccion from '../../../../components/cliente/Perfil/Direccion/Direccion.jsx'
 import FormDireccion from '../../../../components/cliente/Perfil/FormDireccion/FormDireccion.jsx'
@@ -13,6 +13,8 @@ import { useEffect, useState } from 'react'
 export default function Perfil() {
     // guarda la lista de direcciones reales del usuario
     const [direcciones, setDirecciones] = useState([])
+    // guarda la lista de tarjetas reales del usuario
+    const [tarjetas, setTarjetas] = useState([])
 
     // obtiene la direccion seleccionada o la primera de la lista
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
@@ -28,6 +30,8 @@ export default function Perfil() {
     const [usuario, setUsuario] = useState(() => obtenerUsuario())
     // muestra el mensaje de confirmacion al guardar cambios
     const [mensajeExito, setMensajeExito] = useState('')
+    // controla el modal de confirmacion antes de eliminar una direccion o tarjeta
+    const [confirmacionEliminar, setConfirmacionEliminar] = useState(null)
 
     // consulta y actualiza el listado de ubicaciones del usuario
     function cargarDirecciones() {
@@ -39,11 +43,22 @@ export default function Perfil() {
                 setDirecciones([])
             })
     }
+    // consulta y actualiza el listado de tarjetas del usuario
+    function cargarTarjetas() {
+        obtenerTarjetas()
+            .then((data) => {
+                setTarjetas(data)
+            })
+            .catch(() => {
+                setTarjetas([])
+            })
+    }
 
-    // carga las ubicaciones del usuario desde la api al montar el perfil
+    // carga las ubicaciones y tarjetas del usuario desde la api al montar el perfil
     useEffect(() => {
         if (!usuario) return
         cargarDirecciones()
+        cargarTarjetas()
     }, [usuario])
 
     // marca una direccion como seleccionada y guarda su id en localStorage
@@ -63,21 +78,71 @@ export default function Perfil() {
         setMensajeExito('Dirección guardada correctamente')
         setTimeout(() => setMensajeExito(''), 3000)
     }
-
-    // cierra sesion del usuario y redirige al login
-    function handleCerrarSesion(event) {
-        event.stopPropagation()
-        cerrarSesion()
-        window.location.href = '/iniciar-sesion'
+    // refresca las tarjetas al crear una y muestra confirmacion
+    function handleTarjetaGuardada() {
+        cargarTarjetas()
+        setMensajeExito('Método de pago guardado correctamente')
+        setTimeout(() => setMensajeExito(''), 3000)
     }
-
-    // recarga los datos del usuario, cierra el formulario y muestra confirmacion
+    // refresca los datos del usuario, cierra el formulario y muestra confirmacion
     function handleUsuarioGuardado() {
         setUsuario(obtenerUsuario())
         setEditandoUsuario(false)
         setMensajeExito('Datos actualizados correctamente')
         setTimeout(() => setMensajeExito(''), 3000)
     }
+
+    // abre el modal de confirmacion para eliminar una tarjeta
+    function handleSolicitarEliminarTarjeta(tarjeta) {
+        setConfirmacionEliminar({
+            tipo: 'tarjeta',
+            id: tarjeta.id,
+            titulo: `${tarjeta.alias} (**** ${tarjeta.ultimos_digitos})`,
+        })
+    }
+    // abre el modal de confirmacion para eliminar una direccion
+    function handleSolicitarEliminarDireccion(direccion) {
+        setConfirmacionEliminar({
+            tipo: 'direccion',
+            id: direccion.id,
+            titulo: `${direccion.nombre_direccion} (${direccion.calle} ${direccion.numero})`,
+        })
+    }
+    // ejecuta la eliminacion confirmada en el modal
+    function handleConfirmarEliminar() {
+        if (!confirmacionEliminar) return
+        const { tipo, id } = confirmacionEliminar
+
+        if (tipo === 'tarjeta') {
+            eliminarTarjeta(id)
+                .then(() => {
+                    cargarTarjetas()
+                    setMensajeExito('Método de pago eliminado correctamente')
+                    setTimeout(() => setMensajeExito(''), 3000)
+                })
+                .catch(() => {})
+                .finally(() => setConfirmacionEliminar(null))
+            return
+        }
+
+        eliminarUbicacion(id)
+            .then(() => {
+                cargarDirecciones()
+                setMensajeExito('Dirección eliminada correctamente')
+                setTimeout(() => setMensajeExito(''), 3000)
+            })
+            .catch(() => {})
+            .finally(() => setConfirmacionEliminar(null))
+    }
+
+    // cerrar sesion y redirigir a la pagina de login
+    function handleCerrarSesion(event) {
+        event.stopPropagation()
+        cerrarSesion()
+        window.location.href = '/iniciar-sesion'
+    }
+
+
 
     // si el usuario no esta logueado, muestra un mensaje y botones para iniciar sesion o registrarse
     if (!usuario) {
@@ -167,13 +232,20 @@ export default function Perfil() {
                 </div>
                 {formMetodoPago && (
                     <div className='PerfilSeccionForm'>
-                        <FormMetodoPago onCancelar={() => setFormMetodoPago(false)} />
+                        <FormMetodoPago
+                            onCancelar={() => setFormMetodoPago(false)}
+                            onGuardar={handleTarjetaGuardada}
+                        />
                     </div>
                 )}
                 {tarjetas.length > 0 ? (
                     <div className="PerfilMetodosPagoLista">
                         {tarjetas.map((tarjeta) => (
-                            <MetodoPago key={tarjeta.id} tarjeta={tarjeta} />
+                            <MetodoPago
+                                key={tarjeta.id}
+                                tarjeta={tarjeta}
+                                onEliminar={() => handleSolicitarEliminarTarjeta(tarjeta)}
+                            />
                         ))}
                     </div>
                 ) : (
@@ -224,6 +296,7 @@ export default function Perfil() {
                             direccion={direccionSeleccionada}
                             seleccionada
                             onGuardado={handleDireccionGuardada}
+                            onEliminar={handleSolicitarEliminarDireccion}
                         />
                         {otrasDirecciones.length > 0 && (
                             <div>
@@ -235,6 +308,7 @@ export default function Perfil() {
                                             direccion={direccion}
                                             onSeleccionar={handleSeleccionarDireccion}
                                             onGuardado={handleDireccionGuardada}
+                                            onEliminar={handleSolicitarEliminarDireccion}
                                         />
                                     ))}
                                 </div>
@@ -245,6 +319,36 @@ export default function Perfil() {
                     <p className="PerfilDireccionesVacias">No tenes direcciones cargadas</p>
                 )}
             </div>
+
+
+            {/* modal de confirmacion para eliminar una tarjeta o direccion */}
+            {confirmacionEliminar && (
+                <div className="PerfilModalOverlay" onClick={() => setConfirmacionEliminar(null)}>
+                    <div className="PerfilModal" onClick={(event) => event.stopPropagation()}>
+                        <h3>Confirmar eliminación</h3>
+                        <p>
+                            ¿Seguro que quieres eliminar {confirmacionEliminar.tipo === 'tarjeta' ? 'el método de pago' : 'la dirección'}{' '}
+                            <strong>{confirmacionEliminar.titulo}</strong>?
+                        </p>
+                        <div className="PerfilModalAcciones">
+                            <button
+                                type="button"
+                                className="PerfilModalBtnCancelar"
+                                onClick={() => setConfirmacionEliminar(null)}
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                type="button"
+                                className="PerfilModalBtnEliminar"
+                                onClick={handleConfirmarEliminar}
+                            >
+                                Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     )

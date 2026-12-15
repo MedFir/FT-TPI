@@ -1,6 +1,6 @@
 import './MetodoPago.css'
 
-export default function MetodoPago({ tarjeta }) {
+export default function MetodoPago({ tarjeta, onEliminar }) {
     return (
         <div className="PerfilMetodoPago">
             <div className="PerfilMetodoPagoContenido">
@@ -8,7 +8,11 @@ export default function MetodoPago({ tarjeta }) {
                 <p>**** {tarjeta.ultimos_digitos}</p>
                 <p className="PerfilMetodoPagoTitular">{tarjeta.titular}</p>
             </div>
-            <button className="PerfilMetodoPagoEliminar" type="button">
+            <button
+                className="PerfilMetodoPagoEliminar"
+                type="button"
+                onClick={() => onEliminar?.(tarjeta.id)}
+            >
                 <img src="/perfil/trash.png" alt="" />
             </button>
             {tarjeta.marca === 'Visa' ? (

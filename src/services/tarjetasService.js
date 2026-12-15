@@ -1,26 +1,47 @@
-const tarjetas = [
-    {
-        id: 1,
-        usuario_id: 1,
-        marca: 'Mastercard',
-        alias: 'UALA',
-        titular: 'EZEQUIEL SUAREZ',
-        ultimos_digitos: '6767',
-        vencimiento_mes: 12,
-        vencimiento_anio: 2028,
-        predeterminada: true,
-    },
-    {
-        id: 2,
-        usuario_id: 1,
-        marca: 'Visa',
-        alias: 'TARJETA DE PAPA',
-        titular: 'THIAGO AGUERO',
-        ultimos_digitos: '7676',
-        vencimiento_mes: 8,
-        vencimiento_anio: 2029,
-        predeterminada: false,
-    }
-]
+import axios from "axios";
+import { API_URL, getAuthHeaders } from "./api";
 
-export default tarjetas
+function normalizarTarjeta(tarjeta) {
+  return {
+    ...tarjeta,
+    ultimos_digitos:
+      tarjeta.ultimos_digitos ?? String(tarjeta.digitos ?? "").slice(-4),
+    predeterminada: Boolean(tarjeta.predeterminada),
+  };
+}
+
+export function obtenerTarjetas() {
+  return axios
+    .get(`${API_URL}/tarjetas`, {
+      headers: getAuthHeaders(),
+    })
+    .then((resp) => resp.data.map(normalizarTarjeta))
+    .catch((error) => {
+      console.error("Error al obtener tarjetas:", error);
+      throw error;
+    });
+}
+
+export function crearTarjeta(datos) {
+  return axios
+    .post(`${API_URL}/tarjetas`, datos, {
+      headers: getAuthHeaders(),
+    })
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al crear tarjeta:", error);
+      throw error;
+    });
+}
+
+export function eliminarTarjeta(id) {
+  return axios
+    .delete(`${API_URL}/tarjetas/${id}`, {
+      headers: getAuthHeaders(),
+    })
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al eliminar tarjeta:", error);
+      throw error;
+    });
+}

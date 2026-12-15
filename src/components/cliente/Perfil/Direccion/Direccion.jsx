@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './Direccion.css';
 import FormDireccion from '../FormDireccion/FormDireccion.jsx';
 
-export default function Direccion({ direccion, seleccionada = false, onSeleccionar, onGuardado }) {
+export default function Direccion({ direccion, seleccionada = false, onSeleccionar, onGuardado, onEliminar }) {
     // estado que controla si el formulario de edicion esta abierto
     const [editando, setEditando] = useState(false);
 
@@ -16,8 +16,8 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
         <div className={seleccionada ? 'PerfilDireccion PerfilDireccionSeleccionada' : 'PerfilDireccion PerfilDireccionNoSeleccionada'}>
             <div className="PerfilDireccionHeader">
                 <div className="PerfilDireccionDatos">
-                    <p>{direccion.nombre_direccion}</p>
-                    <strong>{direccion.calle} {direccion.numero}</strong>
+                    <p>{direccion.calle} {direccion.numero}</p>
+                    <strong>{direccion.nombre_direccion}</strong>
                 </div>
 
                 {editando ? (
@@ -58,10 +58,17 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
                                 Editar
                             </button>
                         </span>
+                        <button
+                            type="button"
+                            className="PerfilMetodoPagoEliminar"
+                            onClick={() => onEliminar?.(direccion)}
+                        >
+                            <img src="/perfil/trash.png" alt="eliminar dirección" />
+                        </button>
                     </div>
                 ) : (
                     <div className="PerfilDireccionAcciones">
-                        {/* SELECIONAR, EDITAR */}
+                        {/* SELECIONAR, EDITAR, ELIMINAR */}
                         <button
                             type="button"
                             className="PerfilDireccionBoton PerfilDireccionBotonSeleccionar"
@@ -86,6 +93,13 @@ export default function Direccion({ direccion, seleccionada = false, onSeleccion
                                 Editar
                             </button>
                         </span>
+                        <button
+                            type="button"
+                            className="PerfilMetodoPagoEliminar"
+                            onClick={() => onEliminar?.(direccion)}
+                        >
+                            <img src="/perfil/trash.png" alt="eliminar dirección" />
+                        </button>
                     </div>
                 )}
             </div>

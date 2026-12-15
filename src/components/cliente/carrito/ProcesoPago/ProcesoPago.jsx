@@ -1,7 +1,7 @@
 import './ProcesoPago.css'
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
-import tarjetas from '../../../../services/tarjetasService.js'
+import { obtenerTarjetas } from '../../../../services/tarjetasService.js'
 import { obtenerUbicaciones, guardarUbicacionSeleccionada } from '../../../../services/direccionesService.js'
 import { obtenerCarrito, obtenerSubtotal, simularPago } from '../../../../services/carritoService.js'
 
@@ -25,15 +25,26 @@ export default function PagoCarrito() {
     const estaLogueado = Boolean(localStorage.getItem('token'))
     const carrito = obtenerCarrito(id)
 
-    const tarjetaPredeterminada = tarjetas.find((tarjeta) => tarjeta.predeterminada) ?? tarjetas[0]
-
+    const [tarjetas, setTarjetas] = useState([])
     const [direcciones, setDirecciones] = useState([])
-    const [tarjetaId, setTarjetaId] = useState(() => (tarjetaPredeterminada ? String(tarjetaPredeterminada.id) : 'efectivo'))
+    const [tarjetaId, setTarjetaId] = useState('efectivo')
     const [direccionId, setDireccionId] = useState('')
 
-    // carga las ubicaciones del usuario y deja seleccionada la activa
+    // carga las ubicaciones y tarjetas del usuario y deja seleccionada la activa
     useEffect(() => {
         if (!estaLogueado) return
+
+        obtenerTarjetas()
+            .then((data) => {
+                setTarjetas(data)
+                const predeterminada = data.find((tarjeta) => tarjeta.predeterminada) ?? data[0]
+                if (predeterminada) {
+                    setTarjetaId(String(predeterminada.id))
+                }
+            })
+            .catch(() => {
+                setTarjetas([])
+            })
 
         obtenerUbicaciones()
             .then((data) => {

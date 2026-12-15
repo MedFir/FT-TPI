@@ -80,6 +80,19 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
         />
       </div>
 
+      <div className="form-direcciones-campo form-direcciones-opcional">
+        <span className="form-direcciones-label">Referencia (opcional)</span>
+        <input
+          id="form-direcciones-referencia"
+          name="referencia"
+          type="text"
+          placeholder="Ej: Frente a la plaza"
+          value={referencia}
+          onChange={(event) => setReferencia(event.target.value)}
+          maxLength={100}
+        />
+      </div>
+
       <div className="form-direcciones-campo">
         <span className="form-direcciones-label">Calle</span>
         <input
@@ -113,28 +126,18 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
       </div>
 
       <div className="form-direcciones-campo">
-        <span className="form-direcciones-label">Piso (opcional)</span>
+        <span className="form-direcciones-label">Provincia</span>
         <input
-          id="form-direcciones-piso"
-          name="piso"
+          id="form-direcciones-provincia"
+          name="provincia"
           type="text"
-          placeholder="Ej: 2"
-          value={piso}
-          onChange={(event) => setPiso(event.target.value)}
-          maxLength={10}
-        />
-      </div>
-
-      <div className="form-direcciones-campo">
-        <span className="form-direcciones-label">Depto (opcional)</span>
-        <input
-          id="form-direcciones-depto"
-          name="depto"
-          type="text"
-          placeholder="Ej: A"
-          value={depto}
-          onChange={(event) => setDepto(event.target.value)}
-          maxLength={10}
+          placeholder="Ej: Tierra del Fuego"
+          value={provincia}
+          onChange={(event) => setProvincia(event.target.value)}
+          required
+          minLength={3}
+          maxLength={30}
+          pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ\s]+"
         />
       </div>
 
@@ -154,32 +157,29 @@ export default function FormDireccion({ direccionInicial = null, onCancelar, onG
         />
       </div>
 
-      <div className="form-direcciones-campo">
-        <span className="form-direcciones-label">Provincia</span>
+      <div className="form-direcciones-campo form-direcciones-opcional">
+        <span className="form-direcciones-label">Piso (opcional)</span>
         <input
-          id="form-direcciones-provincia"
-          name="provincia"
+          id="form-direcciones-piso"
+          name="piso"
           type="text"
-          placeholder="Ej: Tierra del Fuego"
-          value={provincia}
-          onChange={(event) => setProvincia(event.target.value)}
-          required
-          minLength={3}
-          maxLength={30}
-          pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ\s]+"
+          placeholder="Ej: 2"
+          value={piso}
+          onChange={(event) => setPiso(event.target.value)}
+          maxLength={10}
         />
       </div>
 
-      <div className="form-direcciones-campo">
-        <span className="form-direcciones-label">Referencia (opcional)</span>
+      <div className="form-direcciones-campo form-direcciones-opcional">
+        <span className="form-direcciones-label">Depto (opcional)</span>
         <input
-          id="form-direcciones-referencia"
-          name="referencia"
+          id="form-direcciones-depto"
+          name="depto"
           type="text"
-          placeholder="Ej: Frente a la plaza"
-          value={referencia}
-          onChange={(event) => setReferencia(event.target.value)}
-          maxLength={100}
+          placeholder="Ej: A"
+          value={depto}
+          onChange={(event) => setDepto(event.target.value)}
+          maxLength={10}
         />
       </div>
 

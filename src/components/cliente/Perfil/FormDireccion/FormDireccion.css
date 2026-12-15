@@ -37,3 +37,8 @@
   color: #999;
   opacity: 1;
 }
+
+.form-direcciones-campo.form-direcciones-opcional input {
+  background: #dcd8d8;
+  border-color: #cfcbcb;
+}

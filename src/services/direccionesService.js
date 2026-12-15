@@ -62,3 +62,16 @@ export function actualizarUbicacion(id, datos) {
       throw error;
     });
 }
+
+// delete
+export function eliminarUbicacion(id) {
+  return axios
+    .delete(`${API_URL}/ubicacionesUsuarios/${id}`, {
+      headers: getAuthHeaders(),
+    })
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al eliminar ubicacion:", error);
+      throw error;
+    });
+}

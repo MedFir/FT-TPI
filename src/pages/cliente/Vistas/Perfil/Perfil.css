@@ -235,3 +235,57 @@
     align-items: center;
     gap: 15px;
 }
+
+.PerfilModalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.PerfilModal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.PerfilModal h3 {
+    margin: 0 0 8px;
+}
+
+.PerfilModal p {
+    margin: 0 0 20px;
+    color: #444;
+}
+
+.PerfilModalAcciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.PerfilModalBtnCancelar,
+.PerfilModalBtnEliminar {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.PerfilModalBtnCancelar {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.PerfilModalBtnEliminar {
+    background: #dc2626;
+    color: #fff;
+}
