@@ -1,7 +1,7 @@
 import './Negocio.css'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
 import { obtenerProductos } from "../../../../services/productosService.js";
-import { getNegocioById, negocioEstaAbierto } from '../../../../services/negociosService.js';
+import { getNegocioById, negocioEstaAbierto, obtenerUbicacionesNegocios } from '../../../../services/negociosService.js';
 import { useParams } from 'wouter';
 import { useState, useEffect } from 'react';
 
@@ -18,18 +18,29 @@ const DIAS_TABLA = [
 export default function Negocio() {
     const { id } = useParams();
     const [negocio, setNegocio] = useState(null);
+    const [ubicacion, setUbicacion] = useState(null);
     const [productos, setProductos] = useState([]);
 
     useEffect(() => {
         let activo = true;
 
-        getNegocioById(id)
-            .then((data) => {
-                if (activo) setNegocio(data);
+        //Ejecuto simultáneamente la obtención del negocio y sus ubicaciones
+        Promise.all([
+            getNegocioById(id),
+            obtenerUbicacionesNegocios(id).catch(() => []),
+        ])
+            .then(([data, ubicaciones]) => {
+                if (activo) {
+                    setNegocio(data);
+                    setUbicacion(ubicaciones?.[0] ?? null);
+                }
             })
             .catch((error) => {
                 console.error("Error al cargar el negocio:", error);
-                if (activo) setNegocio(null);
+                if (activo) {
+                    setNegocio(null);
+                    setUbicacion(null);
+                }
             });
 
         return () => {
@@ -93,6 +104,32 @@ export default function Negocio() {
             <div className='negocioCuerpo'>
                 <p>{negocio.biografia}</p>
             </div>
+
+            {(negocio.numero_contacto || ubicacion) && (
+                <div className='negocioInfoExtra'>
+                    {negocio.numero_contacto && (
+                        <p className='negocioInfoItem'>
+                            <strong>Teléfono:</strong> {negocio.numero_contacto}
+                        </p>
+                    )}
+                    {ubicacion && (
+                        <p className='negocioInfoItem'>
+                            <strong>Dirección:</strong>{' '}
+                            {[
+                                `${ubicacion.calle} ${ubicacion.numero}`,
+                                ubicacion.piso ? `Piso ${ubicacion.piso}` : null,
+                                ubicacion.depto ? `Depto ${ubicacion.depto}` : null,
+                                ubicacion.barrio ? `Barrio ${ubicacion.barrio}` : null,
+                                ubicacion.ciudad,
+                                ubicacion.provincia,
+                            ]
+                                .filter(Boolean)
+                                .join(', ')}
+                            {ubicacion.referencia ? ` (${ubicacion.referencia})` : ''}
+                        </p>
+                    )}
+                </div>
+            )}
 
             <div className='negocioHorarios'>
                 <div className='negocioHorarios-Titulo'>

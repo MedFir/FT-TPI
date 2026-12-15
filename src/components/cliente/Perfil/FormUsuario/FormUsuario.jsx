@@ -84,7 +84,9 @@ export default function FormUsuario({ usuarioInicial = null, onCancelar, onGuard
           <div className="form-usuario-avatar">
             {previewUrl && <img src={previewUrl} alt="" />}
           </div>
-          <span className="form-usuario-lapiz">✎</span>
+          <span className="form-usuario-lapiz">
+            <img src="/iconos/editar.png" alt="Editar" className="form-usuario-lapiz-img" />
+          </span>
           <input
             className="form-usuario-imagen-input"
             id="form-usuario-imagen"
