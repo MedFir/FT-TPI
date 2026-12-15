@@ -1,24 +1,24 @@
 import './Producto.css'
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
-import TargetaResenas from '../../../../components/resena/Resena.jsx'
-import ModalImagen from '../../../../components/resena/ModalImagen.jsx'
+import ResenasListador from '../../../../components/ResenasListador/ResenasListador.jsx'
 import NegocioRectangular from '../../../../components/Negocio/NegocioRectangular/NegocioRectangular.jsx'
 import FormularioResenaProducto from '../../../../components/cliente/Producto/FormularioResenaProducto/FormularioResenaProducto.jsx'
 import { obtenerNegocios, getNegocioById } from '../../../../services/negociosService.js'
-import resenas from '../../../../services/resenasService.js'
+import { obtenerResenas } from '../../../../services/resenasService.js'
 import { getProductoById } from '../../../../services/productosService.js'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
 export default function Producto() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
-    const [producto, setProducto] = useState([])
+    const [producto, setProducto] = useState(null)
     const [error, setError] = useState(false)
     const [negocios, setNegocios] = useState([])
     const [negocio, setNegocio] = useState(null)
-    const [imagenModal, setImagenModal] = useState(null)
     const [productoAgregado, setProductoAgregado] = useState(null)
+    const [cantidadResenas, setCantidadResenas] = useState(0)
+    const [recargarResenas, setRecargarResenas] = useState(0)
 
     useEffect(() => {
         let activo = true
@@ -76,6 +76,24 @@ export default function Producto() {
         }
     }, [producto?.negocio_id])
 
+    useEffect(() => {
+        if (!producto?.id) return
+
+        let activo = true
+
+        obtenerResenas(producto.id, 1, 1)
+            .then((resp) => {
+                if (activo) setCantidadResenas(resp.total ?? 0)
+            })
+            .catch((error) => {
+                console.error('Error al cargar cantidad de reseñas:', error)
+            })
+
+        return () => {
+            activo = false
+        }
+    }, [producto?.id, recargarResenas])
+
     if (error) {
         return <div className="producto-detalle"><p className="producto-detalle-estado">No se pudo cargar el producto.</p></div>
     }
@@ -89,10 +107,6 @@ export default function Producto() {
             </div>
         )
     }
-
-    const resenasProducto = resenas.filter(
-        (resena) => Number(resena.producto_id) === Number(producto.id) && !resena.eliminado
-    )
 
     const agregarAlCarrito = () => {
         agregarProductoAlCarrito(producto)
@@ -128,7 +142,7 @@ export default function Producto() {
                 <div className="producto-detalle-titulo">
                     <h1>{producto.nombre}</h1>
                     <p>
-                        <span>★</span> {producto.puntuacion_media} ({resenasProducto.length})
+                        <span>★</span> {producto.puntuacion_media} ({cantidadResenas})
                     </p>
                 </div>
                 <p className="producto-detalle-precio">${Number(producto.precio).toLocaleString('es-AR')}</p>
@@ -141,24 +155,12 @@ export default function Producto() {
                 </div>
             </div>
 
-            <FormularioResenaProducto productoId={producto.id} />
+            <FormularioResenaProducto
+                productoId={producto.id}
+                onResenaCreada={() => setRecargarResenas((n) => n + 1)}
+            />
 
-            <div className="producto-detalle-resenas">
-                <h2>Reseñas que importan</h2>
-                {resenasProducto.length > 0 ? (
-                    <div className="producto-detalle-resenas-lista">
-                        {resenasProducto.map((resena) => (
-                            <TargetaResenas
-                                key={resena.id}
-                                resena={resena}
-                                alternarModal={() => setImagenModal(resena.img_comentario)}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <p className="producto-detalle-sin-resenas">Todavía no hay reseñas para este producto.</p>
-                )}
-            </div>
+            <ResenasListador productoId={producto.id} recargar={recargarResenas} />
 
             <div className="producto-detalle-negocios">
                 <h2>Negocios destacados</h2>
@@ -168,13 +170,6 @@ export default function Producto() {
                     ))}
                 </div>
             </div>
-
-            {imagenModal && (
-                <ModalImagen
-                    imagen={imagenModal}
-                    alternarModal={() => setImagenModal(null)}
-                />
-            )}
         </div>
     )
 }

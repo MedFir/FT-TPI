@@ -1,145 +1,52 @@
+import axios from "axios";
+import { API_URL, getAuthHeaders, getUploadImageUrl } from "./api";
 
-const resenas = [
-    {
-        id: 1,
-        nombre_cliente: "Lucas Fernández",
-        nombre_producto: "Hamburguesa Doble con Cheddar",
-        nombre_negocio: "Burger House",
-        puntuacion: 4,
-        texto: "Excelente producto, buena calidad y llegó en perfectas condiciones.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 1,
-        cliente_id: 3,
-        created_at: "2026-10-15 14:30:00",
-        eliminado: false
-    },
-    {
-        id: 2,
-        nombre_cliente: "Martina López",
-        nombre_producto: "Pizza Napolitana",
-        nombre_negocio: "Pizzería Don Luigi",
-        puntuacion: 5,
-        texto: "Muy buen producto, superó mis expectativas. Lo recomiendo.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: "/resenas/ejemploResena.webp",
-        producto_id: 2,
-        cliente_id: 4,
-        created_at: "2026-10-16 10:15:00",
-        eliminado: false
-    },
-    {
-        id: 3,
-        nombre_cliente: "Santiago Torres",
-        nombre_producto: "Papas Fritas con Cheddar",
-        nombre_negocio: "Burger House",
-        puntuacion: 3,
-        texto: "El producto está bien, aunque esperaba una mejor calidad.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 1,
-        cliente_id: 5,
-        created_at: "2026-10-17 18:45:00",
-        eliminado: false
-    },
-    {
-        id: 4,
-        nombre_cliente: "Valentina Castro",
-        nombre_producto: "Sándwich de Milanesa",
-        nombre_negocio: "La Esquina del Sabor",
-        puntuacion: 2,
-        texto: "No cumplió con lo que esperaba. La calidad podría mejorar.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 3,
-        cliente_id: 2,
-        created_at: "2026-10-18 12:20:00",
-        eliminado: false
-    },
-    {
-        id: 5,
-        nombre_cliente: "Mateo Ramírez",
-        nombre_producto: "Empanadas de Carne",
-        nombre_negocio: "Pizzería Don Luigi",
-        puntuacion: 4,
-        texto: "Buena relación precio-calidad. Volvería a comprarlo.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 2,
-        cliente_id: 1,
-        created_at: "2026-10-19 16:10:00",
-        eliminado: false
-    },
-    {
-        id: 6,
-        nombre_cliente: "Camila González",
-        nombre_producto: "Ensalada César",
-        nombre_negocio: "Green Food",
-        puntuacion: 1,
-        texto: "Llegó con defectos y no funcionaba correctamente.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 4,
-        cliente_id: 6,
-        created_at: "2026-10-20 09:00:00",
-        eliminado: true
-    },
-    {
-        id: 7,
-        nombre_cliente: "Tomás Herrera",
-        nombre_producto: "Lomito Completo",
-        nombre_negocio: "La Esquina del Sabor",
-        puntuacion: 5,
-        texto: "Excelente atención y producto de muy buena calidad.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 3,
-        cliente_id: 7,
-        created_at: "2026-10-21 20:30:00",
-        eliminado: false
-    },
-    {
-        id: 8,
-        nombre_cliente: "Sofía Martínez",
-        nombre_producto: "Wrap de Pollo",
-        nombre_negocio: "Green Food",
-        puntuacion: 3,
-        texto: "Cumple su función, pero tiene algunos detalles mejorables.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 4,
-        cliente_id: 8,
-        created_at: "2026-10-22 11:40:00",
-        eliminado: false
-    },
-    {
-        id: 9,
-        nombre_cliente: "Benjamín Díaz",
-        nombre_producto: "Tarta de Frutillas",
-        nombre_negocio: "Dulce Tentación",
-        puntuacion: 4,
-        texto: "Muy satisfecho con la compra. El producto es tal como se describe.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 5,
-        cliente_id: 9,
-        created_at: "2026-10-23 15:25:00",
-        eliminado: false
-    },
-    {
-        id: 10,
-        nombre_cliente: "Lucía Pérez",
-        nombre_producto: "Brownie con Helado",
-        nombre_negocio: "Dulce Tentación",
-        puntuacion: 2,
-        texto: "El envío fue rápido, pero el producto no era exactamente lo esperado.",
-        img_perfil: "/clientes/general/usuarioAvatar.png",
-        img_comentario: null,
-        producto_id: 5,
-        cliente_id: 10,
-        created_at: "2026-10-24 13:50:00",
-        eliminado: false
-    }
-];
+// Obtiene las reseñas paginadas desde la API y opcionalmente filtra por producto
+export function obtenerResenas(productoId, pagina = 1, limit = 10) {
+    const params = {
+        pagina,
+        limit,
+        ...(productoId !== undefined && productoId !== null
+            ? { producto_id: productoId }
+            : {}),
+    };
 
-export default resenas;
+    return axios
+        .get(`${API_URL}/resenas`, {
+            headers: getAuthHeaders(),
+            params,
+        })
+        .then((resp) => {
+            const resenasNormalizadas = (resp.data?.data || []).map((resena) => ({
+                ...resena,
+                img_perfil: resena.img_perfil
+                    ? getUploadImageUrl(resena.img_perfil)
+                    : "/clientes/general/usuarioAvatar.png",
+                img_comentario: resena.img_comentario
+                    ? getUploadImageUrl(resena.img_comentario)
+                    : null,
+            }));
+
+            return {
+                ...resp.data,
+                data: resenasNormalizadas,
+            };
+        })
+        .catch((error) => {
+            console.error("Error al obtener reseñas:", error);
+            throw error;
+        });
+}
+
+// Envía una nueva reseña al backend (JSON o FormData si incluye imagen)
+export function crearResena(datosResena) {
+    return axios
+        .post(`${API_URL}/resenas`, datosResena, {
+            headers: getAuthHeaders(),
+        })
+        .then((resp) => resp.data)
+        .catch((error) => {
+            const mensaje = error.response?.data?.error || "Error al crear la reseña";
+            throw new Error(mensaje);
+        });
+}

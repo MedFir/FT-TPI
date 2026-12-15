@@ -1,6 +1,28 @@
+import { useEffect, useState } from 'react'
+import { obtenerCategorias } from '../../../../services/categoriasService.js'
 import '../FiltrosCompartidos.css'
 
 export default function FiltrosProductos({ filtros, setFiltros }) {
+    const [categorias, setCategorias] = useState([])
+
+    useEffect(() => {
+        let activo = true
+
+        // Cargo las categorías reales desde la API para el select
+        obtenerCategorias(1, 50)
+            .then((resp) => {
+                if (activo) {
+                    setCategorias(resp.data || [])
+                }
+            })
+            .catch((error) => {
+                console.error('Error al cargar categorías en filtros:', error)
+            })
+
+        return () => {
+            activo = false
+        }
+    }, [])
     return (
         <div className="cliente-panel-filtros" id="cliente-panel-filtros">
             <div className="cliente-filtro-fila">
@@ -29,10 +51,11 @@ export default function FiltrosProductos({ filtros, setFiltros }) {
                     }
                 >
                     <option value="todas">Todas las categorías</option>
-                    <option value="1">Helados</option>
-                    <option value="2">Hamburguesas</option>
-                    <option value="3">Pizzas</option>
-                    <option value="4">Empanadas</option>
+                    {categorias.map((categoria) => (
+                        <option key={categoria.id} value={String(categoria.id)}>
+                            {categoria.nombre_cat}
+                        </option>
+                    ))}
                 </select>
             </div>
             <div className="cliente-filtro-fila cliente-filtro-precio">

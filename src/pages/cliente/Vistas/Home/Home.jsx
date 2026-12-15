@@ -4,19 +4,15 @@ import { useState, useEffect } from 'react'
 import TargetaCategorias from '../../../../components/cliente/CategoriaChiquita/CategoriaChiquita.jsx'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
 import TargetaProductosRectangular from '../../../../components/cliente/Producto/ProductoRectangular/ProductoRectagunlar.jsx'
-import TargetaResenas from '../../../../components/resena/Resena.jsx'
+import ResenasListador from '../../../../components/ResenasListador/ResenasListador.jsx'
 import NegocioRectangular from '../../../../components/Negocio/NegocioRectangular/NegocioRectangular.jsx'
-
-import ModalImagen from '../../../../components/resena/ModalImagen.jsx'
 
 import { obtenerCategorias } from '../../../../services/categoriasService.js'
 import { obtenerProductos } from "../../../../services/productosService.js";
-import resenas from '../../../../services/resenasService.js'
 import { obtenerNegocios } from '../../../../services/negociosService.js'
 
 
 export default function Home() {
-    const [modalImagen, setModalImagen] = useState(false)
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
     const [categorias, setCategorias] = useState([])
@@ -46,12 +42,7 @@ export default function Home() {
             })
     }, [])
 
-    const alternarModal = () => {
-        setModalImagen(!modalImagen)
-    }
-
     const primerosProductos = productos.slice(0, 3)
-    const primerasResenas = resenas.slice(0, 2)
 
     return <div className='HomeCliente'>
 
@@ -69,12 +60,7 @@ export default function Home() {
             ))}
         </div>
 
-        <h2>Reseñas que importan</h2>
-        <div className="ResenasLista">
-            {primerasResenas.map((resena) => (
-                <TargetaResenas key={resena.id} resena={resena} alternarModal={alternarModal} />
-            ))}
-        </div>
+        <ResenasListador />
 
         <h2>Negocios destacados</h2>
         <div className="NegociosLista">
@@ -91,9 +77,5 @@ export default function Home() {
                 <TargetaProductosRectangular key={producto.id} producto={producto} />
             ))}
         </div>
-        {modalImagen &&
-            <ModalImagen alternarModal={alternarModal} />
-        }
-
     </div>
 }

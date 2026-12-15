@@ -74,7 +74,7 @@
     padding: 0;
 }
 
-.formulario-resena-producto-puntuacion label {
+.formulario-resena-producto-puntuacion .formulario-resena-producto-estrella {
     position: relative;
     color: transparent;
     cursor: pointer;
@@ -83,7 +83,7 @@
     -webkit-text-stroke: 1.5px #f5b400;
 }
 
-.formulario-resena-producto-puntuacion label.seleccionada {
+.formulario-resena-producto-puntuacion .formulario-resena-producto-estrella.seleccionada {
     color: #f5b400;
 }
 
@@ -98,6 +98,13 @@
 
 .formulario-resena-producto-input-imagen {
     display: none;
+}
+
+.formulario-resena-producto-preview {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
 .formulario-resena-producto-adjuntar,

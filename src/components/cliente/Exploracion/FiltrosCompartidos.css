@@ -6,10 +6,10 @@
 .cliente-panel-filtros {
     display: flex;
     flex-direction: column;
-    gap: 26px;
-    margin-top: 16px;
-    padding: 24px 18px;
-    border-radius: 36px;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 20px;
     background-color: #fff;
 }
 
@@ -17,22 +17,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 10px;
     color: #111;
-    font-size: 24px;
+    font-size: 15px;
+}
+
+.cliente-filtro-label {
+    flex-shrink: 0;
 }
 
 .cliente-filtro-select,
 .cliente-filtro-rango input {
     min-width: 0;
-    height: 46px;
-    padding: 0 20px;
+    height: 36px;
+    padding: 0 14px;
     border: 0;
-    border-radius: 28px;
+    border-radius: 18px;
     background-color: #ededed;
     color: #5f5f5f;
     font: inherit;
-    font-size: 20px;
+    font-size: 14px;
 }
 
 .cliente-filtro-select {
@@ -46,12 +50,12 @@
     display: flex;
     flex: 1;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 .cliente-filtro-rango input {
-    width: 128px;
+    width: 88px;
     text-align: center;
 }
 

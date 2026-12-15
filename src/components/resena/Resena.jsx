@@ -5,7 +5,12 @@ export default function Resenas({ resena, alternarModal }) {
 
     const calcularTiempoTranscurrido = (fecha) => {
         const ahora = new Date();
-        const fechaAnterior = new Date(fecha);
+        // Si la fecha viene de MySQL sin zona horaria, la interpreto como UTC
+        const fechaNormalizada =
+            typeof fecha === "string" && !/Z$|[+-]\d{2}:?\d{2}$/i.test(fecha)
+                ? `${fecha.replace(" ", "T")}Z`
+                : fecha;
+        const fechaAnterior = new Date(fechaNormalizada);
 
         const diferencia = ahora - fechaAnterior;
 
