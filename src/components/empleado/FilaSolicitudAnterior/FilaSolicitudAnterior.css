@@ -1,0 +1,59 @@
+.notificacion-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.notificacion-fila-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notificacion-fila-titulo {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e1e1e;
+}
+
+.notificacion-fila-subtitulo {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.notificacion-fila-derecha {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.notificacion-badge-aceptada {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.notificacion-badge-rechazada {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.notificacion-badge-expulsada {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}

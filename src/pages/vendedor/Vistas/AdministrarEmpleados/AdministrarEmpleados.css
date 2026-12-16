@@ -92,10 +92,13 @@
 
 .administrar-empleados__card-header {
     padding: 24px 24px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
 .administrar-empleados__subtitulo {
-    margin: 0 0 16px;
     font-size: 1.15rem;
     font-weight: 700;
     color: #1f1f1f;
@@ -420,4 +423,35 @@
     .administrar-empleados__eliminar-btn {
         align-self: flex-end;
     }
+}
+
+.administrar-empleados__card--solicitudes {
+    margin-top: 20px;
+}
+
+.administrar-empleados__badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.administrar-empleados__badge--pendiente {
+    background-color: #fdf3d7;
+    color: #8a6d1b;
+}
+
+.administrar-empleados__badge--aceptada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.administrar-empleados__badge--rechazada {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+.administrar-empleados__badge--expulsada {
+    background-color: #fee2e2;
+    color: #b91c1c;
 }

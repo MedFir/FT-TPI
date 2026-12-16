@@ -1,0 +1,62 @@
+.fila-empleado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.fila-empleado__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fila-empleado__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.fila-empleado__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fila-empleado__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fila-empleado__nombre {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.fila-empleado__email {
+    font-size: 0.82rem;
+    color: #6b7280;
+}
+
+.fila-empleado__eliminar-btn {
+    background-color: #ffffff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}

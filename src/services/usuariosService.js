@@ -1,6 +1,10 @@
 import axios from "axios";
 import { API_URL, getAuthHeaders } from "./api";
 
+
+
+// Administrador
+
 // Obtiene el listado paginado y filtrado de usuarios
 export function obtenerUsuarios(
   pagina = 1,
@@ -36,37 +40,6 @@ export function obtenerUsuarios(
       throw error;
     });
 }
-
-// Crea un nuevo usuario (soporta objeto JSON o FormData con imagen)
-export function crearUsuario(usuario) {
-  return axios
-    .post(`${API_URL}/usuarios`, usuario, {
-      headers: getAuthHeaders()
-    })
-    .then((resp) => {
-      return resp.data;
-    })
-    .catch((error) => {
-      console.error("Error al crear usuario:", error);
-      throw error;
-    });
-}
-
-// Actualiza los datos de un usuario existente
-export function actualizarUsuario(id, usuario) {
-  return axios
-    .put(`${API_URL}/usuarios/${id}`, usuario, {
-      headers: getAuthHeaders()
-    })
-    .then((resp) => {
-      return resp.data;
-    })
-    .catch((error) => {
-      console.error("Error al actualizar usuario:", error);
-      throw error;
-    });
-}
-
 // Cambia el estado activo/eliminado de un usuario
 export function actualizarEstadoUsuario(id, eliminado) {
   return axios
@@ -83,7 +56,6 @@ export function actualizarEstadoUsuario(id, eliminado) {
       throw error;
     });
 }
-
 // Elimina un usuario por su id
 export function eliminarUsuario(id) {
   return axios
@@ -99,10 +71,16 @@ export function eliminarUsuario(id) {
     });
 }
 
-// Obtiene los empleados vinculados a un negocio del vendedor
-export function obtenerEmpleadosPorNegocio(idNegocio) {
+
+
+
+// Vendedor
+
+// Obtiene los empleados vinculados a un negocio del vendedor (paginado)
+export function obtenerEmpleadosPorNegocio(idNegocio, pagina = 1, limit = 6) {
   return axios
     .get(`${API_URL}/usuarios/empleados/${idNegocio}`, {
+      params: { pagina, limit },
       headers: getAuthHeaders()
     })
     .then((resp) => resp.data)
@@ -111,22 +89,6 @@ export function obtenerEmpleadosPorNegocio(idNegocio) {
       throw error;
     });
 }
-
-// Envia una solicitud de vinculacion a un empleado para un negocio
-export function enviarSolicitudEmpleado(email, idNegocio) {
-  return axios
-    .post(
-      `${API_URL}/usuarios/empleados/solicitud`,
-      { email, id_negocio: idNegocio },
-      { headers: getAuthHeaders() }
-    )
-    .then((resp) => resp.data)
-    .catch((error) => {
-      console.error("Error al enviar solicitud al empleado:", error);
-      throw error;
-    });
-}
-
 // Desvincula un empleado de un negocio del vendedor
 export function desvincularEmpleado(email, idNegocio) {
   return axios
@@ -142,13 +104,13 @@ export function desvincularEmpleado(email, idNegocio) {
     });
 }
 
+
+
+
 export default {
   obtenerUsuarios,
-  crearUsuario,
-  actualizarUsuario,
   actualizarEstadoUsuario,
   eliminarUsuario,
   obtenerEmpleadosPorNegocio,
-  enviarSolicitudEmpleado,
   desvincularEmpleado
 };
