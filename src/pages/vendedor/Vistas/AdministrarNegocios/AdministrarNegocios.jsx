@@ -30,16 +30,12 @@ export default function AdministrarNegocios() {
                     return
                 }
 
-                const [todosLosNegocios, ubicaciones] = await Promise.all([
-                    obtenerNegocios(),
+                const [negociosVendedor, ubicaciones] = await Promise.all([
+                    obtenerNegocios(null, usuario.id),
                     obtenerUbicacionesNegocios().catch(() => []),
                 ])
 
                 if (!activo) return
-
-                const negociosVendedor = todosLosNegocios.filter(
-                    (negocio) => Number(negocio.user_vendedor) === Number(usuario.id)
-                )
 
                 const mapaUbicaciones = {}
                 for (const ubicacion of ubicaciones ?? []) {
@@ -70,7 +66,6 @@ export default function AdministrarNegocios() {
     const termino = busqueda.trim().toLowerCase()
 
 
-    //CORREJIR ESTO FILTRA LOS NEGOCIOS
     const negociosFiltrados = !termino
         ? negocios
         : negocios.filter((negocio) => {

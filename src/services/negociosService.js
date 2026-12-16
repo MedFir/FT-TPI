@@ -9,8 +9,10 @@ function normalizarNegocio(negocio) {
   };
 }
 
-export function obtenerNegocios(limit) {
-  const params = limit ? { limit } : {};
+export function obtenerNegocios(limit, userVendedor) {
+  const params = {};
+  if (limit) params.limit = limit;
+  if (userVendedor) params.user_vendedor = userVendedor;
   return axios
     .get(`${API_URL}/negocios`, {
       headers: getAuthHeaders(),
