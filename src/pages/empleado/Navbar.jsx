@@ -25,7 +25,7 @@ export default function Navbar() {
                     type="button"
                 >
                     <img src="/NavbarPanel/locales.png" alt="" className="navbar-panel__opcion-icono" />
-                    <span>Mis negocios</span>
+                    <span>Negocios</span>
                 </button>
                 <button
                     className={`navbar-panel__opcion ${location === '/notificaciones' ? 'navbar-panel__opcion--seleccionada' : ''}`}

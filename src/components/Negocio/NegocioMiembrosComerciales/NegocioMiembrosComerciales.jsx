@@ -1,4 +1,4 @@
-import './NegocioVendedor.css'
+import './NegocioMiembrosComerciales.css'
 
 export function formatearDireccionNegocio(ubicacion) {
     if (!ubicacion) {
@@ -18,7 +18,7 @@ export function formatearDireccionNegocio(ubicacion) {
     return { lineaPrincipal, lineaSecundaria }
 }
 
-export default function NegocioVendedor({ negocio, ubicacion, onPersonalizar }) {
+export default function NegocioMiembrosComerciales({ negocio, ubicacion, onPersonalizar }) {
     const { lineaPrincipal, lineaSecundaria } = formatearDireccionNegocio(ubicacion)
 
     return (
@@ -48,13 +48,15 @@ export default function NegocioVendedor({ negocio, ubicacion, onPersonalizar }) 
             </div>
 
             <div className="negocio-card__acciones">
-                <button
-                    type="button"
-                    className="negocio-card__boton"
-                    onClick={() => onPersonalizar?.(negocio)}
-                >
-                    Personalizar local
-                </button>
+                {onPersonalizar && (
+                    <button
+                        type="button"
+                        className="negocio-card__boton"
+                        onClick={() => onPersonalizar(negocio)}
+                    >
+                        Personalizar local
+                    </button>
+                )}
 
                 <a
                     href={`/negocio/${negocio.id}`}

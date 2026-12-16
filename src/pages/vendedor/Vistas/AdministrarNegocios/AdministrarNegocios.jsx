@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'wouter'
 import { obtenerUsuarioActual } from '../../../../services/authService'
 import { obtenerNegocios, obtenerUbicacionesNegocios } from '../../../../services/negociosService'
-import NegocioVendedor, { formatearDireccionNegocio } from '../../../../components/vendedor/NegocioVendedor/NegocioVendedor'
+import NegocioMiembrosComerciales, { formatearDireccionNegocio } from '../../../../components/Negocio/NegocioMiembrosComerciales/NegocioMiembrosComerciales'
 import './AdministrarNegocios.css'
 
 export default function AdministrarNegocios() {
@@ -86,7 +86,7 @@ export default function AdministrarNegocios() {
                 {!cargando && !error && negocios.length > 0 && (
                     <div className="administrar-negocios__grid">
                         {negocios.map((negocio) => (
-                            <NegocioVendedor
+                            <NegocioMiembrosComerciales
                                 key={negocio.id}
                                 negocio={negocio}
                                 ubicacion={ubicacionesPorNegocio[negocio.id]}
