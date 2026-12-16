@@ -47,13 +47,28 @@ export default function NegocioVendedor({ negocio, ubicacion, onPersonalizar }) 
                 </div>
             </div>
 
-            <button
-                type="button"
-                className="negocio-card__boton"
-                onClick={() => onPersonalizar?.(negocio)}
-            >
-                Personalizar local
-            </button>
+            <div className="negocio-card__acciones">
+                <button
+                    type="button"
+                    className="negocio-card__boton"
+                    onClick={() => onPersonalizar?.(negocio)}
+                >
+                    Personalizar local
+                </button>
+
+                <a
+                    href={`/negocio/${negocio.id}`}
+                    className="negocio-card__boton negocio-card__boton--ir"
+                >
+                    <span>Ir a negocio</span>
+                    <img
+                        src="/iconos/flecha-derecha.png"
+                        alt=""
+                        className="negocio-card__boton-icono"
+                        aria-hidden="true"
+                    />
+                </a>
+            </div>
         </article>
     )
 }

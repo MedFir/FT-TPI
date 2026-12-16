@@ -62,8 +62,14 @@
     color: #8e8e93;
 }
 
-.negocio-card__boton {
+.negocio-card__acciones {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.negocio-card__boton {
     width: 100%;
     border: none;
     border-radius: 10px;
@@ -74,6 +80,21 @@
     padding: 12px 16px;
     cursor: pointer;
     transition: background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.negocio-card__boton--ir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.negocio-card__boton-icono {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
 .negocio-card__boton:hover {
