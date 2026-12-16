@@ -10,12 +10,18 @@ import { getNegocioById } from '../../services/negociosService.js'
 export default function Body() {
     const { id } = useParams()
     const [negocio, setNegocio] = useState(null)
+    const [cargandoNegocio, setCargandoNegocio] = useState(Boolean(id))
 
     useEffect(() => {
-        if (!id) return
+        if (!id) {
+            setCargandoNegocio(false)
+            return
+        }
+        setCargandoNegocio(true)
         getNegocioById(id)
             .then((data) => setNegocio(data))
             .catch(() => setNegocio(null))
+            .finally(() => setCargandoNegocio(false))
     }, [id])
 
     return (
@@ -23,6 +29,7 @@ export default function Body() {
             <Navbar
                 nombreNegocio={negocio?.nombre || 'Negocio'}
                 imagenNegocio={negocio?.imagen_url}
+                cargando={cargandoNegocio}
             />
             <Switch>
                 <Route path="/" component={() => <Redirect to="/pedidos" replace />} />

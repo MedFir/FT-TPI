@@ -4,7 +4,7 @@ import { useLocation } from 'wouter'
 import { cerrarSesion } from '../../services/authService.js'
 import obtenerUsuario from '../../services/usuarioService.js'
 
-export default function Navbar({ nombreNegocio = 'Negocio', imagenNegocio = '/NavbarPanel/locales.png' }) {
+export default function Navbar({ nombreNegocio = 'Negocio', imagenNegocio = '/NavbarPanel/locales.png', cargando = false }) {
     const [location, navigate] = useLocation()
     const usuario = obtenerUsuario()
     const rolTexto = usuario?.rol || (Number(usuario?.rol_id ?? usuario?.id_rol) === 2 ? 'Vendedor' : 'Empleado')
@@ -24,7 +24,7 @@ export default function Navbar({ nombreNegocio = 'Negocio', imagenNegocio = '/Na
                 />
             </div>
 
-            <h2 className="navbar-negocio__nombre">{nombreNegocio}</h2>
+            <h2 className="navbar-negocio__nombre">{cargando ? 'Cargando...' : nombreNegocio}</h2>
 
             <div className="navbar-panel__nav">
                 <button
