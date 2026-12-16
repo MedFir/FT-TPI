@@ -47,13 +47,6 @@ export default function Resenas({ resena, alternarModal }) {
                     <p style={{ marginTop: "10px"}}>{resena.texto}</p>
                 </div>
             </div>
-            <div className="PieResena">
-                <button onClick={()=>{alert("Asi verias los comentarios pues")}}>
-                    <p style={{ color: "#808080" }}>Comentarios</p>
-                    <img src='./../../../resenas/flecha.webp' alt="flecha ver comentarios" />
-                </button>
-
-            </div>
         </div>
     )
 }

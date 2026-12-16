@@ -82,19 +82,6 @@
     scale: 1.1;
 }
 
-
-.Resena .PieResena{
-    display: flex;
-    justify-content: end;
-}
-
-.Resena .PieResena button {
-    all: unset;
-
-    display: flex;
-    font-weight: bold;
-}
-
 .ModalImagenFondo{
     position: fixed;
     inset: 0;

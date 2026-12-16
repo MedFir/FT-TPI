@@ -90,3 +90,14 @@
 .HomeCliente .ListaParaVos .PrecioProductoRectangular{
     font-size: 16px !important;
 }
+
+.home-estado-carga {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #77706c;
+    font-size: 15px;
+    margin: 0;
+}

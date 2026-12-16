@@ -13,6 +13,7 @@ export default function Producto() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
     const [producto, setProducto] = useState(null)
+    const [cargando, setCargando] = useState(true)
     const [error, setError] = useState(false)
     const [negocios, setNegocios] = useState([])
     const [negocio, setNegocio] = useState(null)
@@ -22,6 +23,8 @@ export default function Producto() {
 
     useEffect(() => {
         let activo = true
+        setCargando(true)
+        setError(false)
 
         getProductoById(id)
             .then((data) => {
@@ -30,6 +33,9 @@ export default function Producto() {
             .catch((error) => {
                 console.error('Error al cargar el detalle del producto:', error)
                 if (activo) setError(true)
+            })
+            .finally(() => {
+                if (activo) setCargando(false)
             })
 
         return () => {
@@ -93,6 +99,10 @@ export default function Producto() {
             activo = false
         }
     }, [producto?.id, recargarResenas])
+
+    if (cargando) {
+        return <div className="producto-detalle"><p className="producto-detalle-estado">Cargando producto...</p></div>
+    }
 
     if (error) {
         return <div className="producto-detalle"><p className="producto-detalle-estado">No se pudo cargar el producto.</p></div>

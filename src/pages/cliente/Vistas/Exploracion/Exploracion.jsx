@@ -14,6 +14,8 @@ export default function Exploracion({ filtrosAbiertos }) {
 
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
+    const [cargandoProductos, setCargandoProductos] = useState(true)
+    const [cargandoNegocios, setCargandoNegocios] = useState(true)
 
     useEffect(() => {
         let activo = true
@@ -25,6 +27,9 @@ export default function Exploracion({ filtrosAbiertos }) {
             .catch((error) => {
                 console.error("Error al cargar productos en Exploracion:", error)
             })
+            .finally(() => {
+                if (activo) setCargandoProductos(false)
+            })
 
         obtenerNegocios(15)
             .then((data) => {
@@ -32,6 +37,9 @@ export default function Exploracion({ filtrosAbiertos }) {
             })
             .catch((error) => {
                 console.error("Error al cargar negocios en Exploracion:", error)
+            })
+            .finally(() => {
+                if (activo) setCargandoNegocios(false)
             })
 
         return () => {
@@ -116,7 +124,11 @@ export default function Exploracion({ filtrosAbiertos }) {
 
 
             {tipoBusqueda === 'negocios' ? (
-                negociosFiltrados.length > 0 ? (
+                cargandoNegocios ? (
+                    <p className="cliente-exploracion-sin-resultados">
+                        Cargando negocios...
+                    </p>
+                ) : negociosFiltrados.length > 0 ? (
                     negociosFiltrados.map((negocio) => (
                         <NegocioHorizontal key={negocio.id} negocio={negocio} />
                     ))
@@ -126,7 +138,11 @@ export default function Exploracion({ filtrosAbiertos }) {
                     </p>
                 )
             ) : (
-                productosFiltrados.length > 0 ? (
+                cargandoProductos ? (
+                    <p className="cliente-exploracion-sin-resultados">
+                        Cargando productos...
+                    </p>
+                ) : productosFiltrados.length > 0 ? (
                     productosFiltrados.map((producto) => (
                         <ProductoHorizontal key={producto.id} producto={producto} />
                     ))

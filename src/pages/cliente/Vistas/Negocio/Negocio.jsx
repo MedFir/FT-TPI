@@ -18,11 +18,13 @@ const DIAS_TABLA = [
 export default function Negocio() {
     const { id } = useParams();
     const [negocio, setNegocio] = useState(null);
+    const [cargando, setCargando] = useState(true);
     const [ubicacion, setUbicacion] = useState(null);
     const [productos, setProductos] = useState([]);
 
     useEffect(() => {
         let activo = true;
+        setCargando(true);
 
         //Ejecuto simultáneamente la obtención del negocio y sus ubicaciones
         Promise.all([
@@ -41,6 +43,9 @@ export default function Negocio() {
                     setNegocio(null);
                     setUbicacion(null);
                 }
+            })
+            .finally(() => {
+                if (activo) setCargando(false);
             });
 
         return () => {
@@ -63,6 +68,16 @@ export default function Negocio() {
             activo = false;
         };
     }, []);
+
+    if (cargando) {
+        return (
+            <div className='negocioCliente'>
+                <div className="negocioNoEncontrado">
+                    <p>Cargando negocio...</p>
+                </div>
+            </div>
+        );
+    }
 
     if (!negocio) {
         return (
