@@ -87,7 +87,7 @@ export default function ListadoUsuarios({
                 <form className="listado-vendedores__busqueda" onSubmit={buscar}>
                     <input
                         onChange={(event) => setBusqueda(event.target.value)}
-                        placeholder="Buscar por DNI o correo"
+                        placeholder="Buscar por nombre, DNI o correo"
                         type="search"
                         value={busqueda}
                     />
