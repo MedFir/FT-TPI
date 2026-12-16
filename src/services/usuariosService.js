@@ -99,10 +99,56 @@ export function eliminarUsuario(id) {
     });
 }
 
+// Obtiene los empleados vinculados a un negocio del vendedor
+export function obtenerEmpleadosPorNegocio(idNegocio) {
+  return axios
+    .get(`${API_URL}/usuarios/empleados/${idNegocio}`, {
+      headers: getAuthHeaders()
+    })
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al obtener empleados del negocio:", error);
+      throw error;
+    });
+}
+
+// Envia una solicitud de vinculacion a un empleado para un negocio
+export function enviarSolicitudEmpleado(email, idNegocio) {
+  return axios
+    .post(
+      `${API_URL}/usuarios/empleados/solicitud`,
+      { email, id_negocio: idNegocio },
+      { headers: getAuthHeaders() }
+    )
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al enviar solicitud al empleado:", error);
+      throw error;
+    });
+}
+
+// Desvincula un empleado de un negocio del vendedor
+export function desvincularEmpleado(email, idNegocio) {
+  return axios
+    .put(
+      `${API_URL}/usuarios/empleados/desvincular`,
+      { email, id_negocio: idNegocio },
+      { headers: getAuthHeaders() }
+    )
+    .then((resp) => resp.data)
+    .catch((error) => {
+      console.error("Error al desvincular empleado:", error);
+      throw error;
+    });
+}
+
 export default {
   obtenerUsuarios,
   crearUsuario,
   actualizarUsuario,
   actualizarEstadoUsuario,
-  eliminarUsuario
+  eliminarUsuario,
+  obtenerEmpleadosPorNegocio,
+  enviarSolicitudEmpleado,
+  desvincularEmpleado
 };
