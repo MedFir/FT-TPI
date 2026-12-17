@@ -21,19 +21,26 @@ import { Switch, Route, Redirect } from 'wouter'
 export default function Body() {
     /* Esto es para decirle al componente Exploracion, que se a tocado el boton para mostrar filtros */
     const [filtrosAbiertos, setFiltrosAbiertos] = useState(false)
+    const [busqueda, setBusqueda] = useState('')
 
     return (
         <div className="body-cliente">
             <Header />
             <Buscador
-                filtrosAbiertos={filtrosAbiertos}
+                busqueda={busqueda}
+                setBusqueda={setBusqueda}
                 onToggleFiltros={() => setFiltrosAbiertos((abiertos) => !abiertos)}
             />
             <Switch>
                 <Route path="/" component={() => <Redirect to="/inicio" replace />} />
                 <Route path="/inicio" component={Home} />
                 <Route path="/exploracion">
-                    {() => <Exploracion filtrosAbiertos={filtrosAbiertos} />}
+                    {() => (
+                        <Exploracion
+                            filtrosAbiertos={filtrosAbiertos}
+                            busqueda={busqueda}
+                        />
+                    )}
                 </Route>
                 <Route path="/carrito/:id/envio" component={ProcesoEnvio} />
                 <Route path="/carrito/:id/pago" component={ProcesoPago} />

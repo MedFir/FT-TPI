@@ -6,21 +6,40 @@ import FiltrosProductos from '../../../../components/cliente/Exploracion/Filtros
 import FiltrosNegocios from '../../../../components/cliente/Exploracion/FiltrosNegocios/FiltrosNegocios.jsx'
 import SelectorBusqueda from '../../../../components/cliente/Exploracion/SelectorBusqueda/SelectorBusqueda.jsx'
 import { obtenerProductos } from "../../../../services/productosService.js";
-import { obtenerNegocios, negocioEstaAbierto } from '../../../../services/negociosService.js'
+import { obtenerNegocios } from '../../../../services/negociosService.js'
 
-const DIAS_SEMANA = ['D', 'L', 'MA', 'MI', 'J', 'V', 'S']
-
-export default function Exploracion({ filtrosAbiertos }) {
-
+export default function Exploracion({ filtrosAbiertos, busqueda }) {
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
     const [cargandoProductos, setCargandoProductos] = useState(true)
     const [cargandoNegocios, setCargandoNegocios] = useState(true)
+    const [tipoBusqueda, setTipoBusqueda] = useState('productos')
+    const [filtros, setFiltros] = useState({
+        orden: 'precio-ascendente',
+        categoria: 'todas',
+        precioMinimo: '',
+        precioMaximo: '',
+    })
+    const [filtrosNegocios, setFiltrosNegocios] = useState({
+        estado: 'todos',
+        orden: 'nombre',
+    })
 
     useEffect(() => {
         let activo = true
 
-        obtenerProductos(15)
+        const ordenarPor = filtros.orden === 'nombre' ? 'nombre' : 'precio'
+        const orden = filtros.orden === 'precio-descendente' ? 'DESC' : 'ASC'
+
+        obtenerProductos(
+            15,
+            busqueda.trim() || undefined,
+            filtros.categoria === 'todas' ? undefined : filtros.categoria,
+            filtros.precioMinimo === '' ? undefined : filtros.precioMinimo,
+            filtros.precioMaximo === '' ? undefined : filtros.precioMaximo,
+            ordenarPor,
+            orden
+        )
             .then((data) => {
                 if (activo) setProductos(data)
             })
@@ -31,7 +50,31 @@ export default function Exploracion({ filtrosAbiertos }) {
                 if (activo) setCargandoProductos(false)
             })
 
-        obtenerNegocios(15)
+        return () => {
+            activo = false
+        }
+    }, [busqueda, filtros])
+
+    useEffect(() => {
+        let activo = true
+
+        const estado = filtrosNegocios.estado === 'abiertos'
+            ? 'abierto'
+            : filtrosNegocios.estado === 'cerrados'
+                ? 'cerrado'
+                : 'todos'
+        const ordenarPor = filtrosNegocios.orden === 'apertura'
+            ? 'horario_apertura'
+            : filtrosNegocios.orden === 'clausura'
+                ? 'horario_cierre'
+                : 'nombre'
+
+        obtenerNegocios(null, null, {
+            busqueda,
+            estado,
+            ordenarPor,
+            orden: 'ASC',
+        })
             .then((data) => {
                 if (activo) setNegocios(data)
             })
@@ -45,67 +88,7 @@ export default function Exploracion({ filtrosAbiertos }) {
         return () => {
             activo = false
         }
-    }, [])
-
-
-    //Valor default para la seleccion de que ver en navegacion
-    const [tipoBusqueda, setTipoBusqueda] = useState('productos')
-
-    //Valores default para filtros para productos
-    const [filtros, setFiltros] = useState({
-        orden: 'precio-ascendente',
-        categoria: 'todas',
-        precioMinimo: '',
-        precioMaximo: '',
-    })
-    //Se configura los precios default
-    const precioMinimo = Number(filtros.precioMinimo) || 0
-    const precioMaximo = Number(filtros.precioMaximo) || Infinity
-
-    //Valores default para filtros para negocios
-    const [filtrosNegocios, setFiltrosNegocios] = useState({
-        estado: 'todos',
-        orden: 'nombre',
-    })
-    //Se obtiene el tiempo actual para saber si un negocio abrio o no a la hora de filtrarlos.
-    const ahora = new Date()
-    const diaActual = DIAS_SEMANA[ahora.getDay()]
-
-    const obtenerHorarioHoy = (negocio) => {
-        return negocio.horarios?.find(
-            (h) => h.dia === diaActual && h.activo && h.horario_apertura && h.horario_clausura
-        ) ?? null
-    }
-
-
-    //Aqui se generan los arrays de objetos de productos/negocios filtrados segun los formularios de filtros.
-    const productosFiltrados = [...productos]
-        .filter((producto) => filtros.categoria === 'todas' || String(producto.categoria_id) === filtros.categoria)
-        .filter((producto) => producto.precio >= precioMinimo && producto.precio <= precioMaximo)
-        .sort((a, b) => {
-            if (filtros.orden === 'precio-descendente') return b.precio - a.precio
-            if (filtros.orden === 'nombre') return a.nombre.localeCompare(b.nombre, 'es')
-            return a.precio - b.precio
-        })
-
-    const negociosFiltrados = [...negocios]
-        .filter((negocio) => {
-            if (filtrosNegocios.estado === 'todos') return true
-            return negocioEstaAbierto(negocio) === (filtrosNegocios.estado === 'abiertos')
-        })
-        .sort((a, b) => {
-            if (filtrosNegocios.orden === 'apertura') {
-                const aperturaA = obtenerHorarioHoy(a)?.horario_apertura ?? '99:99'
-                const aperturaB = obtenerHorarioHoy(b)?.horario_apertura ?? '99:99'
-                return aperturaA.localeCompare(aperturaB)
-            }
-            if (filtrosNegocios.orden === 'clausura') {
-                const clausuraA = obtenerHorarioHoy(a)?.horario_clausura ?? '99:99'
-                const clausuraB = obtenerHorarioHoy(b)?.horario_clausura ?? '99:99'
-                return clausuraA.localeCompare(clausuraB)
-            }
-            return a.nombre.localeCompare(b.nombre, 'es')
-        })
+    }, [busqueda, filtrosNegocios.estado, filtrosNegocios.orden])
 
     return (
         <div className="cliente-exploracion">
@@ -128,8 +111,8 @@ export default function Exploracion({ filtrosAbiertos }) {
                     <p className="cliente-exploracion-sin-resultados">
                         Cargando negocios...
                     </p>
-                ) : negociosFiltrados.length > 0 ? (
-                    negociosFiltrados.map((negocio) => (
+                ) : negocios.length > 0 ? (
+                    negocios.map((negocio) => (
                         <NegocioHorizontal key={negocio.id} negocio={negocio} />
                     ))
                 ) : (
@@ -142,8 +125,8 @@ export default function Exploracion({ filtrosAbiertos }) {
                     <p className="cliente-exploracion-sin-resultados">
                         Cargando productos...
                     </p>
-                ) : productosFiltrados.length > 0 ? (
-                    productosFiltrados.map((producto) => (
+                ) : productos.length > 0 ? (
+                    productos.map((producto) => (
                         <ProductoHorizontal key={producto.id} producto={producto} />
                     ))
                 ) : (

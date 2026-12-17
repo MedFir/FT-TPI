@@ -1,8 +1,25 @@
 import axios from "axios";
 import { API_URL, getAuthHeaders, getUploadImageUrl } from "./api";
 
-export function obtenerProductos(limit) {
-  const params = limit ? { limit } : {};
+export function obtenerProductos(
+  limit,
+  busqueda,
+  categoriaId,
+  precioMin,
+  precioMax,
+  ordenarPor = "nombre",
+  orden = "ASC"
+) {
+  const params = {
+    ...(limit ? { limit } : {}),
+    busqueda,
+    categoria_id: categoriaId,
+    precioMin,
+    precioMax,
+    ordenarPor,
+    orden,
+  };
+
   return axios
     .get(`${API_URL}/productos`, {
       headers: getAuthHeaders(),

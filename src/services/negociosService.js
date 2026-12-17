@@ -9,10 +9,26 @@ function normalizarNegocio(negocio) {
   };
 }
 
-export function obtenerNegocios(limit, userVendedor) {
+export function obtenerNegocios(limit, userVendedor, filtros = {}) {
   const params = {};
   if (limit) params.limit = limit;
   if (userVendedor) params.user_vendedor = userVendedor;
+
+  const { busqueda, estado, ordenarPor, orden } = filtros || {};
+
+  if (typeof busqueda === "string" && busqueda.trim() !== "") {
+    params.busqueda = busqueda.trim();
+  }
+  if (estado) {
+    params.estado = estado;
+  }
+  if (ordenarPor) {
+    params.ordenarPor = ordenarPor;
+  }
+  if (orden) {
+    params.orden = orden;
+  }
+
   return axios
     .get(`${API_URL}/negocios`, {
       headers: getAuthHeaders(),

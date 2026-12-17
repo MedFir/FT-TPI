@@ -1,37 +1,52 @@
 import { useLocation } from 'wouter'
-import { useState } from 'react'
 import './Buscador.css'
 
-export default function Buscador({ filtrosAbiertos, onToggleFiltros }) {
-    const [busqueda, setBusqueda] = useState('')
-    const [location] = useLocation()
-    if (location === '/pedidos' || location === '/perfil') return null
+export default function Buscador({ busqueda, setBusqueda, onToggleFiltros }) {
+    const [location, navigate] = useLocation()
+    const rutaActual = location.toLowerCase()
 
-    const mostrarFiltros = location === '/exploracion'
+    if (rutaActual === '/pedidos' || rutaActual === '/perfil') return null
+
+    const mostrarFiltros = rutaActual === '/exploracion'
+
+    const navegarAExploracion = () => {
+        navigate('/exploracion')
+    }
+
+    const buscar = (event) => {
+        event.preventDefault()
+        navegarAExploracion()
+    }
 
     return (
         <div className="cliente-buscador">
-            <div className="cliente-buscador-barra">
-                <img className="cliente-buscador-lupa" src="/SearchCliente/explorar.png" alt="" />
+            <form className="cliente-buscador-barra" onSubmit={buscar}>
+                <button
+                    className="cliente-buscador-boton-buscar"
+                    type="submit"
+                >
+                    <img className="cliente-buscador-lupa" src="/SearchCliente/explorar.png" alt="" />
+                </button>
                 <input
                     className="cliente-buscador-input"
                     type="search"
                     placeholder="¿Qué tenés ganas de comer hoy?"
-
                     value={busqueda}
                     onChange={(event) => setBusqueda(event.target.value)}
+                    onFocus={() => {
+                        if (!mostrarFiltros) navegarAExploracion()
+                    }}
                 />
                 {mostrarFiltros && (
                     <button
                         className="cliente-buscador-boton-filtros"
                         type="button"
-
                         onClick={onToggleFiltros}
                     >
                         <img src="/SearchCliente/filtros.png" alt="" />
                     </button>
                 )}
-            </div>
+            </form>
         </div>
     )
 }
