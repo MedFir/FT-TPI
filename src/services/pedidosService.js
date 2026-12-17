@@ -78,6 +78,48 @@ export async function obtenerPedidosNegocio(negocioId, pagina = 1, limit = 50) {
     return data
 }
 
+// Obtiene el historial de pedidos paginado y filtrado de un negocio
+export async function obtenerHistorialPedidosNegocio({
+    negocioId,
+    pagina = 1,
+    limit = 10,
+    busqueda = '',
+    estado = 'todos',
+    totalMin = '',
+    totalMax = '',
+    horaDesde = '',
+    horaHasta = '',
+    ordenarPor = 'id',
+    orden = 'DESC',
+}) {
+    const params = new URLSearchParams({
+        negocio_id: String(negocioId),
+        pagina: String(pagina),
+        limit: String(limit),
+        ordenarPor,
+        orden,
+    })
+
+    
+    if (busqueda.trim()) params.append('busqueda', busqueda.trim())
+    if (estado && estado !== 'todos') params.append('estado', estado)
+    if (totalMin !== '' && totalMin !== null && totalMin !== undefined) params.append('totalMin', String(totalMin))
+    if (totalMax !== '' && totalMax !== null && totalMax !== undefined) params.append('totalMax', String(totalMax))
+    if (horaDesde) params.append('horaDesde', horaDesde)
+    if (horaHasta) params.append('horaHasta', horaHasta)
+
+    const res = await fetch(`${API_URL}/pedidos/historial?${params.toString()}`, {
+        headers: {
+            ...getAuthHeaders(),
+        },
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        throw new Error(data.error || 'Error al obtener el historial de pedidos')
+    }
+    return data
+}
+
 // Actualiza el estado de un pedido (por ejemplo: preparando o completado)
 export async function actualizarEstadoPedido(pedidoId, estado) {
     const res = await fetch(`${API_URL}/pedidos/${pedidoId}`, {

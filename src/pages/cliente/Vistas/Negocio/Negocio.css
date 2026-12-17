@@ -6,7 +6,7 @@
     overflow-x: hidden;
 }
 .negocioCliente h2 , .negocioCliente h3 {
-    margin-top: 10px;
+    margin-top: 25px;
     margin-bottom: 10px;
 }
 .negocioCliente .negocioNoEncontrado{
@@ -26,8 +26,9 @@
     color: #F52B3A;
 }
 .negocioCliente .ProductosDestacados{
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
 }
 
 .negocioCliente .negocioCabezera{

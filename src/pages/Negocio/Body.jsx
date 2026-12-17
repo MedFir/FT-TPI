@@ -39,7 +39,9 @@ export default function Body() {
                 <Route path="/productos">
                     {() => <AdministrarProductos negocioId={id} />}
                 </Route>
-                <Route path="/historial-pedidos" component={HistorialPedidos} />
+                <Route path="/historial-pedidos">
+                    {() => <HistorialPedidos negocioId={id} />}
+                </Route>
             </Switch>
         </div>
     )

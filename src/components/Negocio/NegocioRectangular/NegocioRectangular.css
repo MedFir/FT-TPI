@@ -17,17 +17,34 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.NegocioRectangularCabecera div{
+    min-width: 0;
+    flex: 1;
 }
 
 .NegocioRectangularCabecera img{
     width: 60px;
     height: 60px;
+    background-color: #F7E9DF;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .NegocioRectangularCabecera p{
     font-size: 9px;
     font-weight: bold;
-    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
 }
 
 .NegocioRectangularPie{
@@ -38,17 +55,14 @@
 
 .NegocioRectangularPie button{
     all: unset;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 65%;
     padding: 12px;
-
+    margin-top: 5px;
     border: solid 2px #F52B3A;
     border-radius: 30px;
-
     font-size: 13px; 
     font-weight: bold;
     text-decoration: underline;
