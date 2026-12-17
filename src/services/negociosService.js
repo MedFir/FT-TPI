@@ -5,7 +5,8 @@ function normalizarNegocio(negocio) {
   return {
     ...negocio,
     imagen_url: getUploadImageUrl(negocio.imagen_url),
-    horarios: negocio.horarios ?? [],
+    horarios: Array.isArray(negocio.horarios) ? negocio.horarios : [],
+    ubicaciones: negocio.ubicaciones ?? null,
   };
 }
 

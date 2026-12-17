@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { obtenerUsuarioActual } from '../../../../services/authService'
-import { obtenerNegocios, obtenerUbicacionesNegocios } from '../../../../services/negociosService'
+import { obtenerNegocios } from '../../../../services/negociosService'
 import { obtenerSolicitudesEmpleado } from '../../../../services/solicitudesService'
 import NegocioMiembrosComerciales from '../../../../components/Negocio/NegocioMiembrosComerciales/NegocioMiembrosComerciales'
 import '../../../vendedor/Vistas/AdministrarNegocios/AdministrarNegocios.css'
@@ -26,7 +26,6 @@ export default function Negocios() {
 
                 const solicitudes = await obtenerSolicitudesEmpleado()
                 const todosLosNegocios = await obtenerNegocios()
-                const ubicaciones = await obtenerUbicacionesNegocios().catch(() => [])
 
                 const idsAceptados = solicitudes
                     .filter((s) => s.estado === 'aceptada')
@@ -35,13 +34,6 @@ export default function Negocios() {
                 const negociosAceptados = todosLosNegocios.filter((n) =>
                     idsAceptados.includes(n.id)
                 )
-
-                const mapaUbicaciones = {}
-                ubicaciones.forEach((ubicacion) => {
-                    if (!mapaUbicaciones[ubicacion.negocio_id]) {
-                        mapaUbicaciones[ubicacion.negocio_id] = ubicacion
-                    }
-                })
 
                 setNegocios(negociosAceptados)
             } catch (err) {
@@ -81,7 +73,7 @@ export default function Negocios() {
                             <NegocioMiembrosComerciales
                                 key={negocio.id}
                                 negocio={negocio}
-                                ubicacion={negocio.ubiaciones}
+                                ubicacion={negocio.ubicaciones}
                             />
                         ))}
                     </div>
