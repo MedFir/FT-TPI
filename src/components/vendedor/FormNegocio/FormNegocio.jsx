@@ -17,17 +17,17 @@ function formatearHoraInput(hora) {
     return String(hora).slice(0, 5)
 }
 
-export default function FormNegocio({ negocioInicial = null, onCancelar, onGuardar }) {
+export default function FormNegocio() {
     const [, setLocation] = useLocation()
     const params = useParams()
     const negocioIdRuta = params?.id ? Number(params.id) : null
-    const esEdicion = Boolean(negocioInicial?.id || negocioIdRuta)
+    const esEdicion = Boolean(negocioIdRuta)
 
-    const [negocioActual, setNegocioActual] = useState(negocioInicial)
+    const [negocioActual, setNegocioActual] = useState(null)
     const [ubicacionId, setUbicacionId] = useState(null)
-    const [cargando, setCargando] = useState(Boolean(negocioIdRuta && !negocioInicial))
+    const [cargando, setCargando] = useState(Boolean(negocioIdRuta))
 
-    const [numero, setNumero] = useState(negocioInicial?.numero_contacto ?? '')
+    const [numero, setNumero] = useState('')
     const [nombreDireccion, setNombreDireccion] = useState('')
     const [provincia, setProvincia] = useState('')
     const [ciudad, setCiudad] = useState('')
@@ -41,10 +41,10 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
     const [horaClausura, setHoraClausura] = useState('22:00')
     const [diasActivos, setDiasActivos] = useState(['L', 'MA', 'MI', 'J', 'V'])
     const [horariosModificados, setHorariosModificados] = useState(false)
-    const [nombre, setNombre] = useState(negocioInicial?.nombre ?? '')
-    const [biografia, setBiografia] = useState(negocioInicial?.biografia ?? '')
+    const [nombre, setNombre] = useState('')
+    const [biografia, setBiografia] = useState('')
     const [imagenArchivo, setImagenArchivo] = useState(null)
-    const [imagenPreview, setImagenPreview] = useState(negocioInicial?.imagen_url ?? '')
+    const [imagenPreview, setImagenPreview] = useState('')
 
     const [enviando, setEnviando] = useState(false)
     const [error, setError] = useState('')
@@ -54,7 +54,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
     const PALABRA_CONFIRMACION = 'ELIMINAR'
 
     useEffect(() => {
-        if (!negocioIdRuta || negocioInicial) return
+        if (!negocioIdRuta) return
         let activo = true
 
         async function cargarNegocio() {
@@ -108,7 +108,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
         return () => {
             activo = false
         }
-    }, [negocioIdRuta, negocioInicial])
+    }, [negocioIdRuta])
 
     const construirHorariosPayload = () => {
         return DIAS_SEMANA.map((dia) => {
@@ -137,11 +137,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
     }
 
     const volverALista = () => {
-        if (onCancelar) {
-            onCancelar()
-        } else {
-            setLocation('/negocios')
-        }
+        setLocation('/negocios')
     }
 
     const handleSubmit = async (event) => {
@@ -217,7 +213,6 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                 }
             }
 
-            if (onGuardar) onGuardar(resp)
             volverALista()
         } catch (err) {
             setError(

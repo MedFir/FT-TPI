@@ -24,7 +24,7 @@ function RedireccionInicial () {
     return <Redirect to="/iniciar-sesion" replace />
   }
 
-  const rolId = Number(usuario.rol_id ?? usuario.id_rol)
+  const rolId = Number(usuario.rol_id)
   const ruta = RUTAS_POR_ROL[rolId] || '/cliente/inicio'
   return <Redirect to={ruta} replace />
 }
