@@ -1,0 +1,100 @@
+.PerfilDireccion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.PerfilDireccionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.PerfilDireccionNoSeleccionada {
+    border-top: 2px solid #d7d7d7;
+}
+
+.PerfilDireccionDatos p {
+    margin-bottom: 7px;
+    color: #77706c;
+    font-size: 13px;
+}
+
+.PerfilDireccionDatos {
+    display: flex;
+    min-height: 58px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.PerfilDireccionDatos strong {
+    display: block;
+    font-size: 17px;
+}
+
+.PerfilDireccionAcciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.PerfilDireccionBoton {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.PerfilDireccionBotonEditar {
+    border: 2px solid #f52b3a;
+    color: #f52b3a;
+}
+
+.PerfilDireccionBotonEditar:active {
+    background: #ffcbd0;
+}
+
+.PerfilDireccionBotonSeleccionar {
+    border: 2px solid #21b14b;
+    color: #21b14b;
+}
+
+.PerfilDireccionBotonSeleccionar:active {
+    background: #bfe9cb;
+}
+
+.PerfilDireccionAccionesEdicion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.PerfilDireccionBotonIcono {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.PerfilDireccionBotonIcono img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.PerfilDireccionFormContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-basis: 100%;
+    padding: 10px 0;
+}

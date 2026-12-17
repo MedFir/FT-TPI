@@ -1,0 +1,49 @@
+.form-metodo-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 5px;
+    background: #fff;
+}
+
+.form-metodo-pago-campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-metodo-pago-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 0 calc(50% - 6px);
+    min-width: 0;
+}
+
+.form-metodo-pago-campo span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1a1a;
+    padding-left: 4px;
+}
+
+.form-metodo-pago-campo input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 20px;
+    background: #eceaea;
+    color: #000000;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+}
+
+.form-metodo-pago-campo input:focus {
+    box-shadow: 0 0 0 1.5px #f42b38;
+}
+
+.form-metodo-pago-campo input::placeholder {
+    color: #555;
+}

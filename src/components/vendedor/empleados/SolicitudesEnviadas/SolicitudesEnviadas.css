@@ -1,0 +1,111 @@
+.solicitudes-enviadas {
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.solicitudes-enviadas__header {
+    padding: 24px 24px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.solicitudes-enviadas__titulo {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.solicitudes-enviadas__estado {
+    padding: 28px 24px;
+    margin: 0;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #6b7280;
+}
+
+.solicitudes-enviadas__lista {
+    display: flex;
+    flex-direction: column;
+}
+
+.solicitudes-enviadas__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.solicitudes-enviadas__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.solicitudes-enviadas__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.solicitudes-enviadas__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.solicitudes-enviadas__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.solicitudes-enviadas__nombre {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.solicitudes-enviadas__email {
+    font-size: 0.82rem;
+    color: #6b7280;
+}
+
+.solicitudes-enviadas__badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.solicitudes-enviadas__badge--pendiente {
+    background-color: #fdf3d7;
+    color: #8a6d1b;
+}
+
+.solicitudes-enviadas__badge--aceptada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.solicitudes-enviadas__badge--rechazada {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+.solicitudes-enviadas__badge--expulsada {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}

@@ -1,0 +1,66 @@
+.cliente-filtro-select:focus-visible {
+    outline: 2px solid #434343;
+    outline-offset: 2px;
+}
+
+.cliente-panel-filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: #fff;
+}
+
+.cliente-filtro-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #111;
+    font-size: 15px;
+}
+
+.cliente-filtro-label {
+    flex-shrink: 0;
+}
+
+.cliente-filtro-select,
+.cliente-filtro-rango input {
+    min-width: 0;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 18px;
+    background-color: #ededed;
+    color: #5f5f5f;
+    font: inherit;
+    font-size: 14px;
+}
+
+.cliente-filtro-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.cliente-filtro-rango {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cliente-filtro-rango input {
+    width: 88px;
+    text-align: center;
+}
+
+.cliente-filtro-rango input::placeholder {
+    color: #5f5f5f;
+    opacity: 1;
+}
+

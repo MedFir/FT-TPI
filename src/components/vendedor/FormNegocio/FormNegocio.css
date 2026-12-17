@@ -1,0 +1,326 @@
+.form-negocio {
+    min-height: 100%;
+    width: 100%;
+    background-color: #fde8e8;
+    padding: 36px 24px 48px;
+    box-sizing: border-box;
+}
+
+.form-negocio__contenedor {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-negocio__estado {
+    text-align: center;
+    color: #4b5563;
+    font-size: 1rem;
+}
+
+.form-negocio__avatar {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: #7c2d2d;
+    border: 3px solid #8c8c8c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.form-negocio__avatar-input {
+    display: none;
+}
+
+.form-negocio__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.form-negocio__avatar-icono {
+    width: 56px;
+    height: 56px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.form-negocio__avatar-editar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.22);
+    color: #ffffff;
+}
+
+.form-negocio__avatar-editar img {
+    width: 30px;
+    height: 30px;
+}
+
+.form-negocio__fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-negocio__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-negocio__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    padding-left: 4px;
+}
+
+.form-negocio__input {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    background-color: #ffffff;
+    border-radius: 999px;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    color: #1f1f1f;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.form-negocio__input::placeholder {
+    color: #9ca3af;
+}
+
+.form-negocio__input--opcional {
+    background-color: #e5e7eb;
+}
+
+.form-negocio__input-con-icono {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-negocio__input--con-icono {
+    padding-right: 42px;
+}
+
+.form-negocio__pin {
+    position: absolute;
+    right: 14px;
+    width: 20px;
+    height: 20px;
+    color: #b8b8b8;
+    pointer-events: none;
+}
+
+.form-negocio__horarios {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-negocio__hora-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background-color: #ffffff;
+    border-radius: 999px;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    color: #4b5563;
+    text-align: center;
+}
+
+.form-negocio__hora-guion {
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+.form-negocio__dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: #ffffff;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.form-negocio__dia {
+    border: none;
+    background-color: #ffffff;
+    color: #f42b38;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.form-negocio__dia--activo {
+    background-color: #f42b38;
+    color: #ffffff;
+}
+
+.form-negocio__error {
+    margin: 0;
+    text-align: center;
+    color: #dc2626;
+    font-size: 0.9rem;
+}
+
+.form-negocio__acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.form-negocio__confirmar {
+    border: none;
+    border-radius: 999px;
+    background-color: #48cf36;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 12px 34px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.form-negocio__confirmar:hover:not(:disabled) {
+    background-color: #3cb92b;
+}
+
+.form-negocio__confirmar:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.form-negocio__borrar {
+    margin: 28px auto 0;
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.form-negocio__borrar:hover {
+    color: #dc2626;
+}
+
+@media (max-width: 640px) {
+    .form-negocio__fila {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-negocio__link-direcciones {
+    align-self: flex-start;
+    margin-top: 4px;
+    border: none;
+    background: transparent;
+    color: #f42b38;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.form-negocio__modal-fondo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.form-negocio__modal {
+    width: 100%;
+    max-width: 420px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-negocio__modal-titulo {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.form-negocio__modal-texto {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #4b5563;
+    line-height: 1.45;
+}
+
+.form-negocio__modal-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.form-negocio__modal-input:focus {
+    border-color: #f42b38;
+}
+
+.form-negocio__modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.form-negocio__modal-cancelar {
+    border: none;
+    border-radius: 10px;
+    background-color: #e5e7eb;
+    color: #1f1f1f;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.form-negocio__modal-confirmar {
+    border: none;
+    border-radius: 10px;
+    background-color: #f42b38;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.form-negocio__modal-confirmar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

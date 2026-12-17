@@ -1,0 +1,26 @@
+.cliente-header-direccion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.header-iniciar-sesion{
+    text-decoration: underline;
+}
+
+
+.cliente-header-direccion-punto {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #f52b3a;
+}
+
+.cliente-header-direccion:focus-visible {
+    outline: 2px solid #f52b3a;
+    outline-offset: 5px;
+}

@@ -1,0 +1,114 @@
+.agregar-empleado__btn {
+    background-color: #ff2d37;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.agregar-empleado__btn:hover {
+    background-color: #e0242d;
+}
+
+.agregar-empleado__btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.agregar-empleado__modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.agregar-empleado__modal {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 26px;
+    width: 440px;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.agregar-empleado__modal-titulo {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.agregar-empleado__modal-texto {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.agregar-empleado__modal-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.agregar-empleado__modal-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.agregar-empleado__modal-input {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.agregar-empleado__modal-error {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+.agregar-empleado__modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.agregar-empleado__modal-cancelar {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.agregar-empleado__modal-enviar {
+    background-color: #ff2d37;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}

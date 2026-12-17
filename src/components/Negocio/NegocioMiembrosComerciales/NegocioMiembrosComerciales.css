@@ -1,0 +1,116 @@
+.negocio-card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.negocio-card__icono-caja {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: #fff0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.negocio-card__icono {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0);
+}
+
+.negocio-card__nombre {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.negocio-card__ubicacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.negocio-card__pin {
+    width: 17px;
+    height: 17px;
+    filter: brightness(0);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.negocio-card__direccion {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.negocio-card__calle {
+    font-size: 0.92rem;
+    color: #3f3f46;
+}
+
+.negocio-card__localidad {
+    font-size: 0.82rem;
+    color: #8e8e93;
+}
+
+.negocio-card__acciones {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.negocio-card__boton {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background-color: #f42b38;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.negocio-card__boton--ir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.negocio-card__boton-icono {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.negocio-card__boton:hover {
+    background-color: #dc2626;
+}
+
+.negocio-card__boton.negocio-card__boton--personalizar {
+    background-color: #fff0f1;
+    color: #f42b38;
+    border: 1.5px solid #f42b38;
+}
+
+.negocio-card__boton.negocio-card__boton--personalizar:hover {
+    background-color: #ffe0e3;
+}

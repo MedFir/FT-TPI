@@ -1,0 +1,35 @@
+.not-found-view {
+  display: grid;
+  flex: 1;
+  height: 100%;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 130px;
+}
+
+.not-found-card {
+  width: 100%;
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.not-found-code {
+  margin-bottom: 8px;
+  color: #fa293c;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.not-found-card h1 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.not-found-card .not-found-text{
+  color: #555;
+  font-size: 15px;
+  line-height: 1.5;
+}

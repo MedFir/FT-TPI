@@ -1,109 +1,58 @@
-import { useState } from 'react'
+import { Redirect, Route, Router, Switch } from 'wouter'
 import './App.css'
+import BodyEmpleado from './pages/empleado/Body.jsx'
+import BodyAdmin from './pages/admin/Body.jsx'
+import BodyCliente from './pages/cliente/Body/Body.jsx'
+import BodyVendedor from './pages/vendedor/Body.jsx'
+import BodyNegocio from './pages/Negocio/Body.jsx'
+import IniciarSesion from './pages/IniciarSesion/IniciarSesion.jsx'
+import Registro from './pages/Registro/Registro.jsx'
+import RegistroMiembrosComerciales from './pages/RegistroMiembrosComerciales/RegistroMiembrosComerciales.jsx'
+import NotFound from './components/NotFound/NotFound.jsx'
+import { obtenerUsuarioActual } from './services/authService'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+const RUTAS_POR_ROL = {
+  1: '/administrador',
+  2: '/vendedor',
+  3: '/empleado',
+  4: '/cliente/inicio'
 }
 
-export default App
+function RedireccionInicial () {
+  const usuario = obtenerUsuarioActual()
+  if (!usuario) {
+    return <Redirect to="/iniciar-sesion" replace />
+  }
+
+  const rolId = Number(usuario.rol_id ?? usuario.id_rol)
+  const ruta = RUTAS_POR_ROL[rolId] || '/cliente/inicio'
+  return <Redirect to={ruta} replace />
+}
+
+function RutaProtegida ({ Component }) {
+  const usuario = obtenerUsuarioActual()
+  if (!usuario) {
+    return <Redirect to="~/iniciar-sesion" replace />
+  }
+
+  return <Component />
+}
+
+export default function App () {
+  return (
+    <Router>
+      <Switch>
+        <Route path="/" component={RedireccionInicial} />
+        <Route path="/iniciar-sesion" component={IniciarSesion} />
+        <Route path="/registro" component={Registro} />
+        <Route path="/registro-miembros-comerciales" component={RegistroMiembrosComerciales} />
+        <Route path="/cliente" nest component={BodyCliente} />
+        <Route path="/vendedor" nest>{() => <RutaProtegida Component={BodyVendedor} />}</Route>
+        <Route path="/empleado" nest>{() => <RutaProtegida Component={BodyEmpleado} />}</Route>
+        <Route path="/administrador" nest>{() => <RutaProtegida Component={BodyAdmin} />}</Route>
+        <Route path="/negocio/:id" nest>{() => <RutaProtegida Component={BodyNegocio} />}</Route>
+        <Route component={NotFound} />
+      </Switch>
+    </Router>
+  )
+}

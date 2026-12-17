@@ -1,0 +1,51 @@
+.ResenasListador {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ResenasListadorTitulo {
+    color: #252525;
+    font-size: 21px;
+}
+
+.ResenasListadorLista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ResenasListadorVacio {
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #77706c;
+    font-size: 15px;
+}
+
+.ResenasListadorAcciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ResenasListadorBoton,
+.ResenasListadorBotonSecundario {
+    border: 1px solid #efc459;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ResenasListadorBoton {
+    background-color: #ffdf91;
+    color: #604d1c;
+}
+
+.ResenasListadorBotonSecundario {
+    background-color: #ffffff;
+    color: #77706c;
+    border-color: #dcd6d2;
+}

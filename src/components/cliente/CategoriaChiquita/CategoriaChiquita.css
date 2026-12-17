@@ -1,0 +1,23 @@
+.CategoriaChiquita {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+    padding: 6px;
+    box-sizing: border-box;
+
+    border-radius: 20px;
+    background-color: #ffffff;
+    border: 2px solid #EAE2DC;
+    color: inherit;
+    cursor: pointer;
+}
+
+.CategoriaChiquita p {
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+}

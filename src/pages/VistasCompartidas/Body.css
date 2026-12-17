@@ -1,0 +1,6 @@
+.body-panel {
+    box-sizing: border-box;
+    display: flex;
+    min-height: 100vh;
+    padding-left: 230px;
+}

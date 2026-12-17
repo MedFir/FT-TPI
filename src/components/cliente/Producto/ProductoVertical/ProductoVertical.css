@@ -1,0 +1,130 @@
+.ProductoVertical{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 120px;
+    min-height: 300px;
+
+    background-color: #FFFFFF;
+    border: 2px solid #EAE2DC;
+    
+    padding: 3px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.ProductoVerticalContenido{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 5px;
+    max-width: 97px;
+}
+
+.ProductoVerticalImagenContenedor{
+    width: 90px;
+    height: 90px;
+    background-color: #F7E9DF;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-top: 12px;
+    padding: 5px;
+}
+
+.ProductoVertical img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.ProductoVertical p{
+    font-size: 12px;
+}
+
+.ProductoVerticalNombre{
+    overflow-wrap: anywhere;
+}
+
+.ProductoVertical span{
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.ProductoVertical .EstaDisponible{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.ProductoVertical .EstaDisponible div{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.ProductoVertical button{
+    border-radius: 30px;
+    border: 1px solid #F52B3A;
+    color: #F52B3A;
+    background-color: #FFFFFF;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-bottom: 10px;
+}
+.ProductoVertical button:active{
+    transition: 150ms;
+    scale: 1.1;
+}
+
+.ProductoVerticalNombre{
+    color: #242424;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+.ProductoVerticalNegocio{
+    color: #77706C;
+}
+
+.ProductoVerticalPuntuacion{
+    color: #F5B400;
+    font-weight: bold;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+.ProductoVerticalPrecio{
+    color: #F52B3A;
+}
+
+.EstaDisponible--activo .EstaDisponibleIndicador{
+    background-color: #25A55B;
+}
+
+.EstaDisponible--activo .EstaDisponibleTexto{
+    color: #25A55B;
+}
+
+.EstaDisponible--inactivo .EstaDisponibleIndicador{
+    background-color: #F52B3A;
+}
+
+.EstaDisponible--inactivo .EstaDisponibleTexto{
+    color: #F52B3A;
+}

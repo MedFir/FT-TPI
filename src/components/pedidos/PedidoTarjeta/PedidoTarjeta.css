@@ -1,0 +1,95 @@
+.pedido-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pedido-card__header {
+    padding: 10px 12px 6px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.pedido-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.pedido-card__id {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.pedido-card__hora {
+    font-size: 12px;
+    color: #666666;
+}
+
+.pedido-card__cliente {
+    font-size: 12px;
+    color: #333333;
+}
+
+.pedido-card__items {
+    list-style: disc;
+    margin: 0;
+    padding: 8px 12px 8px 26px;
+    font-size: 12px;
+    color: #2b2b2b;
+    border-bottom: 1px solid #eeeeee;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pedido-card__total {
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.pedido-card__botones {
+    display: flex;
+    gap: 2px;
+    width: 100%;
+}
+
+.pedido-card__btn {
+    flex: 1;
+    border: none;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.15s ease;
+}
+
+.pedido-card__btn--rechazar {
+    background-color: #ff1e1e;
+}
+
+.pedido-card__btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.pedido-card__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pedido-card__btn--aceptar {
+    background-color: #e6b800;
+}
+
+.pedido-card__btn--entregar {
+    background-color: #28c744;
+}

@@ -1,0 +1,74 @@
+.NegocioRectangular{
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    padding: 5px;
+
+    background-color: #ffffff;
+    border:solid 2px #EAE2DC;
+    border-radius: 20px;
+}
+
+.NegocioRectangularCabecera{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.NegocioRectangularCabecera div{
+    min-width: 0;
+    flex: 1;
+}
+
+.NegocioRectangularCabecera img{
+    width: 60px;
+    height: 60px;
+    background-color: #F7E9DF;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.NegocioRectangularCabecera p{
+    font-size: 9px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+}
+
+.NegocioRectangularPie{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.NegocioRectangularPie button{
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65%;
+    padding: 12px;
+    margin-top: 5px;
+    border: solid 2px #F52B3A;
+    border-radius: 30px;
+    font-size: 13px; 
+    font-weight: bold;
+    text-decoration: underline;
+    color: #F52B3A;
+}
+.NegocioRectangularPie button:active{
+    transition: 150ms;
+    scale: 1.1;
+}
