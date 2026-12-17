@@ -73,13 +73,15 @@ export default function ModalCategorias({ categoria, modo, onCambiarModo, onGuar
                 </form>
             </section>
 
-            <button
-                className="modal-categorias__cambiar-modo"
-                onClick={() => onCambiarModo(creando ? 'editar' : 'crear')}
-                type="button"
-            >
-                {creando ? 'Cancelar' : 'Crear categoría'}
-            </button>
+            {!creando && (
+                <button
+                    className="modal-categorias__cambiar-modo"
+                    onClick={() => onCambiarModo('crear')}
+                    type="button"
+                >
+                    Cancelar
+                </button>
+            )}
         </div>
     )
 }

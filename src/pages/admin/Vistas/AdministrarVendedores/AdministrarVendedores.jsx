@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../AdministrarUsuarios.css'
 import ListadoUsuarios from '../../../../components/admin/Listado/Listado.jsx'
+import ModalConfirmacion from '../../../../components/admin/ModalConfirmacion/ModalConfirmacion.jsx'
 import ModalGestionUsuarios from '../../../../components/admin/modalGestionUsuarios/ModalGestionUsuarios.jsx'
 import {
     actualizarEstadoUsuario,
@@ -43,6 +44,7 @@ export default function AdministrarVendedores() {
     const [actualizandoCuenta, setActualizandoCuenta] = useState(false)
     const [error, setError] = useState('')
     const [vendedorSeleccionado, setVendedorSeleccionado] = useState(null)
+    const [confirmacionAbierta, setConfirmacionAbierta] = useState(false)
     const [totalPaginas, setTotalPaginas] = useState(1)
     const [totalRegistros, setTotalRegistros] = useState(0)
     const [offset, setOffset] = useState(0)
@@ -105,10 +107,6 @@ export default function AdministrarVendedores() {
 
     async function cambiarEstadoVendedor(vendedor) {
         const cuentaInactiva = obtenerEstado(vendedor) === 'Inactivo'
-        const verbo = cuentaInactiva ? 'Reactivar' : 'Desactivar'
-        if (!window.confirm(`¿${verbo} la cuenta de ${nombreCompleto(vendedor)}?`)) {
-            return
-        }
 
         setActualizandoCuenta(true)
         setError('')
@@ -129,6 +127,7 @@ export default function AdministrarVendedores() {
                         : elemento
                 )))
             }
+            setConfirmacionAbierta(false)
             setVendedorSeleccionado(null)
         } catch (errorCambioEstado) {
             setError(errorCambioEstado.response?.data?.message
@@ -180,9 +179,27 @@ export default function AdministrarVendedores() {
                             error={error}
                             rolId={ROL_ID}
                             estadoCuenta={obtenerEstado(vendedorSeleccionado)}
-                            onCerrar={() => setVendedorSeleccionado(null)}
-                            onCambiarEstado={() => cambiarEstadoVendedor(vendedorSeleccionado)}
+                            onCerrar={() => {
+                                setConfirmacionAbierta(false)
+                                setVendedorSeleccionado(null)
+                            }}
+                            onCambiarEstado={() => {
+                                setError('')
+                                setConfirmacionAbierta(true)
+                            }}
                             usuario={vendedorSeleccionado}
+                        />
+                    )}
+
+                    {confirmacionAbierta && vendedorSeleccionado && (
+                        <ModalConfirmacion
+                            cargando={actualizandoCuenta}
+                            error={error}
+                            mensaje={`¿Estás seguro de que quieres ${obtenerEstado(vendedorSeleccionado) === 'Inactivo' ? 'reactivar' : 'desactivar'} la cuenta de ${nombreCompleto(vendedorSeleccionado)}?`}
+                            onCancelar={() => setConfirmacionAbierta(false)}
+                            onConfirmar={() => cambiarEstadoVendedor(vendedorSeleccionado)}
+                            textoConfirmar={obtenerEstado(vendedorSeleccionado) === 'Inactivo' ? 'Reactivar' : 'Desactivar'}
+                            titulo="Confirmar cambio de estado"
                         />
                     )}
                 </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './Categorias.css'
 import ListadoCategorias from '../../../../components/admin/categorias/listadoCategorias.jsx'
 import ModalCategorias from '../../../../components/admin/categorias/modalCategorias.jsx'
+import ModalConfirmacion from '../../../../components/admin/ModalConfirmacion/ModalConfirmacion.jsx'
 import { actualizarCategoria, crearCategoria, eliminarCategoria, obtenerCategorias } from '../../../../services/categoriasService.js'
 
 function mensajeDeError(error, mensajePredeterminado) {
@@ -17,6 +18,8 @@ export default function Categorias() {
     const [error, setError] = useState('')
     const [modoModal, setModoModal] = useState('editar')
     const [categoriaSeleccionada, setCategoriaSeleccionada] = useState(null)
+    const [categoriaPendienteEliminar, setCategoriaPendienteEliminar] = useState(null)
+    const [eliminandoCategoria, setEliminandoCategoria] = useState(false)
 
     const [totalPaginas, setTotalPaginas] = useState(1)
     const [totalRegistros, setTotalRegistros] = useState(0)
@@ -103,12 +106,23 @@ export default function Categorias() {
         setModoModal('editar')
     }
 
-    async function borrarCategoria(categoria) {
-        const confirmar = window.confirm(`¿Eliminar la categoría "${categoria.nombre_cat}"?`)
-        if (!confirmar) {
-            return
+    function cambiarModoModal(modo) {
+        setModoModal(modo)
+        if (modo === 'crear') {
+            setCategoriaSeleccionada(null)
         }
+    }
 
+    function solicitarEliminacionCategoria(categoria) {
+        setError('')
+        setCategoriaPendienteEliminar(categoria)
+    }
+
+    async function borrarCategoria() {
+        if (!categoriaPendienteEliminar) return
+
+        const categoria = categoriaPendienteEliminar
+        setEliminandoCategoria(true)
         setError('')
 
         try {
@@ -116,9 +130,12 @@ export default function Categorias() {
         } catch (errorEliminacion) {
             setError(mensajeDeError(errorEliminacion, 'No se pudo eliminar la categoría.'))
             return
+        } finally {
+            setEliminandoCategoria(false)
         }
 
         setCategorias((actuales) => actuales.filter((elemento) => elemento.id !== categoria.id))
+        setCategoriaPendienteEliminar(null)
 
         try {
             await actualizarListado()
@@ -150,25 +167,39 @@ export default function Categorias() {
                     <p>Define y organiza las categorías disponibles para todos los negocios.</p>
                 </div>
 
-                {error && <p className="categorias-page__error">{error}</p>}
+                {error && !categoriaPendienteEliminar && (
+                    <p className="categorias-page__error">{error}</p>
+                )}
 
                 <div className="categorias-page__cuerpo">
                     <ListadoCategorias
                         categorias={categorias}
                         cargando={cargando}
                         offset={offset}
-                        onBorrar={borrarCategoria}
+                        onBorrar={solicitarEliminacionCategoria}
                         onEditar={editar}
                         pasarPagina={actualizarListado}
                         totalPaginas={totalPaginas}
                         totalRegistros={totalRegistros}
                     />
 
+                    {categoriaPendienteEliminar && (
+                        <ModalConfirmacion
+                            cargando={eliminandoCategoria}
+                            error={error}
+                            mensaje={`¿Realmente quieres eliminar la categoría "${categoriaPendienteEliminar.nombre_cat}"?`}
+                            onCancelar={() => setCategoriaPendienteEliminar(null)}
+                            onConfirmar={borrarCategoria}
+                            textoConfirmar="Eliminar"
+                            titulo="Confirmar eliminación"
+                        />
+                    )}
+
                     <ModalCategorias
                         categoria={categoriaSeleccionada}
                         key={categoriaSeleccionada ? `editar-${categoriaSeleccionada.id}` : 'crear'}
                         modo={modoModal}
-                        onCambiarModo={setModoModal}
+                        onCambiarModo={cambiarModoModal}
                         onGuardar={guardarCategoria}
                     />
                 </div>

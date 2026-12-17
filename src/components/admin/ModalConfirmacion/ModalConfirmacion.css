@@ -1,0 +1,77 @@
+.admin-modal-confirmacion {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 16px;
+    background-color: rgba(41, 38, 43, 0.55);
+}
+
+.admin-modal-confirmacion__panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 24px 22px;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: 0 16px 48px rgba(41, 38, 43, 0.2);
+}
+
+.admin-modal-confirmacion__titulo {
+    margin: 0 0 12px;
+    color: #29262b;
+    font-size: 20px;
+}
+
+.admin-modal-confirmacion__mensaje {
+    color: #625c61;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.admin-modal-confirmacion__error {
+    margin-top: 14px;
+    color: #b42335;
+    font-size: 13px;
+}
+
+.admin-modal-confirmacion__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.admin-modal-confirmacion__boton {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-modal-confirmacion__boton--cancelar {
+    background-color: #f0edef;
+    color: #49434a;
+}
+
+.admin-modal-confirmacion__boton--confirmar {
+    background-color: #ed2043;
+    color: #fff;
+}
+
+.admin-modal-confirmacion__boton:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.admin-modal-confirmacion__boton:focus-visible {
+    outline: 2px solid #b81630;
+    outline-offset: 3px;
+}

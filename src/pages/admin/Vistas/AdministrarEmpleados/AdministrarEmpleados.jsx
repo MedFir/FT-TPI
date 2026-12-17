@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../AdministrarUsuarios.css'
 import ListadoUsuarios from '../../../../components/admin/Listado/Listado.jsx'
+import ModalConfirmacion from '../../../../components/admin/ModalConfirmacion/ModalConfirmacion.jsx'
 import ModalGestionUsuarios from '../../../../components/admin/modalGestionUsuarios/ModalGestionUsuarios.jsx'
 import {
     actualizarEstadoUsuario,
@@ -43,6 +44,7 @@ export default function AdministrarEmpleados() {
     const [actualizandoCuenta, setActualizandoCuenta] = useState(false)
     const [error, setError] = useState('')
     const [empleadoSeleccionado, setEmpleadoSeleccionado] = useState(null)
+    const [confirmacionAbierta, setConfirmacionAbierta] = useState(false)
     const [totalPaginas, setTotalPaginas] = useState(1)
     const [totalRegistros, setTotalRegistros] = useState(0)
     const [offset, setOffset] = useState(0)
@@ -105,10 +107,6 @@ export default function AdministrarEmpleados() {
 
     async function cambiarEstadoEmpleado(empleado) {
         const cuentaInactiva = obtenerEstado(empleado) === 'Inactivo'
-        const verbo = cuentaInactiva ? 'Reactivar' : 'Desactivar'
-        if (!window.confirm(`¿${verbo} la cuenta de ${nombreCompleto(empleado)}?`)) {
-            return
-        }
 
         setActualizandoCuenta(true)
         setError('')
@@ -127,6 +125,7 @@ export default function AdministrarEmpleados() {
                         : elemento
                 )))
             }
+            setConfirmacionAbierta(false)
             setEmpleadoSeleccionado(null)
         } catch (errorCambioEstado) {
             setError(errorCambioEstado.response?.data?.message
@@ -178,9 +177,27 @@ export default function AdministrarEmpleados() {
                             error={error}
                             rolId={ROL_ID}
                             estadoCuenta={obtenerEstado(empleadoSeleccionado)}
-                            onCerrar={() => setEmpleadoSeleccionado(null)}
-                            onCambiarEstado={() => cambiarEstadoEmpleado(empleadoSeleccionado)}
+                            onCerrar={() => {
+                                setConfirmacionAbierta(false)
+                                setEmpleadoSeleccionado(null)
+                            }}
+                            onCambiarEstado={() => {
+                                setError('')
+                                setConfirmacionAbierta(true)
+                            }}
                             usuario={empleadoSeleccionado}
+                        />
+                    )}
+
+                    {confirmacionAbierta && empleadoSeleccionado && (
+                        <ModalConfirmacion
+                            cargando={actualizandoCuenta}
+                            error={error}
+                            mensaje={`¿Estás seguro de que quieres ${obtenerEstado(empleadoSeleccionado) === 'Inactivo' ? 'reactivar' : 'desactivar'} la cuenta de ${nombreCompleto(empleadoSeleccionado)}?`}
+                            onCancelar={() => setConfirmacionAbierta(false)}
+                            onConfirmar={() => cambiarEstadoEmpleado(empleadoSeleccionado)}
+                            textoConfirmar={obtenerEstado(empleadoSeleccionado) === 'Inactivo' ? 'Reactivar' : 'Desactivar'}
+                            titulo="Confirmar cambio de estado"
                         />
                     )}
                 </div>

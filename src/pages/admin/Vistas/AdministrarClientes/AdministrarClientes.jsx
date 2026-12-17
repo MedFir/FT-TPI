@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../AdministrarUsuarios.css'
 import ListadoUsuarios from '../../../../components/admin/Listado/Listado.jsx'
+import ModalConfirmacion from '../../../../components/admin/ModalConfirmacion/ModalConfirmacion.jsx'
 import ModalGestionUsuarios from '../../../../components/admin/modalGestionUsuarios/ModalGestionUsuarios.jsx'
 import {
     actualizarEstadoUsuario,
@@ -13,6 +14,7 @@ export default function AdministrarClientes() {
     const [actualizandoCuenta, setActualizandoCuenta] = useState(false)
     const [error, setError] = useState('')
     const [clienteSeleccionado, setClienteSeleccionado] = useState(null)
+    const [confirmacionAbierta, setConfirmacionAbierta] = useState(false)
     const [totalPaginas, setTotalPaginas] = useState(1)
     const [totalRegistros, setTotalRegistros] = useState(0)
     const [offset, setOffset] = useState(0)
@@ -101,10 +103,6 @@ export default function AdministrarClientes() {
 
     async function cambiarEstadoCliente(cliente) {
         const cuentaInactiva = Number(cliente.eliminado) === 1
-        const verbo = cuentaInactiva ? 'Reactivar' : 'Desactivar'
-        if (!window.confirm(`¿${verbo} la cuenta de ${cliente.nombre} ${cliente.apellido}?`)) {
-            return
-        }
 
         setActualizandoCuenta(true)
         setError('')
@@ -123,6 +121,7 @@ export default function AdministrarClientes() {
                         : elemento
                 )))
             }
+            setConfirmacionAbierta(false)
             setClienteSeleccionado(null)
         } catch (errorCambioEstado) {
             setError(errorCambioEstado.response?.data?.message
@@ -179,9 +178,27 @@ export default function AdministrarClientes() {
                             error={error}
                             rolId={ROL_ID}
                             estadoCuenta={estadoCuenta}
-                            onCerrar={() => setClienteSeleccionado(null)}
-                            onCambiarEstado={() => cambiarEstadoCliente(clienteSeleccionado)}
+                            onCerrar={() => {
+                                setConfirmacionAbierta(false)
+                                setClienteSeleccionado(null)
+                            }}
+                            onCambiarEstado={() => {
+                                setError('')
+                                setConfirmacionAbierta(true)
+                            }}
                             usuario={clienteSeleccionado}
+                        />
+                    )}
+
+                    {confirmacionAbierta && clienteSeleccionado && (
+                        <ModalConfirmacion
+                            cargando={actualizandoCuenta}
+                            error={error}
+                            mensaje={`¿Estás seguro de que quieres ${estadoCuenta === 'Inactivo' ? 'reactivar' : 'desactivar'} la cuenta de ${clienteSeleccionado.nombre} ${clienteSeleccionado.apellido}?`}
+                            onCancelar={() => setConfirmacionAbierta(false)}
+                            onConfirmar={() => cambiarEstadoCliente(clienteSeleccionado)}
+                            textoConfirmar={estadoCuenta === 'Inactivo' ? 'Reactivar' : 'Desactivar'}
+                            titulo="Confirmar cambio de estado"
                         />
                     )}
                 </div>
