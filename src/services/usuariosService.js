@@ -56,23 +56,6 @@ export function actualizarEstadoUsuario(id, eliminado) {
       throw error;
     });
 }
-// Elimina un usuario por su id
-export function eliminarUsuario(id) {
-  return axios
-    .delete(`${API_URL}/usuarios/${id}`, {
-      headers: getAuthHeaders()
-    })
-    .then((resp) => {
-      return resp.data;
-    })
-    .catch((error) => {
-      console.error("Error al eliminar usuario:", error);
-      throw error;
-    });
-}
-
-
-
 
 // Vendedor
 
@@ -110,7 +93,6 @@ export function desvincularEmpleado(email, idNegocio) {
 export default {
   obtenerUsuarios,
   actualizarEstadoUsuario,
-  eliminarUsuario,
   obtenerEmpleadosPorNegocio,
   desvincularEmpleado
 };
