@@ -125,34 +125,59 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .equipo-negocio__conteo {
+    margin: 0;
     font-size: 0.82rem;
     color: #6b7280;
 }
 
 .equipo-negocio__paginacion {
     display: flex;
+    align-items: center;
     gap: 6px;
 }
 
+.equipo-negocio__flecha {
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #111827;
+    padding: 0 6px;
+}
+
+.equipo-negocio__flecha:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
 .equipo-negocio__pagina-btn {
-    width: 30px;
+    min-width: 30px;
     height: 30px;
+    padding: 0 6px;
     border-radius: 8px;
-    border: 1px solid #e5e7eb;
-    background-color: #ffffff;
-    color: #374151;
+    border: none;
+    background-color: #ff9a9f;
+    color: #171717;
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
 }
 
 .equipo-negocio__pagina-btn--activa {
-    background-color: #fee2e2;
-    color: #dc2626;
-    border-color: #fecaca;
+    background-color: #ff384e;
+    color: #ffffff;
+}
+
+.equipo-negocio__puntos {
+    font-weight: 700;
+    color: #374151;
+    padding: 0 4px;
 }
 
 .equipo-negocio__modal-fondo {

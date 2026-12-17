@@ -137,18 +137,6 @@ export default function AdministrarEmpleados() {
 
     return (
         <div className="vendedores-page">
-            <div className="vendedores-page__barra">
-                <div className="vendedores-page__migas">
-                    <span>Administración</span>
-                    <span>/</span>
-                    <span>Empleados</span>
-                </div>
-                <div className="vendedores-page__cuenta">
-                    <strong>Superadmin</strong>
-                    <span>Cuenta principal</span>
-                </div>
-            </div>
-
             <div className="vendedores-page__contenido">
                 <div className="vendedores-page__titulo">
                     <h1>Empleados</h1>

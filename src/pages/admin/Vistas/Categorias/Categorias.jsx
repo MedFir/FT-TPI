@@ -149,18 +149,6 @@ export default function Categorias() {
 
     return (
         <div className="categorias-page">
-            <div className="categorias-page__barra">
-                <div className="categorias-page__migas">
-                    <span>Administración</span>
-                    <span>/</span>
-                    <span>Categorías</span>
-                </div>
-                <div className="categorias-page__cuenta">
-                    <strong>Superadmin</strong>
-                    <span>Cuenta principal</span>
-                </div>
-            </div>
-
             <div className="categorias-page__contenido">
                 <div className="categorias-page__titulo">
                     <h1>Categorías de productos</h1>

@@ -82,6 +82,12 @@ export default function AdministrarEmpleados() {
     async function handleEliminarEmpleado(empleado) {
         await desvincularEmpleado(empleado.email, Number(negocioSeleccionadoId))
         setEmpleados((prev) => prev.filter((emp) => emp.id !== empleado.id))
+        const nuevoTotal = Math.max(0, totalEmpleados - 1)
+        setTotalEmpleados(nuevoTotal)
+        setTotalPaginasEmpleados(Math.max(1, Math.ceil(nuevoTotal / 6)))
+        if (empleados.length === 1 && paginaEmpleados > 1) {
+            setPaginaEmpleados((prev) => prev - 1)
+        }
         setMensajeExito(
             `Se desvinculó a ${empleado.nombre ?? ''} ${empleado.apellido ?? ''} del negocio.`
         )

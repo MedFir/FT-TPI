@@ -3,10 +3,49 @@ import FilaEmpleado from '../FilaEmpleado/FilaEmpleado'
 import './EquipoNegocio.css'
 
 const PALABRA_CONFIRMACION = 'DEJAR A LA FAMILIA DEL EMPLEADO SIN COMIDA'
+const LIMITE_POR_PAGINA = 6
+
+function obtenerPaginas(totalPaginas, paginaActual) {
+    if (totalPaginas <= 5) {
+        return Array.from({ length: totalPaginas }, (_, indice) => indice + 1)
+    }
+
+    const paginas = [1]
+    if (paginaActual > 3) {
+        paginas.push('...')
+    }
+
+    for (
+        let pagina = Math.max(2, paginaActual - 1);
+        pagina <= Math.min(totalPaginas - 1, paginaActual + 1);
+        pagina += 1
+    ) {
+        paginas.push(pagina)
+    }
+
+    if (paginaActual < totalPaginas - 2) {
+        paginas.push('...')
+    }
+
+    paginas.push(totalPaginas)
+    return paginas
+}
 
 // Cuadro con el listado de empleados vinculados al negocio seleccionado
 // Se pasa todo como props para rerenderizar este componente con cada cambio en el componente padre
-export default function EquipoNegocio({negocios, negocioSeleccionadoId, onCambiarNegocio, empleados, paginaActual, totalPaginas, onCambiarPagina, cargando, error, onEliminarEmpleado }) {
+export default function EquipoNegocio({
+    negocios,
+    negocioSeleccionadoId,
+    onCambiarNegocio,
+    empleados,
+    paginaActual,
+    totalEmpleados = 0,
+    totalPaginas,
+    onCambiarPagina,
+    cargando,
+    error,
+    onEliminarEmpleado
+}) {
     const [empleadoAEliminar, setEmpleadoAEliminar] = useState(null)
     const [textoConfirmacion, setTextoConfirmacion] = useState('')
     const [eliminando, setEliminando] = useState(false)
@@ -14,6 +53,13 @@ export default function EquipoNegocio({negocios, negocioSeleccionadoId, onCambia
     const negocioSeleccionado = negocios.find(
         (n) => String(n.id) === String(negocioSeleccionadoId)
     )
+    const offset = (paginaActual - 1) * LIMITE_POR_PAGINA
+    const paginas = obtenerPaginas(totalPaginas, paginaActual)
+
+    function cambiarPagina(nuevaPagina) {
+        if (nuevaPagina < 1 || nuevaPagina > totalPaginas || nuevaPagina === paginaActual) return
+        onCambiarPagina(nuevaPagina)
+    }
 
     async function handleConfirmarEliminar() {
         if (!empleadoAEliminar || textoConfirmacion !== PALABRA_CONFIRMACION) return
@@ -88,21 +134,51 @@ export default function EquipoNegocio({negocios, negocioSeleccionadoId, onCambia
 
                 {/* Pie de página con paginación */}
                 <div className="equipo-negocio__footer">
+                    <p className="equipo-negocio__conteo">
+                        Mostrando {empleados.length === 0 ? 0 : offset + 1}
+                        –{offset + empleados.length} de {totalEmpleados} empleados
+                    </p>
+
                     <div className="equipo-negocio__paginacion">
-                        {Array.from({ length: totalPaginas }, (_, idx) => idx + 1).map((numero) => (
-                            <button
-                                key={numero}
-                                type="button"
-                                className={`equipo-negocio__pagina-btn ${
-                                    numero === paginaActual
-                                        ? 'equipo-negocio__pagina-btn--activa'
-                                        : ''
-                                }`}
-                                onClick={() => onCambiarPagina(numero)}
-                            >
-                                {numero}
-                            </button>
-                        ))}
+                        <button
+                            type="button"
+                            className="equipo-negocio__flecha"
+                            onClick={() => cambiarPagina(paginaActual - 1)}
+                            disabled={paginaActual <= 1 || cargando}
+                        >
+                            ‹
+                        </button>
+
+                        {paginas.map((item, idx) =>
+                            item === '...' ? (
+                                <span key={`ellipsis-${idx}`} className="equipo-negocio__puntos">
+                                    ...
+                                </span>
+                            ) : (
+                                <button
+                                    key={item}
+                                    type="button"
+                                    className={`equipo-negocio__pagina-btn ${
+                                        item === paginaActual
+                                            ? 'equipo-negocio__pagina-btn--activa'
+                                            : ''
+                                    }`}
+                                    onClick={() => cambiarPagina(item)}
+                                    disabled={cargando}
+                                >
+                                    {item}
+                                </button>
+                            )
+                        )}
+
+                        <button
+                            type="button"
+                            className="equipo-negocio__flecha"
+                            onClick={() => cambiarPagina(paginaActual + 1)}
+                            disabled={totalPaginas === 0 || paginaActual >= totalPaginas || cargando}
+                        >
+                            ›
+                        </button>
                     </div>
                 </div>
             </div>
