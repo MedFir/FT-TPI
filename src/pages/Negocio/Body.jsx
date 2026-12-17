@@ -25,7 +25,7 @@ export default function Body() {
     }, [id])
 
     return (
-        <main className="body-panel">
+        <div className="body-panel">
             <Navbar
                 nombreNegocio={negocio?.nombre || 'Negocio'}
                 imagenNegocio={negocio?.imagen_url}
@@ -33,10 +33,14 @@ export default function Body() {
             />
             <Switch>
                 <Route path="/" component={() => <Redirect to="/pedidos" replace />} />
-                <Route path="/pedidos" component={AdministrarPedidos} />
-                <Route path="/productos" component={AdministrarProductos} />
+                <Route path="/pedidos">
+                    {() => <AdministrarPedidos negocioId={id} />}
+                </Route>
+                <Route path="/productos">
+                    {() => <AdministrarProductos negocioId={id} />}
+                </Route>
                 <Route path="/historial-pedidos" component={HistorialPedidos} />
             </Switch>
-        </main>
+        </div>
     )
 }

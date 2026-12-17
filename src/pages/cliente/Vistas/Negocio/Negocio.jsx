@@ -1,6 +1,6 @@
 import './Negocio.css'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
-import { obtenerProductos } from "../../../../services/productosService.js";
+import { obtenerProductosPorNegocio } from "../../../../services/productosService.js";
 import { getNegocioById, negocioEstaAbierto, obtenerUbicacionesNegocios } from '../../../../services/negociosService.js';
 import { useParams } from 'wouter';
 import { useState, useEffect } from 'react';
@@ -26,26 +26,24 @@ export default function Negocio() {
         let activo = true;
         setCargando(true);
 
-        //Ejecuto simultáneamente la obtención del negocio y sus ubicaciones
-        Promise.all([
-            getNegocioById(id),
-            obtenerUbicacionesNegocios(id).catch(() => []),
-        ])
-            .then(([data, ubicaciones]) => {
-                if (activo) {
-                    setNegocio(data);
-                    setUbicacion(ubicaciones?.[0] ?? null);
-                }
+        getNegocioById(id)
+            .then((data) => {
+                if (activo) setNegocio(data);
             })
             .catch((error) => {
                 console.error("Error al cargar el negocio:", error);
-                if (activo) {
-                    setNegocio(null);
-                    setUbicacion(null);
-                }
+                if (activo) setNegocio(null);
             })
             .finally(() => {
                 if (activo) setCargando(false);
+            });
+
+        obtenerUbicacionesNegocios(id)
+            .then((ubicaciones) => {
+                if (activo) setUbicacion(ubicaciones?.[0] ?? null);
+            })
+            .catch(() => {
+                if (activo) setUbicacion(null);
             });
 
         return () => {
@@ -56,7 +54,7 @@ export default function Negocio() {
     useEffect(() => {
         let activo = true;
 
-        obtenerProductos(3)
+        obtenerProductosPorNegocio(id)
             .then((data) => {
                 if (activo) setProductos(data);
             })
@@ -67,7 +65,7 @@ export default function Negocio() {
         return () => {
             activo = false;
         };
-    }, []);
+    }, [id]);
 
     if (cargando) {
         return (

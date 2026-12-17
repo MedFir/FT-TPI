@@ -171,3 +171,8 @@
     font-weight: 700;
     cursor: pointer;
 }
+
+.lista-carrito-pie button:disabled {
+    background-color: #b5b5b5;
+    cursor: not-allowed;
+}

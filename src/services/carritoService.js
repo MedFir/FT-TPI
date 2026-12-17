@@ -20,7 +20,8 @@ export function obtenerCarritos() {
 
     const carritos = JSON.parse(guardados)
     if (!Array.isArray(carritos)) {
-        throw new Error('Los datos guardados de los carritos no son válidos.')
+        console.error('Los datos guardados de los carritos no son válidos.')
+        return []
     }
 
     return carritos
@@ -128,44 +129,10 @@ export function eliminarCarrito(carritoId) {
 
 
 
-//PROCESO DE COMPRA DE CARRITO: (hardcodeado/simulado)
-
-export const ESTADOS_ENVIO = ['esperando_confirmacion', 'confirmado', 'en_camino', 'entregado']
-//Avanza el estado del pedido despues del pago. Si no se inicio, se inicia
-export function avanzarEstadoEnvio(carritoId) {
-    const carritos = obtenerCarritos()
-    const carrito = carritos.find((item) => item.id === carritoId)
-    if (!carrito || carrito.estado !== 'enviado') {
-        console.error('No se encontró un pedido en proceso de envío.')
-        return null
-    }
-    //Obtengo el estado del envio, si no existe se inicia
-    const estadoActual = carrito.estadoEnvio ?? ESTADOS_ENVIO[0]
-    //Obtengo el indice del estado (0,1,2,3)
-    const indiceActual = ESTADOS_ENVIO.indexOf(estadoActual)
-
-
-    if (indiceActual < 0) {
-        console.error(`Estado de envío desconocido: ${estadoActual}`)
-        return null
-    }
-    if (indiceActual < ESTADOS_ENVIO.length - 1) {
-        carrito.estadoEnvio = ESTADOS_ENVIO[indiceActual + 1]
-        guardarCarritos(carritos)
-    }
-
-    return carrito
-}
-//Simulacion del pago
-export function simularPago(carritoId, tarjeta, direccion) {
+export function marcarCarritoComoEnviado(carritoId, pedidoId, tarjeta, direccion) {
     const carritos = obtenerCarritos()
     const carrito = carritos.find((item) => item.id === carritoId)
     if (!carrito || carrito.estado !== 'local') {
-        console.error('El carrito ya no está disponible para pagar.')
-        return false
-    }
-    if (!tarjeta || !direccion) {
-        console.error('Selecciona un método de pago y una dirección para continuar.')
         return false
     }
 
@@ -178,10 +145,9 @@ export function simularPago(carritoId, tarjeta, direccion) {
             ultimos_digitos: tarjeta.ultimos_digitos,
         }
     carrito.direccion = direccion
-
+    carrito.pedidoId = pedidoId
     carrito.estado = 'enviado'
     carrito.estadoPago = 'aprobado'
-    carrito.estadoEnvio = ESTADOS_ENVIO[0]
     guardarCarritos(carritos)
     return true
 }

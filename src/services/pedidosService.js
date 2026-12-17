@@ -1,169 +1,113 @@
-const pedidos = [
-    {
-        id_pedido: 1,
-        created_at: '2026-10-04T12:00:00',
-        negocio_nombre: 'Grido Helados',
-        negocio_icono: '🏪',
-        direccion: 'Casa',
-        direccion_detalle: 'Int. Miguel Torelli 6711',
-        ciudad: 'Ushuaia',
-        provincia: 'Tierra del Fuego',
-        metodo_pago_alias: 'Uala',
-        metodo_pago_resumen: 'MasterCard',
-        metodo_pago_digitos: '1556',
-        costo_envio: 7700,
-        productos: [
-            {
-                id: 1,
-                nombre: 'Heladooo 1/2 Kg',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Helado artesanal de crema, ideal para compartir.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍦',
-                eliminado: false,
-                cantidad: 1,
-                precio: 17000,
-            },
-        ],
-    },
-    {
-        id_pedido: 2,
-        created_at: '2026-12-05T12:00:00',
-        negocio_nombre: 'Grido Helados',
-        negocio_icono: '🏪',
-        direccion: 'Casa',
-        direccion_detalle: 'Int. Miguel Torelli 6711',
-        ciudad: 'Ushuaia',
-        provincia: 'Tierra del Fuego',
-        metodo_pago_alias: 'Uala',
-        metodo_pago_resumen: 'MasterCard',
-        metodo_pago_digitos: '1556',
-        costo_envio: 7700,
-        productos: [
-            {
-                id: 2,
-                nombre: 'Cucurucho',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Cucurucho de helado.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍦',
-                eliminado: false,
-                cantidad: 1,
-                precio: 14000,
-            },
-            {
-                id: 3,
-                nombre: 'Palito bombón',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Palito helado cubierto de chocolate.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍫',
-                eliminado: false,
-                cantidad: 1,
-                precio: 16000,
-            },
-            {
-                id: 4,
-                nombre: 'Bombón suizo',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Bombón helado con cobertura de chocolate.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍨',
-                eliminado: false,
-                cantidad: 1,
-                precio: 18000,
-            },
-            {
-                id: 5,
-                nombre: 'Pote 1/4 kg',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Pote de helado de un cuarto de kilo.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍧',
-                eliminado: false,
-                cantidad: 1,
-                precio: 20000,
-            },
-        ],
-    },
-    {
-        id_pedido: 3,
-        created_at: '2026-12-05T12:00:00',
-        negocio_nombre: 'Grido Helados',
-        negocio_icono: '🏪',
-        direccion: 'Casa',
-        direccion_detalle: 'Int. Miguel Torelli 6711',
-        ciudad: 'Ushuaia',
-        provincia: 'Tierra del Fuego',
-        metodo_pago_alias: 'Uala',
-        metodo_pago_resumen: 'MasterCard',
-        metodo_pago_digitos: '1556',
-        costo_envio: 7700,
-        productos: [
-            {
-                id: 6,
-                nombre: 'Torta helada',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Torta helada para compartir.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍰',
-                eliminado: false,
-                cantidad: 1,
-                precio: 22000,
-            },
-            {
-                id: 7,
-                nombre: 'Milkshake',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Milkshake de helado.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🥤',
-                eliminado: false,
-                cantidad: 1,
-                precio: 17000,
-            },
-            {
-                id: 8,
-                nombre: 'Paleta frutal',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Paleta helada frutal.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍓',
-                eliminado: false,
-                cantidad: 1,
-                precio: 12000,
-            },
-            {
-                id: 9,
-                nombre: 'Almendrado',
-                puntuacion_media: 4.9,
-                esta_disponible: true,
-                descripcion: 'Helado almendrado.',
-                categoria_id: 1,
-                negocio_id: 'Grido Helados',
-                icono: '🍦',
-                eliminado: false,
-                cantidad: 1,
-                precio: 17000,
-            },
-        ],
-    },
-]
+import { API_URL, getAuthHeaders } from './api.js'
 
-export default pedidos
+// ==================== FUNCIONES PARA EL CLIENTE ====================
+
+// Crea un nuevo pedido para un negocio con los productos del carrito
+export async function crearPedido(negocioId, productos) {
+    const res = await fetch(`${API_URL}/pedidos`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            ...getAuthHeaders(),
+        },
+        body: JSON.stringify({
+            negocio_id: Number(negocioId),
+            productos: productos.map((p) => ({
+                producto_id: Number(p.id ?? p.producto_id),
+                cantidad: Number(p.cantidad),
+            })),
+        }),
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al crear el pedido')
+        return null
+    }
+    return data
+}
+
+// Obtiene un pedido por su ID para consultar su estado actual
+export async function obtenerPedidoPorId(pedidoId) {
+    const res = await fetch(`${API_URL}/pedidos/${pedidoId}`, {
+        headers: {
+            ...getAuthHeaders(),
+        },
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al obtener el pedido')
+        return null
+    }
+    return data
+}
+
+// Obtiene el historial de pedidos del cliente autenticado
+export async function obtenerMisPedidos() {
+    const res = await fetch(`${API_URL}/pedidos/mis-pedidos`, {
+        headers: {
+            ...getAuthHeaders(),
+        },
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al obtener tus pedidos')
+        return []
+    }
+    return data
+}
+
+// ==================== FUNCIONES PARA NEGOCIO / OTROS ROLES ====================
+
+// Obtiene los pedidos paginados de un negocio con sus detalles
+export async function obtenerPedidosNegocio(negocioId, pagina = 1, limit = 50) {
+    const params = new URLSearchParams({
+        negocio_id: String(negocioId),
+        pagina: String(pagina),
+        limit: String(limit),
+    })
+    const res = await fetch(`${API_URL}/pedidos/paginar?${params.toString()}`, {
+        headers: {
+            ...getAuthHeaders(),
+        },
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al obtener los pedidos')
+        return { data: [] }
+    }
+    return data
+}
+
+// Actualiza el estado de un pedido (por ejemplo: preparando o completado)
+export async function actualizarEstadoPedido(pedidoId, estado) {
+    const res = await fetch(`${API_URL}/pedidos/${pedidoId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            ...getAuthHeaders(),
+        },
+        body: JSON.stringify({ estado }),
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al actualizar el estado del pedido')
+        return null
+    }
+    return data
+}
+
+// Rechaza o elimina (baja lógica) un pedido
+export async function rechazarPedido(pedidoId) {
+    const res = await fetch(`${API_URL}/pedidos/${pedidoId}`, {
+        method: 'DELETE',
+        headers: {
+            ...getAuthHeaders(),
+        },
+    })
+    const data = await res.json()
+    if (!res.ok) {
+        console.error(data.error || 'Error al rechazar el pedido')
+        return null
+    }
+    return data
+}

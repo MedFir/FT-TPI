@@ -1,0 +1,244 @@
+.administrar-pedidos {
+    flex: 1;
+    padding: 32px 40px;
+    background-color: #ffeaea;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.administrar-pedidos__titulo {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.administrar-pedidos__controles {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.administrar-pedidos__autoaceptar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #2b2b2b;
+}
+
+.switch-btn {
+    width: 56px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background-color: #d9d9d9;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.switch-btn--activo {
+    background-color: #f45b5b;
+}
+
+.switch-btn__thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ff2b2b;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(2px);
+    transition: transform 0.2s ease;
+}
+
+.switch-btn--activo .switch-btn__thumb {
+    transform: translateX(30px);
+}
+
+.tiempo-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #333333;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tiempo-pill__icono {
+    color: #ff3b3b;
+    font-size: 15px;
+}
+
+.tiempo-pill__input {
+    width: 40px;
+    border: none;
+    border-bottom: 1px solid #333333;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    background: transparent;
+    outline: none;
+}
+
+.administrar-pedidos__estado {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 14px;
+}
+
+.administrar-pedidos__estado--error {
+    background-color: #ffd6d6;
+    color: #a10000;
+}
+
+.administrar-pedidos__columnas {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    gap: 24px;
+    flex: 1;
+    align-items: start;
+}
+
+.administrar-pedidos__divisor {
+    width: 2px;
+    height: 100%;
+    min-height: 400px;
+    background-color: #6b6b6b;
+    border-radius: 2px;
+}
+
+.columna-pedidos__titulo {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.columna-pedidos__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.columna-pedidos__vacio {
+    color: #666666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.pedido-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pedido-card__header {
+    padding: 10px 12px 6px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.pedido-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.pedido-card__id {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.pedido-card__hora {
+    font-size: 12px;
+    color: #666666;
+}
+
+.pedido-card__cliente {
+    font-size: 12px;
+    color: #333333;
+}
+
+.pedido-card__items {
+    list-style: disc;
+    margin: 0;
+    padding: 8px 12px 8px 26px;
+    font-size: 12px;
+    color: #2b2b2b;
+    border-bottom: 1px solid #eeeeee;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pedido-card__total {
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.pedido-card__btn {
+    border: none;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.15s ease;
+}
+
+.pedido-card__btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.pedido-card__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pedido-card__btn--aceptar {
+    background-color: #e6b800;
+}
+
+.pedido-card__btn--entregar {
+    background-color: #28c744;
+}
+
+@media (max-width: 900px) {
+    .administrar-pedidos__columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .administrar-pedidos__divisor {
+        width: 100%;
+        height: 2px;
+        min-height: 2px;
+    }
+}

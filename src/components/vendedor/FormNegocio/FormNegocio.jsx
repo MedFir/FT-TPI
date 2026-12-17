@@ -89,10 +89,11 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                 }
 
                 const horariosActivos = (negocio.horarios ?? []).filter((h) => h.activo)
-                if (horariosActivos.length > 0) {
-                    setDiasActivos(horariosActivos.map((h) => h.dia))
-                    setHoraApertura(formatearHoraInput(horariosActivos[0].horario_apertura))
-                    setHoraClausura(formatearHoraInput(horariosActivos[0].horario_clausura))
+                setDiasActivos(horariosActivos.map((h) => h.dia))
+                const horarioReferencia = horariosActivos[0] ?? negocio.horarios?.[0]
+                if (horarioReferencia) {
+                    setHoraApertura(formatearHoraInput(horarioReferencia.horario_apertura))
+                    setHoraClausura(formatearHoraInput(horarioReferencia.horario_clausura))
                 }
             } catch (err) {
                 if (activo) {

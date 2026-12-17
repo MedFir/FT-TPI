@@ -32,3 +32,47 @@ export function getProductoById(id) {
       throw error;
     });
 }
+
+export function obtenerProductosPorNegocio(negocioId) {
+  return axios
+    .get(`${API_URL}/productos`, {
+      headers: getAuthHeaders(),
+      params: { negocio_id: negocioId },
+    })
+    .then((resp) =>
+      resp.data
+        .filter((p) => Number(p.negocio_id) === Number(negocioId))
+        .map((producto) => ({
+          ...producto,
+          imagen_url: getUploadImageUrl(producto.imagen_url),
+        }))
+    );
+}
+
+export function crearProducto(formData) {
+  return axios
+    .post(`${API_URL}/productos`, formData, {
+      headers: {
+        ...getAuthHeaders(),
+      },
+    })
+    .then((resp) => resp.data);
+}
+
+export function actualizarProducto(id, formData) {
+  return axios
+    .put(`${API_URL}/productos/${id}`, formData, {
+      headers: {
+        ...getAuthHeaders(),
+      },
+    })
+    .then((resp) => resp.data);
+}
+
+export function eliminarProducto(id) {
+  return axios
+    .delete(`${API_URL}/productos/${id}`, {
+      headers: getAuthHeaders(),
+    })
+    .then((resp) => resp.data);
+}
