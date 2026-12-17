@@ -7,7 +7,7 @@ const puntuaciones = [1, 2, 3, 4, 5]
 
 export default function FormularioResenaProducto({ productoId, onResenaCreada }) {
     const usuario = obtenerUsuario()
-    const [abierto, setAbierto] = useState(true)
+    const [abierto, setAbierto] = useState(false)
     const [texto, setTexto] = useState('')
     const [puntuacion, setPuntuacion] = useState(0)
     const [imagen, setImagen] = useState(null)
@@ -104,10 +104,6 @@ export default function FormularioResenaProducto({ productoId, onResenaCreada })
     return (
         <form className="formulario-resena-producto" onSubmit={enviarResena}>
             <h2>¿Quieres escribir una reseña de un producto?</h2>
-            <p className="formulario-resena-producto-verificado">
-                ¡Eres un comprador verificado de este producto!
-            </p>
-
             {previewUrl && (
                 <img className="formulario-resena-producto-preview" src={previewUrl} alt="" />
             )}

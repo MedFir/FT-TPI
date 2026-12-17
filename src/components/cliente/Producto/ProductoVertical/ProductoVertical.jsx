@@ -3,7 +3,7 @@ import { useLocation } from 'wouter'
 import { useState } from 'react'
 import { agregarProductoAlCarrito } from '../../../../services/carritoService.js'
 
-export default function ProductoVertical({producto}){
+export default function ProductoVertical({ producto }) {
     const [, setLocation] = useLocation()
     const [agregado, setAgregado] = useState(false)
 
@@ -28,7 +28,9 @@ export default function ProductoVertical({producto}){
                 <span className="ProductoVerticalPrecio">${producto.precio}</span>
                 <div className={producto.esta_disponible ? 'EstaDisponible EstaDisponible--activo' : 'EstaDisponible EstaDisponible--inactivo'}>
                     <div className="EstaDisponibleIndicador"></div>
-                    <p className="EstaDisponibleTexto">Disponible</p>
+                    <p className="EstaDisponibleTexto">
+                        {producto.esta_disponible ? 'Disponible' : 'No disponible'}
+                    </p>
                 </div>
                 <button type="button" onClick={agregar}>{agregado ? 'Agregado' : '+ Agregar'}</button>
             </div>
