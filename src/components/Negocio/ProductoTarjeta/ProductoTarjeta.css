@@ -1,0 +1,135 @@
+.negocio-producto-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.negocio-producto-card--seleccionado {
+    border-color: #2f80ed;
+    box-shadow: 0 4px 12px rgba(47, 128, 237, 0.2);
+}
+
+.negocio-producto-card__img-wrap {
+    width: 82px;
+    min-width: 82px;
+    height: 92px;
+    border-radius: 10px;
+    background-color: #faecea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.negocio-producto-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.negocio-producto-card__placeholder {
+    font-size: 32px;
+}
+
+.negocio-producto-card__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
+}
+
+.negocio-producto-card__nombre {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f1f1f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.negocio-producto-card__categoria {
+    font-size: 11px;
+    color: #888888;
+}
+
+.negocio-producto-card__rating {
+    font-size: 11px;
+    font-weight: 600;
+    color: #d4a017;
+}
+
+.negocio-producto-card__estado {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.negocio-producto-card__estado--ok {
+    color: #28a745;
+}
+
+.negocio-producto-card__estado--no {
+    color: #dc3545;
+}
+
+.negocio-producto-card__punto {
+    font-size: 9px;
+}
+
+.negocio-producto-card__precio {
+    font-size: 16px;
+    font-weight: 800;
+    color: #e62e3d;
+}
+
+.negocio-producto-card__acciones {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.negocio-producto-card__icon-btn {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.negocio-producto-card__icon-btn:hover {
+    background-color: #f3f3f3;
+}
+
+.negocio-producto-card__icon-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: brightness(0);
+    opacity: 0.75;
+}
+
+.negocio-producto-card__icon-btn--editar img {
+    transform: scale(1.70);
+}
+
+.negocio-producto-card__icon-btn--delete {
+    font-size: 15px;
+    color: #999999;
+}

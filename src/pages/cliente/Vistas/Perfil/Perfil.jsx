@@ -13,8 +13,10 @@ import { useEffect, useState } from 'react'
 export default function Perfil() {
     // guarda la lista de direcciones reales del usuario
     const [direcciones, setDirecciones] = useState([])
+    const [cargandoDirecciones, setCargandoDirecciones] = useState(true)
     // guarda la lista de tarjetas reales del usuario
     const [tarjetas, setTarjetas] = useState([])
+    const [cargandoTarjetas, setCargandoTarjetas] = useState(true)
 
     // obtiene la direccion seleccionada o la primera de la lista
     const direccionSeleccionada = direcciones.find((direccion) => direccion.seleccionada) ?? direcciones[0]
@@ -35,6 +37,7 @@ export default function Perfil() {
 
     // consulta y actualiza el listado de ubicaciones del usuario
     function cargarDirecciones() {
+        setCargandoDirecciones(true)
         obtenerUbicaciones()
             .then((data) => {
                 setDirecciones(data)
@@ -42,15 +45,22 @@ export default function Perfil() {
             .catch(() => {
                 setDirecciones([])
             })
+            .finally(() => {
+                setCargandoDirecciones(false)
+            })
     }
     // consulta y actualiza el listado de tarjetas del usuario
     function cargarTarjetas() {
+        setCargandoTarjetas(true)
         obtenerTarjetas()
             .then((data) => {
                 setTarjetas(data)
             })
             .catch(() => {
                 setTarjetas([])
+            })
+            .finally(() => {
+                setCargandoTarjetas(false)
             })
     }
 
@@ -238,7 +248,9 @@ export default function Perfil() {
                         />
                     </div>
                 )}
-                {tarjetas.length > 0 ? (
+                {cargandoTarjetas ? (
+                    <p className="PerfilMetodosPagoVacios">Cargando métodos de pago...</p>
+                ) : tarjetas.length > 0 ? (
                     <div className="PerfilMetodosPagoLista">
                         {tarjetas.map((tarjeta) => (
                             <MetodoPago
@@ -290,7 +302,9 @@ export default function Perfil() {
                 </div>
 
                 {/* renderiza la direccion seleccionada y el resto de direcciones */}
-                {direccionSeleccionada ? (
+                {cargandoDirecciones ? (
+                    <p className="PerfilDireccionesVacias">Cargando direcciones...</p>
+                ) : direccionSeleccionada ? (
                     <div>
                         <Direccion
                             direccion={direccionSeleccionada}

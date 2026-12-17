@@ -11,9 +11,12 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
     const [pagina, setPagina] = useState(1)
     const [totalResenas, setTotalResenas] = useState(0)
     const [imagenModal, setImagenModal] = useState(null)
+    const [cargando, setCargando] = useState(true)
+    const [cargandoMas, setCargandoMas] = useState(false)
 
     useEffect(() => {
         let activo = true
+        setCargando(true)
 
         // Cargo la primera página de 3 reseñas (solo las del producto recibido o de cualquier producto)
         obtenerResenas(productoId, 1, RESENAS_POR_PAGINA)
@@ -27,6 +30,9 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
             .catch((error) => {
                 console.error('Error al cargar reseñas:', error)
             })
+            .finally(() => {
+                if (activo) setCargando(false)
+            })
 
         return () => {
             activo = false
@@ -39,6 +45,7 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
     // Pido a la API la siguiente página de 3 reseñas y la agrego al listado
     const verMas = () => {
         const siguientePagina = pagina + 1
+        setCargandoMas(true)
 
         obtenerResenas(productoId, siguientePagina, RESENAS_POR_PAGINA)
             .then((resp) => {
@@ -48,6 +55,9 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
             })
             .catch((error) => {
                 console.error('Error al cargar más reseñas:', error)
+            })
+            .finally(() => {
+                setCargandoMas(false)
             })
     }
 
@@ -62,7 +72,9 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
             <h2 className="ResenasListadorTitulo">Reseñas que importan</h2>
 
             {/* Lista de reseñas */}
-            {resenas.length > 0 ? (
+            {cargando ? (
+                <p className="ResenasListadorVacio">Cargando reseñas...</p>
+            ) : resenas.length > 0 ? (
                 <div className="ResenasListadorLista">
                     {resenas.map((resena) => (
                         <Resena
@@ -93,8 +105,9 @@ export default function ResenasListador({ productoId, recargar = 0 }) {
                             type="button"
                             className="ResenasListadorBoton"
                             onClick={verMas}
+                            disabled={cargandoMas}
                         >
-                            Ver más
+                            {cargandoMas ? 'Cargando...' : 'Ver más'}
                         </button>
                     )}
                 </div>

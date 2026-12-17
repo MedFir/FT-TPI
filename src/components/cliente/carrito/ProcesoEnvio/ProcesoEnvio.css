@@ -187,3 +187,10 @@
     font-weight: 700;
     text-decoration: underline;
 }
+
+.carrito-paso-rechazado .carrito-paso-circulo {
+    background-color: #ff2b3d;
+    border-color: #d9d9d9;
+    color: #ffffff;
+    font-weight: 700;
+}

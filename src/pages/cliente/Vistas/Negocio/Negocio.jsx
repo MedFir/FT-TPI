@@ -1,6 +1,6 @@
 import './Negocio.css'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
-import { obtenerProductos } from "../../../../services/productosService.js";
+import { obtenerProductosPorNegocio } from "../../../../services/productosService.js";
 import { getNegocioById, negocioEstaAbierto } from '../../../../services/negociosService.js';
 import { useParams } from 'wouter';
 import { useState, useEffect } from 'react';
@@ -18,11 +18,13 @@ const DIAS_TABLA = [
 export default function Negocio() {
     const { id } = useParams();
     const [negocio, setNegocio] = useState(null);
+    const [cargando, setCargando] = useState(true);
     const [ubicacion, setUbicacion] = useState(null);
     const [productos, setProductos] = useState([]);
 
     useEffect(() => {
         let activo = true;
+        setCargando(true);
 
         //Ejecutola obtención del negocio
         getNegocioById(id)
@@ -44,12 +46,11 @@ export default function Negocio() {
             })
             .catch((error) => {
                 console.error("Error al cargar el negocio:", error);
-                if (activo) {
-                    setNegocio(null);
-                    setUbicacion(null);
-                }
+                if (activo) setNegocio(null);
+            })
+            .finally(() => {
+                if (activo) setCargando(false);
             });
-
         return () => {
             activo = false;
         };
@@ -58,7 +59,7 @@ export default function Negocio() {
     useEffect(() => {
         let activo = true;
 
-        obtenerProductos(3)
+        obtenerProductosPorNegocio(id)
             .then((data) => {
                 if (activo) setProductos(data);
             })
@@ -69,7 +70,17 @@ export default function Negocio() {
         return () => {
             activo = false;
         };
-    }, []);
+    }, [id]);
+
+    if (cargando) {
+        return (
+            <div className='negocioCliente'>
+                <div className="negocioNoEncontrado">
+                    <p>Cargando negocio...</p>
+                </div>
+            </div>
+        );
+    }
 
     if (!negocio) {
         return (

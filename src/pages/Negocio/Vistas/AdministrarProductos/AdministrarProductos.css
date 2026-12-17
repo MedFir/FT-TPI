@@ -1,0 +1,214 @@
+.administrar-productos {
+    flex: 1;
+    padding: 28px 36px;
+    background-color: #ffeaea;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.administrar-productos__filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.administrar-productos__buscador {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    border-radius: 999px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.administrar-productos__buscador input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+.administrar-productos__filtro-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.administrar-productos__filtro-grupo span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.administrar-productos__select {
+    border: none;
+    border-radius: 999px;
+    background-color: #ffffff;
+    padding: 9px 14px;
+    font-size: 13px;
+    color: #333333;
+    outline: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.administrar-productos__rango {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.administrar-productos__rango input {
+    width: 78px;
+    border: none;
+    border-radius: 999px;
+    background-color: #ffffff;
+    padding: 9px 12px;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.administrar-productos__estado {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333333;
+}
+
+.administrar-productos__estado--error {
+    background-color: #ffd6d6;
+    color: #a10000;
+}
+
+.administrar-productos__contenido {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.administrar-productos__grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 240px);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.agregar-producto-card {
+    border: 1.5px solid #f08a93;
+    border-radius: 14px;
+    background-color: #ffe3e6;
+    min-height: 116px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #e62e3d;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.agregar-producto-card:hover {
+    background-color: #ffd6da;
+}
+
+.agregar-producto-card__mas {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.agregar-producto-card__texto {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.administrar-productos__panel-form {
+    width: 310px;
+    min-width: 310px;
+    position: sticky;
+    top: 20px;
+}
+
+@media (max-width: 1000px) {
+    .administrar-productos__contenido--con-form {
+        flex-direction: column;
+    }
+
+    .administrar-productos__panel-form {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.modal-confirmacion-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-confirmacion {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-confirmacion h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1f1f1f;
+}
+
+.modal-confirmacion p {
+    margin: 0;
+    font-size: 14px;
+    color: #555555;
+}
+
+.modal-confirmacion__acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.modal-confirmacion__btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-confirmacion__btn--cancelar {
+    background-color: #ebebeb;
+    color: #333333;
+}
+
+.modal-confirmacion__btn--confirmar {
+    background-color: #ff1e1e;
+    color: #ffffff;
+}

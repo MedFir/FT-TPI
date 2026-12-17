@@ -1,4 +1,5 @@
 import './DetallePedido.css'
+import { getUploadImageUrl } from '../../../../services/api.js'
 import ProductoPedidoDetalle from '../ProductoPedidoDetalle/ProductoPedidoDetalle.jsx'
 
 const formatoFecha = new Intl.DateTimeFormat('es-AR', {
@@ -10,11 +11,10 @@ const formatoFecha = new Intl.DateTimeFormat('es-AR', {
 const formatoPrecio = new Intl.NumberFormat('es-AR')
 
 export default function DetallePedido({ pedido, onVolver }) {
-    const subtotalProductos = pedido.productos.reduce(
-        (subtotal, producto) => subtotal + producto.precio * producto.cantidad,
+    const total = (pedido.detalles || []).reduce(
+        (subtotal, item) => subtotal + Number(item.precio_unitario) * Number(item.cantidad),
         0,
     )
-    const total = subtotalProductos + pedido.costo_envio
 
     return (
         <div className="DetallePedido">
@@ -32,7 +32,11 @@ export default function DetallePedido({ pedido, onVolver }) {
             <div className="DetallePedidoTarjeta">
                 <div className="DetallePedidoNegocio">
                     <span className="DetallePedidoNegocioIcono">
-                        {pedido.negocio_icono}
+                        <img
+                            className="DetallePedidoNegocioImg"
+                            src={getUploadImageUrl(pedido.negocio_imagen)}
+                            alt={pedido.negocio_nombre}
+                        />
                     </span>
                     <span>{pedido.negocio_nombre}</span>
                 </div>
@@ -42,47 +46,56 @@ export default function DetallePedido({ pedido, onVolver }) {
                         <strong>Fecha:</strong>{' '}
                         {formatoFecha.format(new Date(pedido.created_at)).replace(',', '')}
                     </p>
-                    <p>
-                        <strong>Dirección:</strong>
-                        <br />
-                        “{pedido.direccion}” - {pedido.direccion_detalle}
-                    </p>
-                    <p>
-                        <strong>Ciudad:</strong>
-                        <br />
-                        {pedido.ciudad}
-                    </p>
-                    <p>
-                        <strong>Provincia:</strong>
-                        <br />
-                        {pedido.provincia}
-                    </p>
+                    {pedido.estado && (
+                        <p>
+                            <strong>Estado:</strong> {pedido.estado}
+                        </p>
+                    )}
+                    {pedido.direccion && (
+                        <p>
+                            <strong>Dirección:</strong>
+                            <br />
+                            “{pedido.direccion}” - {pedido.direccion_detalle}
+                        </p>
+                    )}
+                    {pedido.ciudad && (
+                        <p>
+                            <strong>Ciudad:</strong>
+                            <br />
+                            {pedido.ciudad}
+                        </p>
+                    )}
+                    {pedido.provincia && (
+                        <p>
+                            <strong>Provincia:</strong>
+                            <br />
+                            {pedido.provincia}
+                        </p>
+                    )}
                 </div>
 
-                <div className="DetallePedidoPago">
-                    <p>
-                        <strong>Método de pago:</strong>
-                    </p>
-                    <p>
-                        “{pedido.metodo_pago_alias}” - {pedido.metodo_pago_resumen} terminada en{' '}
-                        {pedido.metodo_pago_digitos}
-                    </p>
-                </div>
+                {pedido.metodo_pago_alias && (
+                    <div className="DetallePedidoPago">
+                        <p>
+                            <strong>Método de pago:</strong>
+                        </p>
+                        <p>
+                            “{pedido.metodo_pago_alias}” - {pedido.metodo_pago_resumen} terminada en{' '}
+                            {pedido.metodo_pago_digitos}
+                        </p>
+                    </div>
+                )}
 
                 <div className="DetallePedidoProductos">
                     <h2>Productos comprados:</h2>
                     <div className="DetallePedidoListaProductos">
-                        {pedido.productos.map((producto) => (
-                            <ProductoPedidoDetalle key={producto.id} producto={producto} />
+                        {(pedido.detalles || []).map((item) => (
+                            <ProductoPedidoDetalle key={item.id} producto={item} />
                         ))}
                     </div>
                 </div>
 
                 <div className="DetallePedidoTotales">
-                    <p>
-                        <span>Costo de envío:</span>
-                        <strong>$ {formatoPrecio.format(pedido.costo_envio)}</strong>
-                    </p>
                     <p className="DetallePedido-Total">
                         <span>Total:</span>
                         <strong>$ {formatoPrecio.format(total)}</strong>

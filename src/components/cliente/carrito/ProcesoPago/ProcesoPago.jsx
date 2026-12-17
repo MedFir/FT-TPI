@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
 import { obtenerTarjetas } from '../../../../services/tarjetasService.js'
 import { obtenerUbicaciones, guardarUbicacionSeleccionada } from '../../../../services/direccionesService.js'
-import { obtenerCarrito, obtenerSubtotal, simularPago } from '../../../../services/carritoService.js'
+import { obtenerCarrito, obtenerSubtotal, marcarCarritoComoEnviado } from '../../../../services/carritoService.js'
+import { crearPedido } from '../../../../services/pedidosService.js'
 
 // arma el texto legible de cada direccion para el selector
 function etiquetaDireccion(direccion) {
@@ -29,6 +30,8 @@ export default function PagoCarrito() {
     const [direcciones, setDirecciones] = useState([])
     const [tarjetaId, setTarjetaId] = useState('efectivo')
     const [direccionId, setDireccionId] = useState('')
+    const [enviando, setEnviando] = useState(false)
+    const [errorPago, setErrorPago] = useState('')
 
     // carga las ubicaciones y tarjetas del usuario y deja seleccionada la activa
     useEffect(() => {
@@ -99,17 +102,31 @@ export default function PagoCarrito() {
         )
     }
 
-    // procesa el formulario para confirmar el pago del carrito
-    function confirmarPago(event) {
+    // procesa el formulario para confirmar el pago del carrito y crear el pedido en el backend
+    async function confirmarPago(event) {
         event.preventDefault()
+        setErrorPago('')
 
         const tarjeta = String(tarjetaId) === 'efectivo'
             ? { id: 'efectivo', alias: 'Efectivo' }
             : tarjetas.find((opcion) => String(opcion.id) === String(tarjetaId))
 
         const direccion = direcciones.find((opcion) => String(opcion.id) === String(direccionId))
-        simularPago(carrito.id, tarjeta, direccion)
-        setLocation(`/carrito/${carrito.id}/envio`)
+        if (!tarjeta || !direccion) {
+            setErrorPago('Selecciona un método de pago y una dirección para continuar.')
+            return
+        }
+
+        try {
+            setEnviando(true)
+            const respuesta = await crearPedido(carrito.negocioId, carrito.productos)
+            marcarCarritoComoEnviado(carrito.id, respuesta.id, tarjeta, direccion)
+            setLocation(`/carrito/${carrito.id}/envio`)
+        } catch (err) {
+            setErrorPago(err.message || 'No se pudo procesar el pedido.')
+        } finally {
+            setEnviando(false)
+        }
     }
 
     return (
@@ -176,8 +193,13 @@ export default function PagoCarrito() {
                             <span>Total:</span>
                             <strong>${obtenerSubtotal(carrito)}</strong>
                         </p>
-                        <button className="carrito-boton-principal" type="submit" disabled={direcciones.length === 0}>
-                            Confirmar pago
+                        {errorPago && (
+                            <p className="pago-aviso-perfil" style={{ color: '#c81e1e', marginBottom: '8px' }}>
+                                {errorPago}
+                            </p>
+                        )}
+                        <button className="carrito-boton-principal" type="submit" disabled={direcciones.length === 0 || enviando}>
+                            {enviando ? 'Procesando...' : 'Confirmar pago'}
                         </button>
                     </div>
                 </form>

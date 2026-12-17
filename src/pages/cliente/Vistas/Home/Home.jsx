@@ -16,30 +16,49 @@ export default function Home() {
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
     const [categorias, setCategorias] = useState([])
+    const [cargandoProductos, setCargandoProductos] = useState(true)
+    const [cargandoNegocios, setCargandoNegocios] = useState(true)
+    const [cargandoCategorias, setCargandoCategorias] = useState(true)
 
     useEffect(() => {
+        let activo = true
+
         obtenerProductos(4)
             .then((data) => {
-                setProductos(data)
+                if (activo) setProductos(data)
             })
             .catch((error) => {
                 console.error("Error al cargar productos en Home:", error)
             })
+            .finally(() => {
+                if (activo) setCargandoProductos(false)
+            })
 
         obtenerNegocios(3)
             .then((data) => {
-                setNegocios(data)
+                if (activo) setNegocios(data)
             })
             .catch((error) => {
                 console.error("Error al cargar negocios en Home:", error)
             })
+            .finally(() => {
+                if (activo) setCargandoNegocios(false)
+            })
+
         obtenerCategorias(1, 5)
             .then((data) => {
-                setCategorias(data.data || [])
+                if (activo) setCategorias(data.data || [])
             })
             .catch((error) => {
                 console.error("Error al cargar categorias en Home:", error)
             })
+            .finally(() => {
+                if (activo) setCargandoCategorias(false)
+            })
+
+        return () => {
+            activo = false
+        }
     }, [])
 
     const primerosProductos = productos.slice(0, 3)
@@ -48,34 +67,50 @@ export default function Home() {
 
         <h2>Categorias</h2>
         <div className='CategoriasLista'>
-            {categorias.map((categoria) => (
-                <TargetaCategorias key={categoria.id} categoria={categoria} />
-            ))}
+            {cargandoCategorias ? (
+                <p className="home-estado-carga">Cargando categorías...</p>
+            ) : (
+                categorias.map((categoria) => (
+                    <TargetaCategorias key={categoria.id} categoria={categoria} />
+                ))
+            )}
         </div>
 
         <h2>Productos destacados</h2>
         <div className='ProductosDestacados'>
-            {primerosProductos.map((producto) => (
-                <ProductoVertical key={producto.id} producto={producto} />
-            ))}
+            {cargandoProductos ? (
+                <p className="home-estado-carga">Cargando productos...</p>
+            ) : (
+                primerosProductos.map((producto) => (
+                    <ProductoVertical key={producto.id} producto={producto} />
+                ))
+            )}
         </div>
 
         <ResenasListador />
 
         <h2>Negocios destacados</h2>
         <div className="NegociosLista">
-            {negocios.map((negocio) => (
-                <NegocioRectangular key={negocio.id} negocio={negocio} />
-            ))}
+            {cargandoNegocios ? (
+                <p className="home-estado-carga">Cargando negocios...</p>
+            ) : (
+                negocios.map((negocio) => (
+                    <NegocioRectangular key={negocio.id} negocio={negocio} />
+                ))
+            )}
         </div>
 
         <h2>Para vos</h2>
         <h3 className="home-recomendados-titulo" style={{color: "#77706C"}}>Recomendados segun tus gustos</h3>
 
         <div className="ListaParaVos">
-            {productos.map((producto) => (
-                <TargetaProductosRectangular key={producto.id} producto={producto} />
-            ))}
+            {cargandoProductos ? (
+                <p className="home-estado-carga">Cargando productos...</p>
+            ) : (
+                productos.map((producto) => (
+                    <TargetaProductosRectangular key={producto.id} producto={producto} />
+                ))
+            )}
         </div>
     </div>
 }

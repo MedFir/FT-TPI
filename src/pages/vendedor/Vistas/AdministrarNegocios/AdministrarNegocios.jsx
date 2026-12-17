@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'wouter'
 import { obtenerUsuarioActual } from '../../../../services/authService'
 import { obtenerNegocios } from '../../../../services/negociosService'
-import NegocioVendedor, { formatearDireccionNegocio } from '../../../../components/vendedor/NegocioVendedor/NegocioVendedor'
+import NegocioMiembrosComerciales, { formatearDireccionNegocio } from '../../../../components/Negocio/NegocioMiembrosComerciales/NegocioMiembrosComerciales'
 import './AdministrarNegocios.css'
 
 export default function AdministrarNegocios() {
@@ -13,8 +13,6 @@ export default function AdministrarNegocios() {
     const [error, setError] = useState('')
 
     useEffect(() => {
-        let activo = true
-
         async function cargarNegociosDelVendedor() {
             try {
                 setCargando(true)
@@ -22,54 +20,23 @@ export default function AdministrarNegocios() {
 
                 const usuario = obtenerUsuarioActual()
                 if (!usuario?.id) {
-                    if (activo) {
-                        setError('No se encontró una sesión de vendedor activa.')
-                        setNegocios([])
-                    }
+                    setError('No se encontró una sesión de vendedor activa.')
+                    setNegocios([])
                     return
-                }
-
-                const negociosVendedor = await obtenerNegocios(null, usuario.id)
-
-                if (!activo) return
-
+                }   
+                
+                const negociosVendedor = await obtenerNegocios(null, usuario.id)            
                 setNegocios(negociosVendedor)
+                
             } catch (err) {
-                if (activo) {
-                    setError('No se pudieron cargar tus negocios.')
-                }
+                setError('No se pudieron cargar tus negocios.')
             } finally {
-                if (activo) {
-                    setCargando(false)
-                }
+                setCargando(false)
             }
         }
 
         cargarNegociosDelVendedor()
-        return () => {
-            activo = false
-        }
     }, [])
-
-    const termino = busqueda.trim().toLowerCase()
-
-    const negociosFiltrados = !termino
-        ? negocios
-        : negocios.filter((negocio) => {
-              const ubicacion = negocio.ubicaciones
-              const { lineaPrincipal, lineaSecundaria } = formatearDireccionNegocio(ubicacion)
-              const textoBuscable = [
-                  negocio.nombre,
-                  negocio.sucursal,
-                  lineaPrincipal,
-                  lineaSecundaria,
-              ]
-                  .filter(Boolean)
-                  .join(' ')
-                  .toLowerCase()
-
-              return textoBuscable.includes(termino)
-          })
 
     return (
         <section className="administrar-negocios">
@@ -77,22 +44,6 @@ export default function AdministrarNegocios() {
                 <h1 className="administrar-negocios__titulo">¿Que local quieres administrar?</h1>
 
                 <div className="administrar-negocios__barra">
-                    <div className="administrar-negocios__buscador">
-                        <img
-                            src="/SearchCliente/explorar.png"
-                            alt=""
-                            className="administrar-negocios__buscador-icono"
-                            aria-hidden="true"
-                        />
-                        <input
-                            type="text"
-                            className="administrar-negocios__buscador-input"
-                            placeholder="Buscar por nombre, sucursal o direccion"
-                            value={busqueda}
-                            onChange={(e) => setBusqueda(e.target.value)}
-                        />
-                    </div>
-
                     <button
                         type="button"
                         className="administrar-negocios__crear-btn"
@@ -112,7 +63,7 @@ export default function AdministrarNegocios() {
                     </p>
                 )}
 
-                {!cargando && !error && negociosFiltrados.length === 0 && (
+                {!cargando && !error && negocios.length === 0 && (
                     <p className="administrar-negocios__estado">
                         {busqueda.trim()
                             ? 'No se encontraron locales que coincidan con tu búsqueda.'
@@ -120,10 +71,10 @@ export default function AdministrarNegocios() {
                     </p>
                 )}
 
-                {!cargando && !error && negociosFiltrados.length > 0 && (
+                {!cargando && !error && negocios.length > 0 && (
                     <div className="administrar-negocios__grid">
-                        {negociosFiltrados.map((negocio) => (
-                            <NegocioVendedor
+                        {negocios.map((negocio) => (
+                            <NegocioMiembrosComerciales
                                 key={negocio.id}
                                 negocio={negocio}
                                 ubicacion={negocio.ubicaciones}

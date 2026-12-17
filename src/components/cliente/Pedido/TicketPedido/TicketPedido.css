@@ -97,3 +97,17 @@
     background-color: #F7EADF;
     font-size: 24px;
 }
+
+.TicketPedidoNegocioImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.TicketPedidoProductoImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}

@@ -58,9 +58,6 @@ export default function IniciarSesion () {
             {error && <p className="login-error">{error}</p>}
 
             <button className="login-submit" type="submit">Confirmar</button>
-            <button className="login-google" type="button">
-              <img src="/Login/google-auth.png" alt="" />
-            </button>
           </form>
         </div>
 

@@ -1,7 +1,24 @@
 import './ProcesoEnvio.css'
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
-import { avanzarEstadoEnvio, eliminarCarrito, ESTADOS_ENVIO, obtenerCarrito } from '../../../../services/carritoService.js'
+import { eliminarCarrito, obtenerCarrito } from '../../../../services/carritoService.js'
+import { obtenerPedidoPorId } from '../../../../services/pedidosService.js'
+import { getNegocioById } from '../../../../services/negociosService.js'
+
+const ESTADOS_ENVIO = ['esperando_confirmacion', 'confirmado', 'en_camino', 'entregado', 'rechazado']
+
+function mapearEstadoBackend(estadoBackend, eliminado) {
+    if (eliminado === 1 || eliminado === true) {
+        return 'rechazado'
+    }
+    if (estadoBackend === 'completado') {
+        return 'en_camino'
+    }
+    if (estadoBackend === 'preparando') {
+        return 'confirmado'
+    }
+    return 'esperando_confirmacion'
+}
 
 
 //Etapas del ENVIO una vez pagado y confirmado por el local y su texto correspondiente
@@ -14,25 +31,69 @@ const ETAPAS = [
 export default function ProcesoEnvio() {
     const { id } = useParams()
     const [, setLocation] = useLocation()
-    const [carrito, setCarrito] = useState(() => obtenerCarrito(id))
-    const entregado = carrito?.estadoEnvio === 'entregado'
+    const [carrito] = useState(() => obtenerCarrito(id))
+    const [nombreNegocio, setNombreNegocio] = useState('Cargando...')
+    const [estadoEnvio, setEstadoEnvio] = useState('esperando_confirmacion')
+    const [cargandoEstado, setCargandoEstado] = useState(Boolean(carrito?.pedidoId))
+    const entregado = estadoEnvio === 'entregado'
 
-    //Envio simulado
+    // carga el nombre del negocio para mostrarlo en la pantalla
     useEffect(() => {
-        const pedido = obtenerCarrito(id)
-        if (!pedido || pedido.estado !== 'enviado' || pedido.estadoEnvio === 'entregado') return undefined
+        if (!carrito?.negocioId) return
+        getNegocioById(carrito.negocioId)
+            .then((neg) => {
+                setNombreNegocio(neg?.nombre || carrito?.negocio || '')
+            })
+            .catch(() => {
+                setNombreNegocio(carrito?.negocio || '')
+            })
+    }, [carrito?.negocioId])
 
-        const temporizador = window.setInterval(() => {
-            const pedidoActualizado = avanzarEstadoEnvio(id)
-            setCarrito(pedidoActualizado)
-            if (pedidoActualizado.estadoEnvio === 'entregado') window.clearInterval(temporizador)
-        }, 1500)
+    // Consulta periódicamente al backend el estado real del pedido
+    useEffect(() => {
+        if (!carrito || carrito.estado !== 'enviado' || !carrito.pedidoId) return undefined
 
-        return () => window.clearInterval(temporizador)
-    }, [id])
+        let activo = true
+        let timerEntrega = null
+        let simulacionIniciada = false
 
+        const consultarEstado = async () => {
+            try {
+                const pedido = await obtenerPedidoPorId(carrito.pedidoId)
+                if (!activo) return
+                const nuevoEstado = mapearEstadoBackend(pedido.estado, pedido.eliminado)
+
+                if (nuevoEstado === 'en_camino') {
+                    if (!simulacionIniciada) {
+                        simulacionIniciada = true
+                        setEstadoEnvio('en_camino')
+                        timerEntrega = window.setTimeout(() => {
+                            if (activo) setEstadoEnvio('entregado')
+                        }, 5000)
+                    }
+                } else {
+                    setEstadoEnvio(nuevoEstado)
+                }
+            } catch {
+                // Si falla un intento, se reintenta en el próximo intervalo
+            } finally {
+                if (activo) setCargandoEstado(false)
+            }
+        }
+
+        consultarEstado()
+        const temporizador = window.setInterval(consultarEstado, 2000)
+
+        return () => {
+            activo = false
+            window.clearInterval(temporizador)
+            if (timerEntrega) window.clearTimeout(timerEntrega)
+        }
+    }, [carrito])
+
+    // Función para salir de la pantalla de envío y eliminar el carrito si ya fue entregado o rechazado
     function salirDeEnvio(rutaDestino) {
-        if (entregado) {
+        if (entregado || estadoEnvio === 'rechazado') {
             eliminarCarrito(id)
         }
         setLocation(rutaDestino)
@@ -41,7 +102,8 @@ export default function ProcesoEnvio() {
    
 
 
-    const estadoActual = carrito.estadoEnvio ?? ESTADOS_ENVIO[0]
+    // Si no existe un carrito pendiente de envío muestra el mensaje vacio
+    const estadoActual = estadoEnvio
     const indiceEstado = ESTADOS_ENVIO.indexOf(estadoActual)
 
     //Si el estado del envio no es valido
@@ -66,11 +128,13 @@ export default function ProcesoEnvio() {
     }
 
     //Textos y estados de la barra de seguimiento
-    const indiceEtapaCompletada = indiceEstado - 1
+    const rechazado = estadoActual === 'rechazado'
+    const indiceEtapaCompletada = rechazado ? -1 : indiceEstado - 1
     const mensajeEstado = {
-        esperando_confirmacion: `Estamos esperando que “${carrito.negocio}” confirme tu pedido`,
+        esperando_confirmacion: `Estamos esperando que “${nombreNegocio}” confirme tu pedido`,
         confirmado: 'Están preparando tu pedido',
         en_camino: 'Tu pedido está en camino',
+        rechazado: `‘${nombreNegocio}’ rechazó tu pedido.`,
     }[estadoActual]
 
 
@@ -81,19 +145,28 @@ export default function ProcesoEnvio() {
                     <button className="carrito-volver" type="button" onClick={() => salirDeEnvio('/carrito')}>‹</button>
                     <h1>Tu carrito <span>|</span> Proceso de envío</h1>
                 </div>
-                <h2 className="carrito-negocio">{carrito.negocio}</h2>
-                <div className="carrito-seguimiento">
+                <h2 className="carrito-negocio">{nombreNegocio}</h2>
+                {cargandoEstado ? (
+                    <p style={{ textAlign: 'center', color: '#666666', padding: '24px 0' }}>
+                        Cargando estado del pedido...
+                    </p>
+                ) : (
+                    <>
+                    <div className="carrito-seguimiento">
                     <div className={`carrito-seguimiento-linea carrito-seguimiento-linea-primera ${indiceEtapaCompletada >= 0 ? 'carrito-seguimiento-linea-activa' : ''}`} />
                     <div className={`carrito-seguimiento-linea carrito-seguimiento-linea-segunda ${indiceEtapaCompletada >= 1 ? 'carrito-seguimiento-linea-activa' : ''}`} />
                     {ETAPAS.map((etapa, index) => {
-                        const completada = indiceEtapaCompletada >= index
+                        const esRechazo = rechazado && index === 0
+                        const completada = !rechazado && indiceEtapaCompletada >= index
                         const enCurso = estadoActual === 'en_camino' && etapa.estado === 'en_camino'
                         return (
                             <div
-                                className={`carrito-paso ${completada ? 'carrito-paso-activo' : ''} ${enCurso ? 'carrito-paso-en-curso' : ''}`}
+                                className={`carrito-paso ${completada ? 'carrito-paso-activo' : ''} ${enCurso ? 'carrito-paso-en-curso' : ''} ${esRechazo ? 'carrito-paso-rechazado' : ''}`}
                                 key={etapa.estado}
                             >
-                                <span className="carrito-paso-circulo">{completada ? '✓' : '···'}</span>
+                                <span className="carrito-paso-circulo">
+                                    {esRechazo ? '✕' : completada ? '✓' : '···'}
+                                </span>
                                 <span>{etapa.etiqueta}</span>
                             </div>
                         )
@@ -122,6 +195,8 @@ export default function ProcesoEnvio() {
                     </div>
                 ) : (
                     <p className="carrito-estado-envio">{mensajeEstado}</p>
+                )}
+                    </>
                 )}
 
             </div>
