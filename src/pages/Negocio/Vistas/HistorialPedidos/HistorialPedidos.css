@@ -1,0 +1,230 @@
+.historial-negocio {
+    flex: 1;
+    padding: 28px 32px;
+    background-color: #fde4e4;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.historial-negocio__barra-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.historial-negocio__buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 10px 16px;
+    min-width: 260px;
+    flex: 1;
+    max-width: 340px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.historial-negocio__buscador input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    background: transparent;
+}
+
+.historial-negocio__filtro-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: #333333;
+}
+
+.historial-negocio__filtro-grupo select,
+.historial-negocio__rango input {
+    background: #ffffff;
+    border: 1px solid #e5d5d5;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.historial-negocio__rango {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.historial-negocio__rango input[type="number"] {
+    width: 90px;
+}
+
+.historial-negocio__error {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.historial-negocio__tabla-contenedor {
+    overflow-x: auto;
+}
+
+.historial-negocio__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.historial-negocio__tabla th {
+    padding: 12px 14px;
+    border-bottom: 2px solid #cbb8b8;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111111;
+}
+
+.historial-negocio__tabla th button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.historial-negocio__tabla td {
+    padding: 14px;
+    border-bottom: 1px solid #d9c6c6;
+    font-size: 0.95rem;
+    color: #1f1f1f;
+}
+
+.historial-negocio__id,
+.historial-negocio__cliente,
+.historial-negocio__total {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.historial-negocio__productos {
+    max-width: 280px;
+}
+
+.historial-negocio__estado-celda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.estado-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.estado-badge--verde {
+    background-color: #7bf179;
+    color: #113b11;
+}
+
+.estado-badge--amarillo {
+    background-color: #f4d35e;
+    color: #3d2e00;
+}
+
+.estado-badge--rojo {
+    background-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.estado-badge--neutro {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.historial-negocio__hora {
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+.historial-negocio__vacio {
+    text-align: center;
+    padding: 32px 14px;
+    color: #555555;
+}
+
+.historial-negocio__pie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.historial-negocio__resumen {
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+.historial-negocio__paginacion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.paginacion-flecha {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #111111;
+    padding: 0 6px;
+}
+
+.paginacion-flecha:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.paginacion-numero {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background-color: #f99898;
+    color: #111111;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.paginacion-numero--activo {
+    background-color: #ff2e2e;
+    color: #ffffff;
+}
+
+.paginacion-puntos {
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+.historial-negocio__icono-buscar {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    opacity: 0.6;
+}

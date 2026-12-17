@@ -51,7 +51,7 @@ export default function NegocioMiembrosComerciales({ negocio, ubicacion, onPerso
                 {onPersonalizar && (
                     <button
                         type="button"
-                        className="negocio-card__boton"
+                        className="negocio-card__boton negocio-card__boton--personalizar"
                         onClick={() => onPersonalizar(negocio)}
                     >
                         Personalizar local

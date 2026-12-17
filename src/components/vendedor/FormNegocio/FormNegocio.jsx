@@ -293,7 +293,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: +54 9 11 1234 5678"
                             value={numero}
-                            onChange={(e) => setNumero(e.target.value)}
+                            maxLength={20}
+                            onChange={(e) => setNumero(e.target.value.replace(/[^0-9+\-\s]/g, ''))}
                             required
                         />
                     </div>
@@ -308,7 +309,9 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: Sucursal Centro"
                             value={nombreDireccion}
+                            maxLength={20}
                             onChange={(e) => setNombreDireccion(e.target.value)}
+                            required
                         />
                     </div>
                 </div>
@@ -324,7 +327,9 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: Buenos Aires"
                             value={provincia}
+                            maxLength={35}
                             onChange={(e) => setProvincia(e.target.value)}
+                            required
                         />
                     </div>
 
@@ -338,7 +343,9 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: La Plata"
                             value={ciudad}
+                            maxLength={35}
                             onChange={(e) => setCiudad(e.target.value)}
+                            required
                         />
                     </div>
                 </div>
@@ -354,7 +361,9 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: Av. Principal"
                             value={calle}
+                            maxLength={20}
                             onChange={(e) => setCalle(e.target.value)}
+                            required
                         />
                     </div>
 
@@ -368,7 +377,9 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input"
                             placeholder="ej: 123"
                             value={numeroCalle}
-                            onChange={(e) => setNumeroCalle(e.target.value)}
+                            maxLength={10}
+                            onChange={(e) => setNumeroCalle(e.target.value.replace(/\D/g, ''))}
+                            required
                         />
                     </div>
                 </div>
@@ -384,6 +395,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             className="form-negocio__input form-negocio__input--opcional"
                             placeholder="ej: Centro"
                             value={barrio}
+                            maxLength={20}
                             onChange={(e) => setBarrio(e.target.value)}
                         />
                     </div>
@@ -399,7 +411,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                                 className="form-negocio__input form-negocio__input--opcional"
                                 placeholder="ej: 1"
                                 value={piso}
-                                onChange={(e) => setPiso(e.target.value)}
+                                maxLength={5}
+                                onChange={(e) => setPiso(e.target.value.replace(/\D/g, ''))}
                             />
                         </div>
 
@@ -413,7 +426,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                                 className="form-negocio__input form-negocio__input--opcional"
                                 placeholder="ej: A"
                                 value={depto}
-                                onChange={(e) => setDepto(e.target.value)}
+                                maxLength={5}
+                                onChange={(e) => setDepto(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
                             />
                         </div>
                     </div>
@@ -429,6 +443,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                         className="form-negocio__input form-negocio__input--opcional"
                         placeholder="ej: Frente a la plaza"
                         value={referencia}
+                        maxLength={120}
                         onChange={(e) => setReferencia(e.target.value)}
                     />
                 </div>
@@ -490,6 +505,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                         className="form-negocio__input"
                         placeholder="ej: Mi Negocio"
                         value={nombre}
+                        maxLength={15}
                         onChange={(e) => setNombre(e.target.value)}
                         required
                     />
@@ -505,6 +521,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                         className="form-negocio__input"
                         placeholder="ej: Comida casera y envíos a domicilio"
                         value={biografia}
+                        maxLength={300}
                         onChange={(e) => setBiografia(e.target.value)}
                         required
                     />

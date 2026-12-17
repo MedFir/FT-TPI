@@ -4,6 +4,8 @@
     padding: 24px;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
@@ -29,6 +31,8 @@
     font-size: 1.25rem;
     font-weight: 700;
     color: #1a1a1a;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .negocio-card__ubicacion {
@@ -99,4 +103,14 @@
 
 .negocio-card__boton:hover {
     background-color: #dc2626;
+}
+
+.negocio-card__boton.negocio-card__boton--personalizar {
+    background-color: #fff0f1;
+    color: #f42b38;
+    border: 1.5px solid #f42b38;
+}
+
+.negocio-card__boton.negocio-card__boton--personalizar:hover {
+    background-color: #ffe0e3;
 }

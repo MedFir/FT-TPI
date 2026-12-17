@@ -92,12 +92,7 @@ export default function Negocio() {
         );
     }
 
-    const ahora = new Date();
     const negocioAbierto = negocioEstaAbierto(negocio);
-
-    const primerosProductos = productos
-        .filter((p) => Number(p.negocio_id) === Number(negocio.id))
-        .slice(0, 9);
 
     return (
         <div className='negocioCliente'>
@@ -184,12 +179,16 @@ export default function Negocio() {
                 </div>
             </div>
 
-            <h2>Productos destacados</h2>
-            <div className='ProductosDestacados'>
-                {primerosProductos.map((producto) => (
-                    <ProductoVertical key={producto.id} producto={producto} />
-                ))}
-            </div>
+            <h2>Productos de {negocio.nombre}</h2>
+            {productos.length === 0 ? (
+                <p>Este negocio todavía no tiene productos disponibles.</p>
+            ) : (
+                <div className='ProductosDestacados'>
+                    {productos.map((producto) => (
+                        <ProductoVertical key={producto.id} producto={producto} />
+                    ))}
+                </div>
+            )}
         </div>
     );
 

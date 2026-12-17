@@ -20,14 +20,15 @@ export default function ProductoVertical({producto}){
             onClick={abrirDetalle}
         >
             <div className="ProductoVerticalContenido">
-                <img src={producto.imagen_url} alt={producto.nombre} />
-                <p className="ProductoVerticalNombre" style={{color:"#242424", fontWeight:"bold", minHeight:"30px"}}>{producto.nombre}</p>
-                <p style={{color:"#77706C"}}>{producto.negocio_id}</p>
-                <p style={{color:"#F5B400", fontWeight:"bold", marginTop: "3px", marginBottom: "3px"}}>★{producto.puntuacion_media}</p>
-                <span style={{color:"#F52B3A"}}>${producto.precio}</span>
-                <div className='EstaDisponible'>
-                    <div style={{backgroundColor: producto.esta_disponible ? "#25A55B" : "#F52B3A"}}></div>
-                    <p style={{color: producto.esta_disponible ? "#25A55B" : "#F52B3A"}}>Disponible</p>
+                <div className="ProductoVerticalImagenContenedor">
+                    <img src={producto.imagen_url} alt={producto.nombre} />
+                </div>
+                <p className="ProductoVerticalNombre">{producto.nombre}</p>
+                <p className="ProductoVerticalPuntuacion">★{producto.puntuacion_media}</p>
+                <span className="ProductoVerticalPrecio">${producto.precio}</span>
+                <div className={producto.esta_disponible ? 'EstaDisponible EstaDisponible--activo' : 'EstaDisponible EstaDisponible--inactivo'}>
+                    <div className="EstaDisponibleIndicador"></div>
+                    <p className="EstaDisponibleTexto">Disponible</p>
                 </div>
                 <button type="button" onClick={agregar}>{agregado ? 'Agregado' : '+ Agregar'}</button>
             </div>
