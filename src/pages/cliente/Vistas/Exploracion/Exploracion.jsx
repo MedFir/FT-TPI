@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation, useSearch } from 'wouter'
 import './Exploracion.css'
 import ProductoHorizontal from '../../../../components/cliente/Producto/ProductoHorizontal/ProductoHorizontal.jsx'
 import NegocioHorizontal from '../../../../components/Negocio/NegocioHorizontal/NegocioHorizontal.jsx'
@@ -9,6 +10,9 @@ import { obtenerProductos } from "../../../../services/productosService.js";
 import { obtenerNegocios } from '../../../../services/negociosService.js'
 
 export default function Exploracion({ filtrosAbiertos, busqueda }) {
+    const search = useSearch()
+    const [, setLocation] = useLocation()
+    const categoria = new URLSearchParams(search).get('categoria') || 'todas'
     const [productos, setProductos] = useState([])
     const [negocios, setNegocios] = useState([])
     const [cargandoProductos, setCargandoProductos] = useState(true)
@@ -16,7 +20,6 @@ export default function Exploracion({ filtrosAbiertos, busqueda }) {
     const [tipoBusqueda, setTipoBusqueda] = useState('productos')
     const [filtros, setFiltros] = useState({
         orden: 'precio-ascendente',
-        categoria: 'todas',
         precioMinimo: '',
         precioMaximo: '',
     })
@@ -24,6 +27,18 @@ export default function Exploracion({ filtrosAbiertos, busqueda }) {
         estado: 'todos',
         orden: 'nombre',
     })
+
+    const cambiarCategoria = (nuevaCategoria) => {
+        const parametros = new URLSearchParams(search)
+        if (nuevaCategoria === 'todas') {
+            parametros.delete('categoria')
+        } else {
+            parametros.set('categoria', nuevaCategoria)
+        }
+
+        const query = parametros.toString()
+        setLocation(`/exploracion${query ? `?${query}` : ''}`)
+    }
 
     useEffect(() => {
         let activo = true
@@ -34,7 +49,7 @@ export default function Exploracion({ filtrosAbiertos, busqueda }) {
         obtenerProductos(
             15,
             busqueda.trim() || undefined,
-            filtros.categoria === 'todas' ? undefined : filtros.categoria,
+            categoria === 'todas' ? undefined : categoria,
             filtros.precioMinimo === '' ? undefined : filtros.precioMinimo,
             filtros.precioMaximo === '' ? undefined : filtros.precioMaximo,
             ordenarPor,
@@ -53,7 +68,7 @@ export default function Exploracion({ filtrosAbiertos, busqueda }) {
         return () => {
             activo = false
         }
-    }, [busqueda, filtros])
+    }, [busqueda, filtros, categoria])
 
     useEffect(() => {
         let activo = true
@@ -96,7 +111,11 @@ export default function Exploracion({ filtrosAbiertos, busqueda }) {
 
             {filtrosAbiertos &&
                 (tipoBusqueda === 'productos' ? (
-                    <FiltrosProductos filtros={filtros} setFiltros={setFiltros} />
+                    <FiltrosProductos
+                        filtros={{ ...filtros, categoria }}
+                        setFiltros={setFiltros}
+                        onCambiarCategoria={cambiarCategoria}
+                    />
                 ) : (
                     <FiltrosNegocios filtros={filtrosNegocios} setFiltros={setFiltrosNegocios} />
                 ))

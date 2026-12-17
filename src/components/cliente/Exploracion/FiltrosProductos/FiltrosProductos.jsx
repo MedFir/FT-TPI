@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { obtenerCategorias } from '../../../../services/categoriasService.js'
 import '../FiltrosCompartidos.css'
 
-export default function FiltrosProductos({ filtros, setFiltros }) {
+export default function FiltrosProductos({ filtros, setFiltros, onCambiarCategoria }) {
     const [categorias, setCategorias] = useState([])
 
     useEffect(() => {
@@ -46,9 +46,7 @@ export default function FiltrosProductos({ filtros, setFiltros }) {
                     className="cliente-filtro-select"
                     id="cliente-filtro-producto-categoria"
                     value={filtros.categoria}
-                    onChange={(event) =>
-                        setFiltros((actuales) => ({ ...actuales, categoria: event.target.value }))
-                    }
+                    onChange={(event) => onCambiarCategoria(event.target.value)}
                 >
                     <option value="todas">Todas las categorías</option>
                     {categorias.map((categoria) => (
