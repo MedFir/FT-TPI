@@ -161,48 +161,29 @@ export function eliminarNegocio(id) {
     });
 }
 
-export function modificarHorarioNegocio(negocioId, horario_apertura, horario_clausura) {
+export function modificarHorariosNegocio(negocioId, horarios) {
   return axios
     .put(
-      `${API_URL}/horarios/modificarHorario/${negocioId}`,
-      { horario_apertura, horario_clausura },
+      `${API_URL}/horarios/modificarHorarios/${negocioId}`,
+      { horarios },
       { headers: getAuthHeaders() }
     )
     .then((resp) => resp.data)
     .catch((error) => {
-      console.error("Error al modificar horario del negocio:", error);
+      console.error("Error al modificar horarios del negocio:", error);
       throw error;
     });
 }
 
-export function modificarDiaNegocio(negocioId, dia, activo) {
-  return axios
-    .put(
-      `${API_URL}/horarios/modificarDia/${negocioId}`,
-      { dia, activo },
-      { headers: getAuthHeaders() }
-    )
-    .then((resp) => resp.data)
-    .catch((error) => {
-      console.error("Error al modificar día del negocio:", error);
-      throw error;
-    });
-}
-// Crea una nueva ubicacion de negocio pero si existe, la actualiza.
 export function guardarUbicacionNegocio(negocioId, ubicacionId, datos) {
   const payload = { ...datos, negocio_id: negocioId };
-  const peticion = ubicacionId
-    ? axios.put(`${API_URL}/ubicacionesNegocios/${ubicacionId}`, payload, {
-        headers: getAuthHeaders(),
-      })
-    : axios.post(`${API_URL}/ubicacionesNegocios`, payload, {
-        headers: getAuthHeaders(),
-      });
-
-  return peticion
+  return axios
+    .put(`${API_URL}/ubicacionesNegocios/${ubicacionId}`, payload, {
+      headers: getAuthHeaders(),
+    })
     .then((resp) => resp.data)
     .catch((error) => {
-      console.error("Error al guardar ubicación del negocio:", error);
+      console.error("Error al actualizar ubicación del negocio:", error);
       throw error;
     });
 }

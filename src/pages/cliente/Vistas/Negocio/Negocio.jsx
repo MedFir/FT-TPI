@@ -1,7 +1,7 @@
 import './Negocio.css'
 import ProductoVertical from '../../../../components/cliente/Producto/ProductoVertical/ProductoVertical.jsx'
 import { obtenerProductos } from "../../../../services/productosService.js";
-import { getNegocioById, negocioEstaAbierto, obtenerUbicacionesNegocios } from '../../../../services/negociosService.js';
+import { getNegocioById, negocioEstaAbierto } from '../../../../services/negociosService.js';
 import { useParams } from 'wouter';
 import { useState, useEffect } from 'react';
 
@@ -24,15 +24,22 @@ export default function Negocio() {
     useEffect(() => {
         let activo = true;
 
-        //Ejecuto simultáneamente la obtención del negocio y sus ubicaciones
-        Promise.all([
-            getNegocioById(id),
-            obtenerUbicacionesNegocios(id).catch(() => []),
-        ])
-            .then(([data, ubicaciones]) => {
+        //Ejecutola obtención del negocio
+        getNegocioById(id)
+            .then((negocio) => {
                 if (activo) {
-                    setNegocio(data);
-                    setUbicacion(ubicaciones?.[0] ?? null);
+                    setNegocio({
+                        id: negocio.id,
+                        nombre: negocio.nombre,
+                        imagen_url: negocio.imagen_url,
+                        numero_contacto: negocio.numero_contacto,
+                        biografia: negocio.biografia,
+                        user_vendedor: negocio.user_vendedor,
+                        created_at: negocio.created_at,
+                        eliminado: negocio.eliminado,
+                        horarios: negocio.horarios
+                    });
+                    setUbicacion(negocio.ubicacion ?? null);
                 }
             })
             .catch((error) => {
@@ -174,5 +181,5 @@ export default function Negocio() {
             </div>
         </div>
     );
-    
+
 }

@@ -6,9 +6,7 @@ import {
     eliminarNegocio,
     getNegocioById,
     guardarUbicacionNegocio,
-    modificarDiaNegocio,
-    modificarHorarioNegocio,
-    obtenerUbicacionesNegocios,
+    modificarHorariosNegocio,
 } from '../../../services/negociosService'
 import './FormNegocio.css'
 
@@ -42,6 +40,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
     const [horaApertura, setHoraApertura] = useState('13:00')
     const [horaClausura, setHoraClausura] = useState('22:00')
     const [diasActivos, setDiasActivos] = useState(['L', 'MA', 'MI', 'J', 'V'])
+    const [horariosModificados, setHorariosModificados] = useState(false)
     const [nombre, setNombre] = useState(negocioInicial?.nombre ?? '')
     const [biografia, setBiografia] = useState(negocioInicial?.biografia ?? '')
     const [imagenArchivo, setImagenArchivo] = useState(null)
@@ -61,10 +60,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
         async function cargarNegocio() {
             try {
                 setCargando(true)
-                const [negocio, ubicaciones] = await Promise.all([
-                    getNegocioById(negocioIdRuta),
-                    obtenerUbicacionesNegocios(negocioIdRuta).catch(() => []),
-                ])
+                const negocio = await getNegocioById(negocioIdRuta)
 
                 if (!activo) return
 
@@ -74,7 +70,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                 setBiografia(negocio.biografia ?? '')
                 setImagenPreview(negocio.imagen_url ?? '')
 
-                const ubicacion = ubicaciones?.[0]
+                const ubicacion = negocio.ubicacion
+
                 if (ubicacion) {
                     setUbicacionId(ubicacion.id ?? null)
                     setNombreDireccion(ubicacion.nombre_direccion ?? '')
@@ -94,6 +91,7 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                     setHoraApertura(formatearHoraInput(horariosActivos[0].horario_apertura))
                     setHoraClausura(formatearHoraInput(horariosActivos[0].horario_clausura))
                 }
+                setHorariosModificados(false)
             } catch (err) {
                 if (activo) {
                     setError('No se pudo cargar la información del negocio.')
@@ -111,7 +109,20 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
         }
     }, [negocioIdRuta, negocioInicial])
 
+    const construirHorariosPayload = () => {
+        return DIAS_SEMANA.map((dia) => {
+            const estaActivo = diasActivos.includes(dia)
+            return {
+                dia: dia,
+                activo: estaActivo,
+                horario_apertura: horaApertura,
+                horario_clausura: horaClausura,
+            }
+        })
+    }
+
     const toggleDia = (clave) => {
+        setHorariosModificados(true)
         setDiasActivos((prev) =>
             prev.includes(clave) ? prev.filter((d) => d !== clave) : [...prev, clave]
         )
@@ -139,28 +150,42 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
 
         try {
             const formData = new FormData()
+
             formData.append('nombre', nombre.trim())
             formData.append('numero_contacto', numero.trim())
             formData.append('biografia', biografia.trim())
-            if (imagenArchivo) formData.append('imagen', imagenArchivo)
+
+            formData.append('nombre_direccion', nombreDireccion.trim())
+            formData.append('provincia', provincia.trim())
+            formData.append('ciudad', ciudad.trim())
+            formData.append('calle', calle.trim())
+            formData.append('numero', numeroCalle.trim())
+            formData.append('barrio', barrio.trim())
+            formData.append('piso', piso.trim())
+            formData.append('num_dpto', depto.trim())
+            formData.append('referencia', referencia.trim())
 
             const idObjetivo = negocioActual?.id ?? negocioIdRuta
-            const resp = idObjetivo
+            const estaEditando = Boolean(idObjetivo)
+            const horariosPayload = construirHorariosPayload()
+
+            if (!estaEditando) {
+                formData.append('horarios', JSON.stringify(horariosPayload))
+            }
+
+            if (imagenArchivo) formData.append('imagen', imagenArchivo)
+
+            const resp = estaEditando
                 ? await actualizarNegocio(idObjetivo, formData)
                 : await crearNegocio(formData)
 
             const negocioIdFinal = idObjetivo ?? resp?.id
-            if (negocioIdFinal) {
-                const tareas = [
-                    modificarHorarioNegocio(negocioIdFinal, horaApertura, horaClausura),
-                    ...DIAS_SEMANA.map((dia) =>
-                        modificarDiaNegocio(
-                            negocioIdFinal,
-                            dia,
-                            diasActivos.includes(dia) ? 1 : 0
-                        )
-                    ),
-                ]
+            if (estaEditando && negocioIdFinal) {
+                const tareas = []
+
+                if (horariosModificados) {
+                    tareas.push(modificarHorariosNegocio(negocioIdFinal, horariosPayload))
+                }
 
                 const tieneUbicacion =
                     nombreDireccion.trim() ||
@@ -180,13 +205,15 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                             numero: numeroCalle.trim(),
                             barrio: barrio.trim() || null,
                             piso: piso.trim() || null,
-                            depto: depto.trim() || null,
+                            num_dpto: depto.trim() || null,
                             referencia: referencia.trim() || null,
                         })
                     )
                 }
 
-                await Promise.all(tareas)
+                if (tareas.length > 0) {
+                    await Promise.all(tareas)
+                }
             }
 
             if (onGuardar) onGuardar(resp)
@@ -194,8 +221,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
         } catch (err) {
             setError(
                 err?.response?.data?.error ||
-                    err.message ||
-                    'No se pudieron guardar los cambios del negocio.'
+                err.message ||
+                'No se pudieron guardar los cambios del negocio.'
             )
         } finally {
             setEnviando(false)
@@ -413,14 +440,20 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                                 type="time"
                                 className="form-negocio__hora-input"
                                 value={horaApertura}
-                                onChange={(e) => setHoraApertura(e.target.value)}
+                                onChange={(e) => {
+                                    setHorariosModificados(true)
+                                    setHoraApertura(e.target.value)
+                                }}
                             />
                             <span className="form-negocio__hora-guion">-</span>
                             <input
                                 type="time"
                                 className="form-negocio__hora-input"
                                 value={horaClausura}
-                                onChange={(e) => setHoraClausura(e.target.value)}
+                                onChange={(e) => {
+                                    setHorariosModificados(true)
+                                    setHoraClausura(e.target.value)
+                                }}
                             />
                         </div>
                     </div>
@@ -434,9 +467,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                                     <button
                                         key={dia}
                                         type="button"
-                                        className={`form-negocio__dia ${
-                                            activo ? 'form-negocio__dia--activo' : ''
-                                        }`}
+                                        className={`form-negocio__dia ${activo ? 'form-negocio__dia--activo' : ''
+                                            }`}
                                         onClick={() => toggleDia(dia)}
                                     >
                                         {dia}
@@ -488,8 +520,8 @@ export default function FormNegocio({ negocioInicial = null, onCancelar, onGuard
                         {enviando
                             ? 'Guardando...'
                             : esEdicion
-                              ? 'Confirmar cambios'
-                              : 'Crear negocio'}
+                                ? 'Confirmar cambios'
+                                : 'Crear negocio'}
                     </button>
                 </div>
 

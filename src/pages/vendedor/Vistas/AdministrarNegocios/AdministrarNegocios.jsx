@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'wouter'
 import { obtenerUsuarioActual } from '../../../../services/authService'
-import { obtenerNegocios, obtenerUbicacionesNegocios } from '../../../../services/negociosService'
+import { obtenerNegocios } from '../../../../services/negociosService'
 import NegocioVendedor, { formatearDireccionNegocio } from '../../../../components/vendedor/NegocioVendedor/NegocioVendedor'
 import './AdministrarNegocios.css'
 
 export default function AdministrarNegocios() {
     const [, setLocation] = useLocation()
     const [negocios, setNegocios] = useState([])
-    const [ubicacionesPorNegocio, setUbicacionesPorNegocio] = useState({})
     const [busqueda, setBusqueda] = useState('')
     const [cargando, setCargando] = useState(true)
     const [error, setError] = useState('')
@@ -30,22 +29,11 @@ export default function AdministrarNegocios() {
                     return
                 }
 
-                const [negociosVendedor, ubicaciones] = await Promise.all([
-                    obtenerNegocios(null, usuario.id),
-                    obtenerUbicacionesNegocios().catch(() => []),
-                ])
+                const negociosVendedor = await obtenerNegocios(null, usuario.id)
 
                 if (!activo) return
 
-                const mapaUbicaciones = {}
-                for (const ubicacion of ubicaciones ?? []) {
-                    if (!mapaUbicaciones[ubicacion.negocio_id]) {
-                        mapaUbicaciones[ubicacion.negocio_id] = ubicacion
-                    }
-                }
-
                 setNegocios(negociosVendedor)
-                setUbicacionesPorNegocio(mapaUbicaciones)
             } catch (err) {
                 if (activo) {
                     setError('No se pudieron cargar tus negocios.')
@@ -65,11 +53,10 @@ export default function AdministrarNegocios() {
 
     const termino = busqueda.trim().toLowerCase()
 
-
     const negociosFiltrados = !termino
         ? negocios
         : negocios.filter((negocio) => {
-              const ubicacion = ubicacionesPorNegocio[negocio.id]
+              const ubicacion = negocio.ubicaciones
               const { lineaPrincipal, lineaSecundaria } = formatearDireccionNegocio(ubicacion)
               const textoBuscable = [
                   negocio.nombre,
@@ -139,7 +126,7 @@ export default function AdministrarNegocios() {
                             <NegocioVendedor
                                 key={negocio.id}
                                 negocio={negocio}
-                                ubicacion={ubicacionesPorNegocio[negocio.id]}
+                                ubicacion={negocio.ubicaciones}
                                 onPersonalizar={(n) => setLocation(`/negocios/${n.id}/editar`)}
                             />
                         ))}
